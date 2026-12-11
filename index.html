@@ -131,11 +131,21 @@ code.uid{font-size:13px;word-break:break-all;background:var(--surface);padding:2
 .sign .band a small{font-family:var(--f-ro);opacity:.85}
 .sign .under{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-size:12.5px;color:var(--muted);font-family:var(--f-ro);letter-spacing:.04em}
 .sign .under .zh{font-family:var(--f-zh)}
-.dtitle{margin-top:22px}
+.eve-link{display:inline-block;font-size:14px;padding:8px 0;color:var(--ink)}
+#trip-date a{margin-left:10px}
+.quick{margin-top:12px;border-left:3px solid var(--line);padding:3px 0 3px 12px;font-size:15px;line-height:1.5}
+.quick b{color:var(--line);margin-right:10px}
+.quick small{display:block;color:var(--muted);font-size:14px}
+.quick .lk{margin-top:6px}
+.quick .lk a{min-height:36px;font-size:14px;color:var(--ink);background:var(--surface)}
+.quick .lk .map{margin-left:auto;background:var(--line);border-color:var(--line);color:var(--on-line)}
+.steps .point{display:inline-block;font-size:14px;color:var(--line);padding:4px 0}
+.dtitle{margin-top:16px}
 .dtitle h2{font-size:22px;font-weight:700}
 .dtitle p{margin-top:6px;color:var(--muted)}
 .judge{display:inline-flex;margin-top:12px;font-size:13.5px;font-weight:500;border:1.5px solid var(--line);color:var(--line);padding:3px 10px;border-radius:20px}
 .blk{margin-top:26px}
+#v-day .optsum,#v-day .optsum + .blk{margin-top:16px}
 .lbl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
 .lbl .en{font-family:var(--f-ro);font-weight:600;letter-spacing:.14em}
 .lbl::after{content:"";flex:1;height:1px;background:var(--rule)}
@@ -524,7 +534,7 @@ details.spare[open] > summary::before{content:"▾"}
   <header class="mast" id="mast">
     <div class="eyebrow">Japan 2027 · Family Field Guide</div>
     <h1 lang="ja">東京 → 三島 → 大阪<small>两大两小 · 2027/3/13–3/27 · 15 天</small></h1>
-    <div class="status" id="status"></div>
+    <div class="status" id="status"><span id="trip-date"></span></div>
     <div class="next" id="next" hidden></div>
     <div class="route" aria-label="全程路线">
       <div class="seg c-dep"><span class="nm">ORD</span><span class="nt">3/13</span></div>
