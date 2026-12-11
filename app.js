@@ -685,15 +685,16 @@ function renderNext(){
 function renderTrip(){
   const groups = [];
   D.days.forEach(d => { const g = groups[groups.length-1]; if (g && g.city === d.city) g.days.push(d); else groups.push({city:d.city, days:[d]}); });
-  let h = vhead('行程 · 15 站', '每天一个主项目。东京、三岛、大阪的活动日都可以“换活动”，移动日和日期固定的事不跟着变。', '<a class="btn sm ghost" href="#cards">活动卡片 →</a>') + planBanner();
-  h += '<a class="eve-link" href="#info-ord-eve">3/12 出发前夜 · 还车与酒店接驳 →</a>';
+  let h = planBanner();
   groups.forEach(g => {
-    h += '<div class="c-'+g.city+'"><div class="city-h"><span class="nm" lang="ja">'+CITY[g.city][0]+'</span><span class="ro">'+CITY[g.city][1]+'</span><span class="cstay">'+esc(STAY[g.city])+'</span></div>'
+    const departure = g.city === 'dep';
+    h += '<div class="c-'+g.city+'"><div class="city-h" id="trip-'+g.city+'" role="heading" aria-level="2" tabindex="-1"><span class="nm" lang="ja">'+CITY[g.city][0]+'</span><span class="ro">'+CITY[g.city][1]+'</span><span class="cstay">'+esc(STAY[g.city])+'</span></div>'
       + (D.cards.presets || []).filter(ps => Object.keys(ps.options[0].days).some(id => dayById(id).city === g.city)).map(presetRow).join('')
       + '<ol class="line">';
+    if (departure) h += '<li><a class="eve-link" href="#info-ord-eve"><small>3/12</small><span>出发前夜 · 还车与酒店接驳 →</span></a></li>';
     g.days.forEach((d,i) => {
       const v = view(d);
-      const cls = ['stop', i===0?'first':'', i===g.days.length-1?'last':'', d.n===todayN?'today':''].join(' ');
+      const cls = ['stop', i===0 && !departure?'first':'', i===g.days.length-1?'last':'', d.n===todayN?'today':''].join(' ');
       h += '<li class="'+cls+'"><a href="#d'+d.n+'"><span class="dn">DAY<b>'+pad(d.n)+'</b></span>'
         + '<span class="t1"><span class="sn" lang="ja">'+esc(v.ja)+'</span><span class="dt">'+d.date+' <span class="zh">'+esc(d.dow)+'</span></span>'
         + (d.n===todayN?'<span class="tag-today">TODAY</span>':'')+'</span>'
@@ -1632,7 +1633,13 @@ function route(keep){
     renderDay(+m[1], {swap}); show('day'); tab='trip';
     if (swap && !keep) target = $('#v-day .day-actions');
   }
-  else if (h === 'trip' || h === ''){ renderTrip(); show('trip'); idx = true; }
+  else if (h === 'trip' || h === '' || /^trip-(dep|tokyo|mishima|osaka|ret)$/.test(h)){
+    renderTrip(); show('trip'); idx = true;
+    if (h.startsWith('trip-') && !keep){
+      target = document.getElementById(h);
+      target?.focus({preventScroll:true});
+    }
+  }
   else if (h === 'cards'){ renderCards(); show('cards'); }
   else if (h === 'museum'){ renderPreset('museum'); show('museum'); }
   else if (h === 'plan'){ renderPlanIO(); show('plan'); }
