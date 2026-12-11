@@ -35,8 +35,12 @@ function hl(html, q){
   return html.replace(/(^|>)([^<]*)/g, (m, a, txt) => a + txt.replace(rx, x => '<mark>'+x+'</mark>'));
 }
 const langAttr = t => JA_RX.test(t) ? ' lang="ja"' : '';
-const extLinks = ls => ls.map(l => '<a href="'+esc(l.url)+'" target="_blank" rel="noopener"'+langAttr(l.label)+'>'+esc(l.label)+' <span class="ar">↗</span></a>').join('');
-const linkRow = e => '<div class="lk">'+(e.map ? '<a class="map" href="'+esc(e.map)+'" target="_blank" rel="noopener">地图 <span class="ar">↗</span></a>' : '') + extLinks(e.links)+'</div>';
+const arrowIcon = path => '<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path '+path+'/></svg>';
+const outward = arrowIcon('d="M3 13L13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"');
+const previous = arrowIcon('d="M2 8L13 1v14Z" fill="currentColor"');
+const following = arrowIcon('d="M14 8L3 1v14Z" fill="currentColor"');
+const extLinks = ls => ls.map(l => '<a href="'+esc(l.url)+'" target="_blank" rel="noopener"'+langAttr(l.label)+'>'+esc(l.label)+' <span class="ar">'+outward+'</span></a>').join('');
+const linkRow = e => '<div class="lk">'+(e.map ? '<a class="map" href="'+esc(e.map)+'" target="_blank" rel="noopener">地图 <span class="ar">'+outward+'</span></a>' : '') + extLinks(e.links)+'</div>';
 const kd = k => '<i class="kd k-'+k+'" title="'+KIND[k][1]+'">'+KIND[k][0]+'</i>';
 // 嘗 marks a meal worth setting aside (a property of a food entry, not one of the KIND uses)
 const TREAT = ['嘗','好好吃一顿'];
@@ -746,7 +750,7 @@ function trioGo(rel, f){
 }
 // the night's hotel, for a 回酒店 route in Google Maps (not on the last day: no hotel that night)
 function placeLink(p){
-  return '<a class="point" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener" aria-label="地图打开'+esc(p.label)+'">'+esc(p.label)+' ↗</a>';
+  return '<a class="point" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener" aria-label="地图打开'+esc(p.label)+'">'+esc(p.label)+' '+outward+'</a>';
 }
 function quickStart(d, v){
   const branch = v.plan.find(x => x.quick)?.quick;
@@ -756,13 +760,14 @@ function quickStart(d, v){
   const maps = branch && !d.quick && card ? branch.maps.concat(card.maps) : first.maps;
   const reminder = v.plan.find(x => x.conditional && x.at === 'early');
   return '<section class="quick" aria-label="出发提示"><div><b>出发</b>'+esc(first.line)+'</div>'
+    + (v.ctx ? '<small>'+fmt(v.ctx)+'</small>' : '')
     + (reminder ? '<small>'+esc(reminder.conditional)+'</small>' : '')
     + '<div class="lk">'+maps.map(placeLink).join('')+(d.n === 1 ? '<a href="#info-ord-eve">前夜接驳 →</a>' : '')+homeLink(d,true)+'</div></section>';
 }
 function homeLink(d, inline=false){
   const ht = d.n < D.days.length && D.hotels.find(x => x.city === d.city);
   if (!ht) return '';
-  const link = '<a class="map" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ht.q)+'&travelmode=transit" target="_blank" rel="noopener">回酒店 <span class="ar">↗</span></a>';
+  const link = '<a class="map" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ht.q)+'&travelmode=transit" target="_blank" rel="noopener">回酒店 <span class="ar">'+outward+'</span></a>';
   return inline ? link : '<div class="lk">'+link+'</div>';
 }
 function cardMeta(c){
@@ -781,6 +786,7 @@ function swapPanel(d, open){
   const rec = d.slot.suggest.map(id => CARDS[id]).filter(c => c && c.id !== cur.id);
   const more = city.filter(c => !rec.includes(c));
   return '<div class="swap" id="swap"'+(open?'':' hidden')+'><div class="lbl">换活动 <span class="en">SWAP</span></div>'
+    + '<div class="current-card"><h3>当前 · '+esc(cur.title).replace('｜','<br>')+'</h3><p>'+fmt(cur.summary)+'</p></div>'
     + '<p class="small">只改 '+d.date+' 这一天；日期固定的事不动。先看推荐，再看更多。</p>'
     + (bookedDay(cur) === d.id ? '<p class="ck w-verify"><b>票</b>「'+esc(cur.name)+'」登记的票就是这天；换成别的会先确认，实际票务要本人处理。</p>' : '')
     + '<ul class="picks">'+rec.map(c => pickItem(c, d)).join('')+'</ul>'
@@ -828,21 +834,24 @@ function renderDay(n, opts){
   let h = '<div class="c-'+d.city+'"><a class="back" href="#trip">← 全部行程</a>'
     + '<div class="sign"><div class="top"><div class="big" lang="ja">'+esc(v.ja)+'</div><div class="rom">'+esc(v.ro)+'</div></div>'
     + '<div class="band">'
-    + (prev ? '<a href="#d'+prev.n+'" aria-label="前一天"><small>◀ '+pad(prev.n)+'</small><b lang="ja">'+esc(pv.ja)+'</b></a>' : '<span class="nil"></span>')
+    + (prev ? '<a href="#d'+prev.n+'" aria-label="前一天"><small>'+previous+' '+pad(prev.n)+'</small><b lang="ja">'+esc(pv.ja)+'</b></a>' : '<span class="nil"></span>')
     + '<span class="mid">DAY '+pad(d.n)+(d.n === todayN ? ' <span class="tag-today">TODAY</span>' : '')+'</span>'
-    + (next ? '<a href="#d'+next.n+'" aria-label="后一天"><b lang="ja">'+esc(nv.ja)+'</b><small>'+pad(next.n)+' ▶</small></a>' : '<span class="nil"></span>')
+    + (next ? '<a href="#d'+next.n+'" aria-label="后一天"><b lang="ja">'+esc(nv.ja)+'</b><small>'+pad(next.n)+' '+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span>2027 · '+d.date+' <span class="zh">'+esc(d.dow)+'</span></span><span class="zh"'+langAttr(v.area)+'>'+esc(v.area)+'</span></div></div>'
-    + quickStart(d, v)
-    + '<div class="dtitle"><h2>'+esc(v.title)+'</h2><p>'+fmt(v.sub)+'</p>'+(v.ctx ? '<p class="ctx">'+fmt(v.ctx)+'</p>' : '')+(v.judge?'<span class="judge">'+esc(v.judge)+'</span>':'');
+    + quickStart(d, v);
   if (d.slot){
+    h += '<h2 class="day-heading">'+esc(v.title)+'</h2>';
     const c = v.card;
-    h += '<div class="sx"><span class="bdg'+(isMine(d)?' mine':'')+'">'+(isMine(d)?'我的选择':'推荐方案')+'</span>'
+    h += '<div class="sx day-actions"><span class="bdg'+(isMine(d)?' mine':'')+'">'+(isMine(d)?'我的选择':'推荐方案')+'</span>'
       + (!isMine(d) && d.slot.pending ? '<span class="bdg pend">'+esc(d.slot.pending)+'</span>' : '')
       + '<a class="btn sm ghost" href="#card-'+c.id+'">卡片详情</a>'
       + (presetOf(d) ? '<a class="btn sm ghost" href="#museum">Museum 换日</a>' : '')
-      + '<button type="button" class="btn sm" data-act="toggle-swap" aria-expanded="'+(opts && opts.swap ? 'true' : 'false')+'" aria-controls="swap">换活动</button></div>'
-      + '</div>' + swapPanel(d, opts && opts.swap) + warnHTML(dayWarnings(d), d) + optsPanel(c, d, v.sel) + ticketPanel(c, d);
-  } else h += '</div>';
+      + '<button type="button" class="btn sm" data-act="toggle-swap" aria-expanded="'+(opts && opts.swap ? 'true' : 'false')+'" aria-controls="swap">'+(opts && opts.swap ? '收起' : '换活动')+'</button></div>'
+      + swapPanel(d, opts && opts.swap) + warnHTML(dayWarnings(d), d) + optsPanel(c, d, v.sel) + ticketPanel(c, d);
+  } else {
+    h += '<div class="dtitle"><h2>'+esc(v.title)+'</h2><p>'+fmt(v.sub)+'</p>'
+      + (v.judge ? '<span class="judge">'+esc(v.judge)+'</span>' : '')+'</div>';
+  }
   // the field order: route first, then where to eat, then the way home; planning bits below
   const trio = [['食','eat'],['买','shop'],['观','see']].map(([k,f]) => [k, f, trioGo(v.rel, f)]).filter(([,f,go]) => v[f].length || go);
   h += '<div class="blk"><div class="lbl">今日路线 <span class="en">ROUTE</span></div>'+stepsHTML(v.plan, v.card, tagFor, !!d.slot)+'</div>'
@@ -1292,9 +1301,9 @@ function renderBase(code, focus, sc){
   let h = '<div class="c-'+bs.city+'">'+(sc ? '<a class="back" href="#'+sc+'">← '+BOOK[sc][0]+' · 全部站</a>' : '<a class="back" href="#base">← 两个大本营</a>')
     + '<div class="sign"><div class="top"><div class="kana" lang="ja">'+esc(bs.kana)+'</div><div class="big" lang="ja">'+esc(bs.sign)+'</div><div class="rom">'+esc(bs.ro)+'</div></div>'
     + '<div class="band">'
-    + (prev ? '<a href="#base-'+prev.code+sfx(sc)+'"><small>◀</small><b lang="ja">'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
+    + (prev ? '<a href="#base-'+prev.code+sfx(sc)+'"><small>'+previous+'</small><b lang="ja">'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
     + '<span class="mid">宿 · '+bs.nights+' 泊</span>'
-    + (next ? '<a href="#base-'+next.code+sfx(sc)+'"><b lang="ja">'+esc(next.sign)+'</b><small>▶</small></a>' : '<span class="nil"></span>')
+    + (next ? '<a href="#base-'+next.code+sfx(sc)+'"><b lang="ja">'+esc(next.sign)+'</b><small>'+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span>2027 · '+esc(bs.dates)+'</span><span class="zh" lang="ja">'+esc(bs.stay)+'</span></div></div>'
     + '<div class="dtitle"><p>'+fmt(bs.lead)+'</p><p class="hint">'+esc(bs.hint)+'</p></div>'
     + (sc ? '<p class="scope">从「'+BOOK[sc][0]+'」进来，只看'+scopeLabel(sc)+'。<a href="#base-'+code+'">看全部用途 →</a></p>' : '')
@@ -1355,7 +1364,7 @@ function fbHTML(e, q){
     + mealHTML(e, q) + paras(e.body, q)
     + (e.fam ? '<p class="fm"><b>一家四口</b>　'+fmt(e.fam,q)+'</p>' : '')
     + (e.links.length ? '<div class="lk">'+extLinks(e.links)+'</div>' : '') + '</details>'
-    + (e.map ? '<div class="lk fbm"><a class="map" href="'+esc(e.map)+'" target="_blank" rel="noopener">地图 <span class="ar">↗</span></a></div>' : '') + '</li>';
+    + (e.map ? '<div class="lk fbm"><a class="map" href="'+esc(e.map)+'" target="_blank" rel="noopener">地图 <span class="ar">'+outward+'</span></a></div>' : '') + '</li>';
 }
 function entHTML(s, e, q, b){
   const i = mains(s).indexOf(e)+1;
@@ -1460,9 +1469,9 @@ function renderStation(b, code){
   const h = '<div class="c-'+s.city+'"><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
     + '<div class="sign"><div class="top"><div class="big"'+langAttr(s.sign)+'>'+esc(s.sign)+'</div><div class="rom">'+esc(s.ro)+'</div></div>'
     + '<div class="band">'
-    + (prev ? '<a href="#'+b+'-'+prev.code+'" aria-label="上一站"><small>◀</small><b'+langAttr(prev.sign)+'>'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
+    + (prev ? '<a href="#'+b+'-'+prev.code+'" aria-label="上一站"><small>'+previous+'</small><b'+langAttr(prev.sign)+'>'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
     + '<span class="mid">'+BOOK[b][0]+' '+pad(i+1)+'/'+pad(B.sections.length)+'</span>'
-    + (next ? '<a href="#'+b+'-'+next.code+'" aria-label="下一站"><b'+langAttr(next.sign)+'>'+esc(next.sign)+'</b><small>▶</small></a>' : '<span class="nil"></span>')
+    + (next ? '<a href="#'+b+'-'+next.code+'" aria-label="下一站"><b'+langAttr(next.sign)+'>'+esc(next.sign)+'</b><small>'+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span class="zh"'+langAttr(s.area)+'>'+esc(s.area)+'</span><span class="zh">'+entCount(s)+'</span></div></div>'
     + '<div class="dtitle"><h2>'+esc(s.head)+'</h2>'+(s.lead ? '<p>'+fmt(s.lead)+'</p>' : '')
     + (s.tip ? '<div class="tip"><span class="tl">今天这样挑</span><span>'+fmt(s.tip)+'</span></div>' : '')
@@ -1621,7 +1630,7 @@ function route(keep){
     const os = $('#v-day .optsum');
     optsOpen = keep ? !!(os ? os.open : optsOpen) : false;
     renderDay(+m[1], {swap}); show('day'); tab='trip';
-    if (swap && !keep) target = $('#swap');
+    if (swap && !keep) target = $('#v-day .day-actions');
   }
   else if (h === 'trip' || h === ''){ renderTrip(); show('trip'); idx = true; }
   else if (h === 'cards'){ renderCards(); show('cards'); }
@@ -1707,7 +1716,16 @@ function onAction(e){
     return commit(() => { plan.booked[c.id] = d.id; }, '已登记「'+c.name+'」票面 '+d.date+'（'+keptAt()+'）', {kind:'checked'}); }
   if (a && a.startsWith('io-')) return ioAction(a, b);
   if (a && (a.startsWith('sync-') || a === 'mig-apply')) return syncAction(a, b);
-  if (a === 'toggle-swap'){ const p = $('#swap'), open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); if (open) p.scrollIntoView({block:'start', behavior:'smooth'}); return; }
+  if (a === 'toggle-swap'){
+    const panel = $('#swap'), open = panel.hidden;
+    panel.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? '收起' : '换活动';
+    // Keep the picker state across in-place renders, without adding a Back step.
+    history.replaceState(history.state, '', location.hash.replace(/-swap$/, '')+(open ? '-swap' : ''));
+    if (open) b.closest('.day-actions').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    return;
+  }
   if (a === 'cancel'){ const cf = b.closest('.cf'); const btn = cf.parentElement.querySelector('[data-act="pick"],[data-act="place"]'); cf.remove(); if (btn){ btn.hidden = false; btn.focus(); } return; }
   if (a === 'pick' || a === 'place'){
     const ch = placeChoices(b.dataset.card, b.dataset.day, a === 'pick');
