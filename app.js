@@ -76,14 +76,23 @@ const txt = x => typeof x === 'string' ? x : x.text;
 /* ----- dates ----- */
 function jstToday(){ const d = new Date(Date.now() + 9*3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
 const START = Date.UTC(2027,2,13), END = Date.UTC(2027,2,27);
-const T = jstToday();
-const todayN = (T >= START && T <= END) ? Math.round((T-START)/864e5)+1 : null;
-(function status(){
-  const el = $('#status');
+let todayN, lastJapan, lastLocal;
+function status(){
+  const T = lastJapan = jstToday();
+  lastLocal = isoDay(new Date());
+  todayN = T >= START && T <= END ? (T-START)/864e5+1 : null;
+  const el = $('#trip-date');
   if (todayN) el.innerHTML = '日本今天是 <b>DAY '+pad(todayN)+'</b><a href="#d'+todayN+'">打开今天 →</a>';
   else if (T < START) el.innerHTML = '距出发还有 <b>'+Math.round((START-T)/864e5)+'</b> 天';
   else el.innerHTML = '旅程已结束 · 欢迎回家';
-})();
+}
+// Keep offline and sync marks intact. Deadlines use local dates, the itinerary uses JST.
+function refreshDate(){
+  if (document.hidden || (jstToday() === lastJapan && isoDay(new Date()) === lastLocal)) return;
+  status();
+  if (!$('#v-plan').hidden) return;
+  rerender();
+}
 // weekday from the real date, so a card's closures follow it to whichever day it lands on
 const dowOf = d => { const [m, dd] = d.date.split('/').map(Number); return new Date(2027, m-1, dd).getDay(); };
 
@@ -403,7 +412,7 @@ function dayWarnings(d){
     out.push({k:'verify', t:'登记在 '+d.date+' 的「'+CARDS[cid].name+'」票，这天现在排的是「'+c.name+'」；网页不会改票，实际票务要本人处理。'}));
   const adj = view(d).adj;
   const extras = c.opts.filter(o => !o.group && !o.on && !o.who && sel.includes(o.id)).map(o => o.label);
-  const early = d.fixed.plan.some(x => x.at === 'early');
+  const early = d.fixed.plan.some(x => x.at === 'early' && !x.conditional);
   if (early && c.load === 'far') out.push({k:'pref', t:'上午要先办固定的事（'+(d.fixed.short || []).join('、')+'），再出远门会很赶：提前跟前台说好，或换近一点的卡。'});
   if (extras.length + (c.load === 'far' ? 1 : 0) + (early ? 1 : 0) >= 3 || extras.length >= 3)
     out.push({k:'pref', t:'这天加的东西比较多（'+extras.join('、')+'），孩子的体力可能撑不住；可以取消一两项。'});
@@ -653,9 +662,19 @@ function clause(t){
 // the 接下来 lines under the countdown (trip home only), at most two
 function renderNext(){
   const el = $('#next'), up = upcoming();
-  el.hidden = !up.length;
-  el.innerHTML = up.length ? '<span class="nl">接下来</span><div>'+up.slice(0, 2).map((t, i) => '<a href="#info-todo">'+dueMark(t)+' · <span class="tx">'+esc(clause(t))+'</span>'
-    + (i === 1 && up.length > 2 ? '<span class="more">等 '+(up.length-2)+' 项</span>' : '')+'<span class="ar" aria-hidden="true">→</span></a>').join('')+'</div>' : '';
+  const overdue = up.filter(t => dueState(t) === 'over');
+  const next = up.slice(overdue.length);
+  const rows = [];
+  if (overdue.length > 1) rows.push('<span class="due due-over">已过期 '+overdue.length+' 项</span> · 查看待办');
+  else if (overdue.length) rows.push(dueMark(overdue[0])+' · '+esc(clause(overdue[0])));
+  const slots = 2 - rows.length;
+  next.slice(0, slots).forEach((t, i) => {
+    const more = i === slots-1 && next.length > slots ? '<span class="more">另有 '+(next.length-slots)+' 项</span>' : '';
+    rows.push(dueMark(t)+' · <span class="tx">'+esc(clause(t))+'</span>'+more);
+  });
+  el.hidden = !rows.length;
+  el.innerHTML = rows.length ? '<span class="nl">接下来</span><div>'+rows.map(row =>
+    '<a href="#info-todo">'+row+'<span class="ar" aria-hidden="true">→</span></a>').join('')+'</div>' : '';
 }
 
 /* ----- itinerary ----- */
@@ -663,6 +682,7 @@ function renderTrip(){
   const groups = [];
   D.days.forEach(d => { const g = groups[groups.length-1]; if (g && g.city === d.city) g.days.push(d); else groups.push({city:d.city, days:[d]}); });
   let h = vhead('行程 · 15 站', '每天一个主项目。东京、三岛、大阪的活动日都可以“换活动”，移动日和日期固定的事不跟着变。', '<a class="btn sm ghost" href="#cards">活动卡片 →</a>') + planBanner();
+  h += '<a class="eve-link" href="#info-ord-eve">3/12 出发前夜 · 还车与酒店接驳 →</a>';
   groups.forEach(g => {
     h += '<div class="c-'+g.city+'"><div class="city-h"><span class="nm" lang="ja">'+CITY[g.city][0]+'</span><span class="ro">'+CITY[g.city][1]+'</span><span class="cstay">'+esc(STAY[g.city])+'</span></div>'
       + (D.cards.presets || []).filter(ps => Object.keys(ps.options[0].days).some(id => dayById(id).city === g.city)).map(presetRow).join('')
@@ -698,7 +718,7 @@ function relCard(r){
 // a step that only shows with an add-on branch: it can be dropped. Steps of a pick-one group
 // (e.g. 3/16's morning) always happen in one form, so they read as the main route.
 const addOn = (c, x) => !!(c && x.opt && !(c.opts.find(o => o.id === x.opt) || {}).group);
-const tagFor = (x, c) => (x.fixed ? '<span class="fxt">固定</span>' : addOn(c, x) ? '<span class="fxt">支线</span>' : '') + (x.who ? '<span class="fxt who">'+WHO[x.who]+'</span>' : '');
+const tagFor = (x, c) => (x.fixed ? '<span class="fxt">'+(x.conditional ? '按约定' : '固定')+'</span>' : addOn(c, x) ? '<span class="fxt">支线</span>' : '') + (x.who ? '<span class="fxt who">'+WHO[x.who]+'</span>' : '');
 // Route steps of card c (null on plain days). seg: a time-of-day heading wherever the part of the day
 // changes (activity days and card pages; plain days have no `at`). An add-on step gets a hollow circle.
 // A step may run to several lines: the first is what to do, the rest (fallbacks, details) in small print.
@@ -709,7 +729,7 @@ function stepsHTML(a, c, tags, seg){
     const s = seg && x.at ? SEG[x.at] : null, head = s && s !== last ? '<li class="seg">'+s+'</li>' : '';
     if (s) last = s;
     const [p0, ...rest] = txt(x).split('\n');
-    return head+'<li'+(addOn(c, x) ? ' class="op"' : '')+'>'+fmt(p0)+tags(x, c)+rest.map(p => '<p class="sub">'+fmt(p)+'</p>').join('')+'</li>';
+    return head+'<li'+(addOn(c, x) ? ' class="op"' : '')+'>'+fmt(p0)+tags(x, c)+(x.place ? ' '+placeLink(x.place) : '')+rest.map(p => '<p class="sub">'+fmt(p)+'</p>').join('')+'</li>';
   }).join('')+'</ol>';
 }
 // links from a day's eat/shop/see rows straight to the stations it passes (the same refs as 这一带还能)
@@ -725,9 +745,25 @@ function trioGo(rel, f){
   return go ? '<div class="go">'+go+'</div>' : '';
 }
 // the night's hotel, for a 回酒店 route in Google Maps (not on the last day: no hotel that night)
-function homeLink(d){
+function placeLink(p){
+  return '<a class="point" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener" aria-label="地图打开'+esc(p.label)+'">'+esc(p.label)+' ↗</a>';
+}
+function quickStart(d, v){
+  const branch = v.plan.find(x => x.quick)?.quick;
+  const card = v.card?.quick;
+  const first = d.quick || branch || card;
+  if (!first) return '';
+  const maps = branch && !d.quick && card ? branch.maps.concat(card.maps) : first.maps;
+  const reminder = v.plan.find(x => x.conditional && x.at === 'early');
+  return '<section class="quick" aria-label="出发提示"><div><b>出发</b>'+esc(first.line)+'</div>'
+    + (reminder ? '<small>'+esc(reminder.conditional)+'</small>' : '')
+    + '<div class="lk">'+maps.map(placeLink).join('')+(d.n === 1 ? '<a href="#info-ord-eve">前夜接驳 →</a>' : '')+homeLink(d,true)+'</div></section>';
+}
+function homeLink(d, inline=false){
   const ht = d.n < D.days.length && D.hotels.find(x => x.city === d.city);
-  return ht ? '<div class="lk"><a class="map" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ht.q)+'&travelmode=transit" target="_blank" rel="noopener">回酒店 <span class="ar">↗</span></a></div>' : '';
+  if (!ht) return '';
+  const link = '<a class="map" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ht.q)+'&travelmode=transit" target="_blank" rel="noopener">回酒店 <span class="ar">↗</span></a>';
+  return inline ? link : '<div class="lk">'+link+'</div>';
 }
 function cardMeta(c){
   return '<span>'+SIZE[c.size]+'</span><span>'+LOAD[c.load]+'</span>'+(/须|网购|网票/.test(c.booking) ? '<span>要订票</span>' : '')+(c.closed ? '<span>'+esc(c.closed.text)+'</span>' : '');
@@ -796,6 +832,7 @@ function renderDay(n, opts){
     + '<span class="mid">DAY '+pad(d.n)+(d.n === todayN ? ' <span class="tag-today">TODAY</span>' : '')+'</span>'
     + (next ? '<a href="#d'+next.n+'" aria-label="后一天"><b lang="ja">'+esc(nv.ja)+'</b><small>'+pad(next.n)+' ▶</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span>2027 · '+d.date+' <span class="zh">'+esc(d.dow)+'</span></span><span class="zh"'+langAttr(v.area)+'>'+esc(v.area)+'</span></div></div>'
+    + quickStart(d, v)
     + '<div class="dtitle"><h2>'+esc(v.title)+'</h2><p>'+fmt(v.sub)+'</p>'+(v.ctx ? '<p class="ctx">'+fmt(v.ctx)+'</p>' : '')+(v.judge?'<span class="judge">'+esc(v.judge)+'</span>':'');
   if (d.slot){
     const c = v.card;
@@ -930,8 +967,8 @@ const presetOf = d => (D.cards.presets || []).find(ps => d.id in ps.options[0].d
 const presetMatch = ps => ps.options.find(o => Object.entries(o.days).every(([id, cid]) => cardOf(dayById(id)).id === cid)) || null;
 function presetRow(ps){
   const m = presetMatch(ps), c = CARDS[ps.card], bd = bookedDay(c), placed = placedOn(c.id);
-  const st = bd ? '已登记中签 '+dayById(bd).date+(placed.some(d => d.id === bd) ? '' : '，但行程里那天没有安排') : placed.length ? '模拟安排，还没登记中签' : '';
-  return '<div class="sx preset"><span class="fx">'+esc(ps.title)+'：<b>'+(m ? esc(m.label) : '自定义')+'</b>'+(st ? ' · '+esc(st) : '')+'</span><a class="btn sm" href="#'+ps.id+'">按中签日调整</a></div>';
+  const st = bd ? '已登记中签 '+dayById(bd).date+(placed.some(d => d.id === bd) ? '' : '，但行程里那天没有安排') : placed.length ? '模拟安排，还没登记中签' : '尚未登记中签';
+  return '<div class="sx preset"><span class="fx">'+esc(ps.title)+'：<b>'+(m ? esc(m.label) : '自定义')+'</b>'+(st ? ' · '+esc(st) : '')+'</span><a class="btn sm" href="#'+ps.id+'">预览换日</a></div>';
 }
 function presetRows(ps, o, won){
   const ids = Object.keys(o.days);
@@ -958,7 +995,7 @@ function renderPreset(pid){
     + '<div class="pbar"><span>现在的大阪四天：<b>'+(m ? esc(m.label) : '自定义（和四种安排都不完全一样）')+'</b>。'
     + (bd ? '已登记中签：'+dayById(bd).date+'（'+keptAt()+'，不代表网页替你买了票）。' : '还没登记中签：行程里的 Museum 都是模拟安排。')+'</span>'
     + (bd ? '<button type="button" class="btn sm ghost" data-act="booked-clear" data-card="'+c.id+'">取消中签登记</button>' : '')+'</div>'
-    + '<fieldset class="opts pset"><legend>抽签结果</legend>'
+    + '<fieldset class="opts pset"><legend>选择要预览的方案</legend>'
     + ps.options.map(x => '<label class="opt"><input type="radio" name="ps-'+pid+'" data-act="preset-pick" data-preset="'+pid+'" data-opt="'+x.id+'"'+(x === o ? ' checked' : '')+'><span>'+esc(x.label)+(m === x ? '<small>当前就是这样排的</small>' : '')+'</span></label>').join('')
     + '</fieldset>'
     + '<div class="blk"><div class="lbl">预览 <span class="en">PREVIEW</span></div><ul class="places">'
@@ -977,7 +1014,7 @@ function renderPreset(pid){
         + (changes.length ? '应用：改 '+changes.length+' 天'+(custom.length ? '（含你自选的 '+custom.length+' 天）' : '') : '登记中签')+'</button>'
       : '<p class="small">当前已经是这个安排。</p>')
     + '</div>' + (block ? '<p class="small">'+esc(block.r.block)+'</p>' : '')
-    + '<p class="small">只改这四天；3/25 上午寄箱、酒店和其他固定事项不动。应用后可以撤销。</p></div>';
+    + '<p class="small">只调整这四天的活动，寄箱提醒、酒店和其他固定事项不动。应用后可以撤销。</p></div>';
   $('#v-museum').innerHTML = h;
 }
 function applyPreset(pid, oid){
@@ -2077,6 +2114,7 @@ function rerender(key){
   else if (key !== undefined) restoreFocus(null);
 }
 function boot(){
+  status();
   D.cards.cards.forEach(c => { CARDS[c.id] = c; });
   TAGS = dict(D.cards.tags); D.cards.aliases = dict(D.cards.aliases);
   D.apx.forEach(a => a.parts.forEach(p => { APX[p.id] = {p, a}; APX_ORDER.push(p.id); }));
@@ -2107,6 +2145,9 @@ function boot(){
   });
   route();
   startCloud();
+  addEventListener('pageshow', refreshDate);
+  document.addEventListener('visibilitychange', refreshDate);
+  setInterval(refreshDate, 60000);
 }
 /* ----- offline copy (sw.js) ----- */
 // sw.js marks what it served from its saved copy (x-jp27-from-cache) and when that copy was saved
