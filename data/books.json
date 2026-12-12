@@ -40,7 +40,9 @@
         "url": "https://www.jgroup.jp/brand/2100/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%AA%E5%8C%A0+%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%AA%E5%8C%A0+%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba",
+      "zone": "akiba",
+      "id": "unasho"
      },
      {
       "id": "yodobashi-akiba-food",
@@ -55,7 +57,8 @@
         "url": "https://www.yodobashi-akiba.com/restaurant/yy_unas.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3",
+      "zone": "akiba"
      },
      {
       "id": "nikuyayokocho-akiba",
@@ -83,7 +86,8 @@
         "url": "https://tabelog.com/tokyo/A1310/A131001/13252988/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E5%B1%8B%E6%A8%AA%E4%B8%81%20%E7%A7%8B%E8%91%89%E5%8E%9F%20BiTO%20AKIBA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E5%B1%8B%E6%A8%AA%E4%B8%81%20%E7%A7%8B%E8%91%89%E5%8E%9F%20BiTO%20AKIBA",
+      "zone": "akiba"
      },
      {
       "id": "kizunasushi-akiba",
@@ -115,7 +119,8 @@
         "url": "https://tabelog.com/tokyo/A1310/A131001/13219829/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%A5%E3%81%AA%E3%81%99%E3%81%97%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%A5%E3%81%AA%E3%81%99%E3%81%97%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97",
+      "zone": "akiba"
      },
      {
       "id": "back-to-okachimachi",
@@ -134,7 +139,8 @@
         "url": "https://restaurant.imahan.com/ueno/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%BE%92%E7%94%BA%E9%A7%85"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%BE%92%E7%94%BA%E9%A7%85",
+      "zone": "ueno"
      }
     ]
    },
@@ -179,7 +185,8 @@
         1000,
         1999
        ]
-      }
+      },
+      "zone": "kanda"
      }
     ]
    },
@@ -224,7 +231,8 @@
         5000,
         5999
        ]
-      }
+      },
+      "zone": "shibuya"
      },
      {
       "name": "渋谷PARCO 7F 博多天ぷら たかお",
@@ -251,7 +259,9 @@
         "url": "https://shibuya.parco.jp/floor/detail/?f=7f"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%9F%E3%81%8B%E3%81%8A+%E6%B8%8B%E8%B0%B7%E3%83%91%E3%83%AB%E3%82%B3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%9F%E3%81%8B%E3%81%8A+%E6%B8%8B%E8%B0%B7%E3%83%91%E3%83%AB%E3%82%B3",
+      "zone": "shibuya",
+      "id": "takao"
      },
      {
       "name": "Jikasei MENSHO 渋谷PARCO B1",
@@ -274,7 +284,9 @@
         "url": "https://shibuya.parco.jp/shop/detail/?cd=025743"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=Jikasei+MENSHO+%E6%B8%8B%E8%B0%B7PARCO"
+      "map": "https://www.google.com/maps/search/?api=1&query=Jikasei+MENSHO+%E6%B8%8B%E8%B0%B7PARCO",
+      "zone": "shibuya",
+      "id": "mensho"
      },
      {
       "id": "nishimura",
@@ -288,7 +300,8 @@
         "url": "https://snfruits.com/shop/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E8%A5%BF%E6%9D%91%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC+%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E8%A5%BF%E6%9D%91%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC+%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97",
+      "zone": "shibuya"
      },
      {
       "id": "shibuya109-sweets",
@@ -303,7 +316,8 @@
         "url": "https://shibuya109.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA109+%E6%B8%8B%E8%B0%B7"
+      "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA109+%E6%B8%8B%E8%B0%B7",
+      "zone": "shibuya"
      },
      {
       "name": "茶亭 羽當",
@@ -326,7 +340,9 @@
         "url": "https://coffee-station.jp/archives/28535"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E4%BA%AD%20%E7%BE%BD%E7%95%B6%20%E6%B8%8B%E8%B0%B71-15-19"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E4%BA%AD%20%E7%BE%BD%E7%95%B6%20%E6%B8%8B%E8%B0%B71-15-19",
+      "zone": "shibuya",
+      "id": "hato"
      }
     ]
    },
@@ -371,7 +387,8 @@
         "url": "https://tabelog.com/tokyo/A1304/A130401/13297712/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%81%8D%E3%81%AB%E3%81%8F%E4%BA%AD%20%E5%85%AD%E6%AD%8C%E4%BB%99%20%E8%A5%BF%E5%8F%A3%E6%9C%AC%E5%BA%97%20%E8%A5%BF%E6%96%B0%E5%AE%BF1-10-2"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%81%8D%E3%81%AB%E3%81%8F%E4%BA%AD%20%E5%85%AD%E6%AD%8C%E4%BB%99%20%E8%A5%BF%E5%8F%A3%E6%9C%AC%E5%BA%97%20%E8%A5%BF%E6%96%B0%E5%AE%BF1-10-2",
+      "zone": "shinjuku"
      }
     ]
    },
@@ -412,7 +429,8 @@
         10000,
         14999
        ]
-      }
+      },
+      "zone": "asakusa"
      },
      {
       "id": "kamameshi-haru",
@@ -452,7 +470,8 @@
         3000,
         3999
        ]
-      }
+      },
+      "zone": "asakusa"
      },
      {
       "name": "大黒家天麩羅",
@@ -475,7 +494,9 @@
         "url": "https://asakusa-shoren.jp/stores/819/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%BB%92%E5%AE%B6%E5%A4%A9%E9%BA%A9%E7%BE%85+%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%BB%92%E5%AE%B6%E5%A4%A9%E9%BA%A9%E7%BE%85+%E6%9C%AC%E5%BA%97",
+      "zone": "asakusa",
+      "id": "daikokuya"
      },
      {
       "id": "tenya-asakusa",
@@ -490,7 +511,8 @@
         "url": "https://www.tenya.co.jp/shop/tokyo/taitou/asakusa.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC%E3%81%A6%E3%82%93%E3%82%84+%E6%B5%85%E8%8D%89%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC%E3%81%A6%E3%82%93%E3%82%84+%E6%B5%85%E8%8D%89%E5%BA%97",
+      "zone": "asakusa"
      },
      {
       "id": "shitamachi-deli",
@@ -504,7 +526,8 @@
         "url": "https://www.matsuya.com/asakusa/news/2026/0217/sitamachi-deli/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%E6%B5%85%E8%8D%89+%E6%B5%85%E8%8D%89%E3%81%94%E3%81%A1%E3%81%9D%E3%81%86%E6%A8%AA%E4%B8%81"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%E6%B5%85%E8%8D%89+%E6%B5%85%E8%8D%89%E3%81%94%E3%81%A1%E3%81%9D%E3%81%86%E6%A8%AA%E4%B8%81",
+      "zone": "asakusa"
      },
      {
       "id": "toriton",
@@ -536,7 +559,8 @@
         "url": "https://www.tokyo-solamachi.jp/pdf/floorguide/floorguide_ja.pdf"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E8%BB%A2%E5%AF%BF%E3%81%97%E3%83%88%E3%83%AA%E3%83%88%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E8%BB%A2%E5%AF%BF%E3%81%97%E3%83%88%E3%83%AA%E3%83%88%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97",
+      "zone": "oshiage"
      },
      {
       "id": "kirby-tokyo",
@@ -558,7 +582,8 @@
         "url": "https://kirbycafe.jp/cafe/faq/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%BC%E3%83%93%E3%82%A3%E3%82%AB%E3%83%95%E3%82%A7+TOKYO+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%BC%E3%83%93%E3%82%A3%E3%82%AB%E3%83%95%E3%82%A7+TOKYO+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81",
+      "zone": "oshiage"
      },
      {
       "id": "solamachi-food",
@@ -573,7 +598,8 @@
         "url": "https://www.tokyo-solamachi.jp/pdf/floorguide/floorguide_ja.pdf"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81+%E3%82%BF%E3%83%99%E3%83%86%E3%83%A9%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81+%E3%82%BF%E3%83%99%E3%83%86%E3%83%A9%E3%82%B9",
+      "zone": "oshiage"
      }
     ]
    },
@@ -618,7 +644,8 @@
         2000,
         2999
        ]
-      }
+      },
+      "zone": "ryogoku"
      }
     ]
    },
@@ -646,7 +673,8 @@
         "url": "https://mitsui-shopping-park.com/lalaport/toyosu/shopguide/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2+%E3%83%9E%E3%83%AA%E3%83%BC%E3%83%8A%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2+%E3%83%9E%E3%83%AA%E3%83%BC%E3%83%8A%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3",
+      "zone": "toyosu"
      },
      {
       "name": "豊洲 千客万来｜十割そば・江戸前天ぷら 囲炉裏",
@@ -673,7 +701,9 @@
         "url": "https://www.toyosu-senkyakubanrai.jp/262/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2+%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5+%E5%9B%B2%E7%82%89%E8%A3%8F"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2+%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5+%E5%9B%B2%E7%82%89%E8%A3%8F",
+      "zone": "toyosu",
+      "id": "senkyaku"
      },
      {
       "name": "アクアシティお台場｜東京ラーメン国技館 舞",
@@ -686,7 +716,9 @@
         "url": "https://www.aquacity.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4+%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%9B%BD%E6%8A%80%E9%A4%A8+%E8%88%9E"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4+%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%9B%BD%E6%8A%80%E9%A4%A8+%E8%88%9E",
+      "zone": "odaiba",
+      "id": "aquacity"
      },
      {
       "id": "back-to-room",
@@ -705,7 +737,8 @@
         "url": "https://www.toyosu-senkyakubanrai.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO"
+      "map": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO",
+      "zone": "toyosu"
      }
     ]
    },
@@ -731,7 +764,9 @@
         "url": "https://www.tokyoeki-1bangai.co.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88",
+      "zone": "tokyo-st",
+      "id": "ramen-street"
      },
      {
       "name": "東京おかしランド",
@@ -744,7 +779,9 @@
         "url": "https://www.tokyoeki-1bangai.co.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%81%8A%E3%81%8B%E3%81%97%E3%83%A9%E3%83%B3%E3%83%89"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%81%8A%E3%81%8B%E3%81%97%E3%83%A9%E3%83%B3%E3%83%89",
+      "zone": "tokyo-st",
+      "id": "okashi"
      },
      {
       "id": "tokyo-station-bento",
@@ -759,7 +796,8 @@
         "url": "https://www.tokyoeki-1bangai.co.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E3%81%8A%E5%BC%81%E5%BD%93"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E3%81%8A%E5%BC%81%E5%BD%93",
+      "zone": "tokyo-st"
      }
     ]
    },
@@ -1081,7 +1119,9 @@
         "url": "https://shop.kurasushi.co.jp/detail/547"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8+%E3%81%AA%E3%82%93%E3%81%B0%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8+%E3%81%AA%E3%82%93%E3%81%B0%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97",
+      "zone": "nippon",
+      "id": "kura"
      },
      {
       "id": "chitose",
@@ -1095,7 +1135,8 @@
         "url": "https://www.chitose-nikusui.com/chitose/bekkan.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E3%81%A8%E3%81%9B+%E3%81%B9%E3%81%A3%E3%81%8B%E3%82%93"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E3%81%A8%E3%81%9B+%E3%81%B9%E3%81%A3%E3%81%8B%E3%82%93",
+      "zone": "namba"
      },
      {
       "base": "O18",
@@ -1118,7 +1159,8 @@
         "url": "https://nambacity.com/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9",
+      "zone": "namba"
      },
      {
       "base": "O21",
@@ -1158,7 +1200,9 @@
         "url": "https://www.kushikatu-daruma.com/location/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE+%E6%96%B0%E4%B8%96%E7%95%8C%E7%B7%8F%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E3%81%8B%E3%81%A4%E3%81%A0%E3%82%8B%E3%81%BE+%E6%96%B0%E4%B8%96%E7%95%8C%E7%B7%8F%E6%9C%AC%E5%BA%97",
+      "zone": "shinsekai",
+      "id": "daruma"
      },
      {
       "name": "てんしば SORAIRO KITCHEN",
@@ -1171,7 +1215,9 @@
         "url": "https://www.tennoji-park.jp/facility"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=SORAIRO+KITCHEN+in+TENSHIBA+PARK"
+      "map": "https://www.google.com/maps/search/?api=1&query=SORAIRO+KITCHEN+in+TENSHIBA+PARK",
+      "zone": "tennoji",
+      "id": "sora"
      },
      {
       "id": "abeno-food",
@@ -1186,7 +1232,8 @@
         "url": "https://abenoharukas.d-kintetsu.co.jp/restaurant/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B9%E3%81%AE%E3%83%8F%E3%83%AB%E3%82%AB%E3%82%B9+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3",
+      "zone": "tennoji"
      },
      {
       "id": "etoile-tennoji",
@@ -1218,7 +1265,8 @@
         "url": "https://tabelog.com/osaka/A2701/A270203/27006144/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%83%BD%E3%82%B7%E3%83%86%E3%82%A3%20%E5%A4%A7%E9%98%AA%E5%A4%A9%E7%8E%8B%E5%AF%BA%20%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20%E3%82%A8%E3%83%88%E3%83%AF%E3%83%BC%E3%83%AB"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%83%BD%E3%82%B7%E3%83%86%E3%82%A3%20%E5%A4%A7%E9%98%AA%E5%A4%A9%E7%8E%8B%E5%AF%BA%20%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20%E3%82%A8%E3%83%88%E3%83%AF%E3%83%BC%E3%83%AB",
+      "zone": "tennoji"
      }
     ]
    },
@@ -1259,7 +1307,8 @@
         "url": "https://www.jojoen.co.jp/shop/jojoen/lucua/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8F%99%E3%80%85%E8%8B%91+%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8F%99%E3%80%85%E8%8B%91+%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA%E5%BA%97",
+      "zone": "umeda"
      },
      {
       "id": "no8-umeda",
@@ -1291,7 +1340,8 @@
         "url": "https://tabelog.com/osaka/A2701/A270101/27130393/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E5%8F%B8%E3%81%A8%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6%20No.8%20%E6%A2%85%E7%94%B0%E5%BA%97%20%E5%A0%82%E5%B1%B1%E7%94%BA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E5%8F%B8%E3%81%A8%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6%20No.8%20%E6%A2%85%E7%94%B0%E5%BA%97%20%E5%A0%82%E5%B1%B1%E7%94%BA",
+      "zone": "umeda"
      },
      {
       "id": "lucua-south-14f",
@@ -1306,7 +1356,8 @@
         "url": "https://www.lucua.jp/en/floormap/southshop.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2+%E3%82%B5%E3%82%A6%E3%82%B9+14F"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2+%E3%82%B5%E3%82%A6%E3%82%B9+14F",
+      "zone": "umeda"
      },
      {
       "name": "阪神名物 いか焼き／スナックパーク",
@@ -1319,7 +1370,9 @@
         "url": "https://catalog.hankyu-hanshin-dept.co.jp/hankyu/brand/?bd=hsb_ikayaki&btm=0&cp=snack15"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97+%E3%82%B9%E3%83%8A%E3%83%83%E3%82%AF%E3%83%91%E3%83%BC%E3%82%AF+%E3%81%84%E3%81%8B%E7%84%BC%E3%81%8D"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97+%E3%82%B9%E3%83%8A%E3%83%83%E3%82%AF%E3%83%91%E3%83%BC%E3%82%AF+%E3%81%84%E3%81%8B%E7%84%BC%E3%81%8D",
+      "zone": "umeda",
+      "id": "ikayaki"
      },
      {
       "id": "umeda-depachika",
@@ -1329,7 +1382,8 @@
       "body": "没有一家餐厅能让全家同时开心时，每人挑一份便当或点心带回酒店，是很灵活的晚饭备选。",
       "fam": "常温点心适合做伴手礼；熟食和生鲜点心适合当天吃。",
       "links": [],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97+%E3%83%87%E3%83%91%E5%9C%B0%E4%B8%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97+%E3%83%87%E3%83%91%E5%9C%B0%E4%B8%8B",
+      "zone": "umeda"
      }
     ]
    },
@@ -1370,7 +1424,8 @@
         "url": "https://tabelog.com/osaka/A2701/A270103/27002291/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%87%E4%B8%A1%20%E5%8D%97%E6%A3%AE%E7%94%BA%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%87%E4%B8%A1%20%E5%8D%97%E6%A3%AE%E7%94%BA%E5%BA%97",
+      "zone": "minami"
      }
     ]
    },
@@ -1404,7 +1459,9 @@
         "url": "https://www.kaiyukan.com/about/news/20748.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9",
+      "zone": "port",
+      "id": "market"
      },
      {
       "name": "大阪城公園｜JO-TERRACE OSAKA 一侧",
@@ -1417,7 +1474,9 @@
         "url": "https://osaka-info.jp/spot/osaka-castle-park/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=JO-TERRACE+OSAKA"
+      "map": "https://www.google.com/maps/search/?api=1&query=JO-TERRACE+OSAKA",
+      "zone": "castle",
+      "id": "jo-terrace"
      }
     ]
    },
@@ -1447,7 +1506,9 @@
         "url": "https://nakatanidou.jp/item/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%B0%B7%E5%A0%82+%E5%A5%88%E8%89%AF+%E6%A9%8B%E6%9C%AC%E7%94%BA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%B0%B7%E5%A0%82+%E5%A5%88%E8%89%AF+%E6%A9%8B%E6%9C%AC%E7%94%BA",
+      "zone": "nara",
+      "id": "nakatanido"
      },
      {
       "name": "釜めし 志津香 公園店",
@@ -1474,7 +1535,9 @@
         "url": "https://kamameshi-shizuka.jp/free/reservation"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E3%82%81%E3%81%97+%E5%BF%97%E6%B4%A5%E9%A6%99+%E5%85%AC%E5%9C%92%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E3%82%81%E3%81%97+%E5%BF%97%E6%B4%A5%E9%A6%99+%E5%85%AC%E5%9C%92%E5%BA%97",
+      "zone": "nara",
+      "id": "shizuka"
      },
      {
       "name": "柿の葉すし本舗たなか 奈良ショップ",
@@ -1487,7 +1550,9 @@
         "url": "https://www.kakinohasushi.co.jp/shop/shop06/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9F%BF%E3%81%AE%E8%91%89%E3%81%99%E3%81%97%E6%9C%AC%E8%88%97%E3%81%9F%E3%81%AA%E3%81%8B+%E5%A5%88%E8%89%AF%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9F%BF%E3%81%AE%E8%91%89%E3%81%99%E3%81%97%E6%9C%AC%E8%88%97%E3%81%9F%E3%81%AA%E3%81%8B+%E5%A5%88%E8%89%AF%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97",
+      "zone": "nara",
+      "id": "kaki"
      }
     ]
    },
@@ -1634,7 +1699,8 @@
         "url": "https://www.akihabara-beep.com/company/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=BEEP+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97+SEEKBASE+%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA15-1"
+      "map": "https://www.google.com/maps/search/?api=1&query=BEEP+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97+SEEKBASE+%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA15-1",
+      "zone": "akiba"
      },
      {
       "id": "second-base",
@@ -1648,7 +1714,8 @@
         "url": "https://www.2ndbase.jp/html/page17.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=2nd+BASE+%E7%A7%8B%E8%91%89%E5%8E%9F+SEEKBASE"
+      "map": "https://www.google.com/maps/search/?api=1&query=2nd+BASE+%E7%A7%8B%E8%91%89%E5%8E%9F+SEEKBASE",
+      "zone": "akiba"
      },
      {
       "name": "ヨドバシAkiba",
@@ -1665,7 +1732,9 @@
         "url": "https://www.yodobashi.com/product/100000001003183627/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9+%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9+%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba",
+      "zone": "akiba",
+      "id": "yodobashi"
      },
      {
       "id": "jins-akiba",
@@ -1683,7 +1752,8 @@
         "url": "https://www.atre.co.jp/akihabara/shop/5659/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=JINS%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=JINS%20%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7Akiba%E5%BA%97",
+      "zone": "akiba"
      },
      {
       "name": "スーパーポテト 秋葉原店",
@@ -1696,7 +1766,9 @@
         "url": "https://www.superpotato.com/shop/akihabara/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97",
+      "zone": "akiba",
+      "id": "potato"
      },
      {
       "name": "駿河屋 秋葉原ゲーム館",
@@ -1709,7 +1781,9 @@
         "url": "https://www.suruga-ya.jp/blog/?q=260925_akihabara_renewal_repo.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%A7%BF%E6%B2%B3%E5%B1%8B+%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%B2%E3%83%BC%E3%83%A0%E9%A4%A8"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%A7%BF%E6%B2%B3%E5%B1%8B+%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%B2%E3%83%BC%E3%83%A0%E9%A4%A8",
+      "zone": "akiba",
+      "id": "surugaya"
      },
      {
       "name": "まんだらけ コンプレックス",
@@ -1722,7 +1796,9 @@
         "url": "https://www.mandarake.co.jp/dir/cmp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%93%E3%81%A0%E3%82%89%E3%81%91+%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%93%E3%81%A0%E3%82%89%E3%81%91+%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9",
+      "zone": "akiba",
+      "id": "mandarake"
      },
      {
       "name": "SMT／Persona／428 资料与旧软件",
@@ -1739,7 +1815,9 @@
         "url": "https://www.suruga-ya.jp/blog/?q=260925_akihabara_renewal_repo.html"
        }
       ],
-      "map": null
+      "map": null,
+      "zone": "akiba",
+      "id": "atlus"
      },
      {
       "name": "アニメイト秋葉原",
@@ -1752,7 +1830,9 @@
         "url": "https://www.animate.co.jp/shop/akihabara/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%A4%E3%83%88%E7%A7%8B%E8%91%89%E5%8E%9F"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%A4%E3%83%88%E7%A7%8B%E8%91%89%E5%8E%9F",
+      "zone": "akiba",
+      "id": "animate"
      }
     ]
    },
@@ -1782,7 +1862,9 @@
         "url": "https://shop.pokemon.co.jp/en/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=Nintendo+TOKYO"
+      "map": "https://www.google.com/maps/search/?api=1&query=Nintendo+TOKYO",
+      "zone": "shibuya",
+      "id": "nintendo-tokyo"
      },
      {
       "id": "sega-tokyo",
@@ -1800,7 +1882,8 @@
         "url": "https://www.sega.jp/segastore/topics/detail/9/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=SEGA+STORE+TOKYO"
+      "map": "https://www.google.com/maps/search/?api=1&query=SEGA+STORE+TOKYO",
+      "zone": "shibuya"
      }
     ]
    },
@@ -1821,7 +1904,9 @@
       "body": "扇子、手巾等小型和风杂货。",
       "fam": "买点心先看保质期。",
       "links": [],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89+%E4%BB%B2%E8%A6%8B%E4%B8%96%E5%95%86%E5%BA%97%E8%A1%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89+%E4%BB%B2%E8%A6%8B%E4%B8%96%E5%95%86%E5%BA%97%E8%A1%97",
+      "zone": "asakusa",
+      "id": "nakamise"
      },
      {
       "name": "ソラマチ：食品与生活小物",
@@ -1834,7 +1919,9 @@
         "url": "https://www.tokyo-solamachi.jp/pdf/floorguide/floorguide_ja.pdf"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81",
+      "zone": "oshiage",
+      "id": "solamachi"
      },
      {
       "name": "かっぱ橋道具街：釜浅商店／飯田屋",
@@ -1851,7 +1938,9 @@
         "url": "https://www.kappabashi.or.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E6%B5%85%E5%95%86%E5%BA%97+%E5%90%88%E7%BE%BD%E6%A9%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%87%9C%E6%B5%85%E5%95%86%E5%BA%97+%E5%90%88%E7%BE%BD%E6%A9%8B",
+      "zone": "kappa",
+      "id": "kitchen"
      }
     ]
    },
@@ -1881,7 +1970,9 @@
         "url": "https://www.unicorn-gundam-statue.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=THE+GUNDAM+BASE+TOKYO"
+      "map": "https://www.google.com/maps/search/?api=1&query=THE+GUNDAM+BASE+TOKYO",
+      "zone": "odaiba",
+      "id": "gundam"
      },
      {
       "name": "東京キャラクターストリート",
@@ -1894,7 +1985,9 @@
         "url": "https://www.tokyoeki-1bangai.co.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88",
+      "zone": "tokyo-st",
+      "id": "character"
      },
      {
       "name": "東京おかしランド／グランスタ ギフトパレット",
@@ -1907,7 +2000,9 @@
         "url": "https://www.tokyoeki-1bangai.co.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%AE%E3%83%95%E3%83%88%E3%83%91%E3%83%AC%E3%83%83%E3%83%88"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%AE%E3%83%95%E3%83%88%E3%83%91%E3%83%AC%E3%83%83%E3%83%88",
+      "zone": "tokyo-st",
+      "id": "shop-okashi"
      },
      {
       "name": "丸善 丸の内本店",
@@ -1920,7 +2015,9 @@
         "url": "https://www.maruzenjunkudo.co.jp/pages/shoplist"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%96%84+%E4%B8%B8%E3%81%AE%E5%86%85%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E5%96%84+%E4%B8%B8%E3%81%AE%E5%86%85%E6%9C%AC%E5%BA%97",
+      "zone": "tokyo-st",
+      "id": "maruzen"
      }
     ]
    },
@@ -1946,7 +2043,9 @@
         "url": "https://www.cameranonaniwa.co.jp/store/ginza/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A2%E3%83%B3%E7%A4%BE+%E9%8A%80%E5%BA%A7%E6%95%99%E4%BC%9A%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%83%A2%E3%83%B3%E7%A4%BE+%E9%8A%80%E5%BA%A7%E6%95%99%E4%BC%9A%E5%BA%97",
+      "zone": "ginza",
+      "id": "lemon"
      },
      {
       "name": "三共カメラ 銀座店",
@@ -1959,7 +2058,9 @@
         "url": "https://photoandculture-tokyo.com/shopdet.php?i=109"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%85%B1%E3%82%AB%E3%83%A1%E3%83%A9+%E9%8A%80%E5%BA%A7"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%85%B1%E3%82%AB%E3%83%A1%E3%83%A9+%E9%8A%80%E5%BA%A7",
+      "zone": "ginza",
+      "id": "sankyo"
      },
      {
       "name": "莱卡和老机器：スキヤカメラ／カツミ堂",
@@ -1972,7 +2073,9 @@
         "url": "https://www.katsumido-camera.com/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AD%E3%83%A4%E3%82%AB%E3%83%A1%E3%83%A9+%E9%8A%80%E5%BA%A7"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AD%E3%83%A4%E3%82%AB%E3%83%A1%E3%83%A9+%E9%8A%80%E5%BA%A7",
+      "zone": "ginza",
+      "id": "leica"
      },
      {
       "name": "銀座 伊東屋",
@@ -1985,7 +2088,9 @@
         "url": "https://www.ito-ya.co.jp/ext/store/ginza/ginza/index.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%8A%80%E5%BA%A7+%E4%BC%8A%E6%9D%B1%E5%B1%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%8A%80%E5%BA%A7+%E4%BC%8A%E6%9D%B1%E5%B1%8B",
+      "zone": "ginza",
+      "id": "itoya"
      }
     ]
    },
@@ -2102,7 +2207,9 @@
         "url": "https://www.superpotato.com/shop/otaroad/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88+%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88+%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97",
+      "zone": "nippon",
+      "id": "potato-osaka"
      },
      {
       "id": "game-tanteidan",
@@ -2116,7 +2223,8 @@
         "url": "https://game-tanteidan.com/main/omise/oindex.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B2%E3%83%BC%E3%83%A0%E6%8E%A2%E5%81%B5%E5%9B%A3+%E5%A4%A7%E9%98%AA+%E6%97%A5%E6%9C%AC%E6%A9%8B5-7-18"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B2%E3%83%BC%E3%83%A0%E6%8E%A2%E5%81%B5%E5%9B%A3+%E5%A4%A7%E9%98%AA+%E6%97%A5%E6%9C%AC%E6%A9%8B5-7-18",
+      "zone": "nippon"
      },
      {
       "name": "まんだらけ グランドカオス",
@@ -2129,7 +2237,9 @@
         "url": "https://www.mandarake.co.jp/dir/gcs/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%93%E3%81%A0%E3%82%89%E3%81%91+%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AB%E3%82%AA%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%93%E3%81%A0%E3%82%89%E3%81%91+%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AB%E3%82%AA%E3%82%B9",
+      "zone": "nippon",
+      "id": "grand-chaos"
      },
      {
       "name": "アニメイト 大阪日本橋",
@@ -2142,7 +2252,9 @@
         "url": "https://www.animate.co.jp/shop/nipponbashi/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%A4%E3%83%88%E5%A4%A7%E9%98%AA%E6%97%A5%E6%9C%AC%E6%A9%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%8B%E3%83%A1%E3%82%A4%E3%83%88%E5%A4%A7%E9%98%AA%E6%97%A5%E6%9C%AC%E6%A9%8B",
+      "zone": "nippon",
+      "id": "animate-osaka"
      },
      {
       "name": "千日前道具屋筋",
@@ -2155,7 +2267,9 @@
         "url": "https://www.doguyasuji.or.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B",
+      "zone": "namba",
+      "id": "shop-doguya"
      }
     ]
    },
@@ -2189,7 +2303,9 @@
         "url": "https://shop.pokemon.co.jp/en/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=Nintendo+OSAKA"
+      "map": "https://www.google.com/maps/search/?api=1&query=Nintendo+OSAKA",
+      "zone": "umeda",
+      "id": "nintendo-osaka"
      },
      {
       "name": "@cosme OSAKA",
@@ -2202,7 +2318,9 @@
         "url": "https://www.cosme.net/store/shop/osaka/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%40cosme+OSAKA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%40cosme+OSAKA",
+      "zone": "umeda",
+      "id": "cosme"
      },
      {
       "name": "梅田ロフト",
@@ -2215,7 +2333,9 @@
         "url": "https://www.loft.co.jp/shop_list/detail.php?shop_id=143"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88+%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88+%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97",
+      "zone": "umeda",
+      "id": "loft"
      },
      {
       "name": "紀伊國屋書店 梅田本店／グランフロント大阪店",
@@ -2232,7 +2352,9 @@
         "url": "https://store.kinokuniya.co.jp/store/grand-front-osaka-store/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E7%B4%80%E4%BC%8A%E5%9C%8B%E5%B1%8B%E6%9B%B8%E5%BA%97+%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E7%B4%80%E4%BC%8A%E5%9C%8B%E5%B1%8B%E6%9B%B8%E5%BA%97+%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97",
+      "zone": "umeda",
+      "id": "kinokuniya"
      },
      {
       "name": "キデイランド大阪梅田店",
@@ -2245,7 +2367,9 @@
         "url": "https://www.kiddyland.co.jp/shoplist/umeda/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%87%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%87%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%E5%BA%97",
+      "zone": "umeda",
+      "id": "kiddy"
      },
      {
       "name": "カメラのナニワ 梅田中古買取センター",
@@ -2258,7 +2382,9 @@
         "url": "https://www.cameranonaniwa.co.jp/store/umeda-kaitori/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E3%83%8A%E3%83%8B%E3%83%AF+%E6%A2%85%E7%94%B0%E4%B8%AD%E5%8F%A4%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E3%83%8A%E3%83%8B%E3%83%AF+%E6%A2%85%E7%94%B0%E4%B8%AD%E5%8F%A4%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "zone": "umeda",
+      "id": "naniwa"
      },
      {
       "id": "grand-calbee",
@@ -2272,7 +2398,8 @@
         "url": "https://www.calbee.co.jp/grandcalbee/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%E3%83%BC+%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%E3%83%BC+%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97",
+      "zone": "umeda"
      }
     ]
    },
@@ -2302,7 +2429,9 @@
         "url": "https://www.kaiyukan.com/thv/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%81%8A%E9%A4%A8+%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%81%8A%E9%A4%A8+%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97",
+      "zone": "port",
+      "id": "kaiyukan-shop"
      },
      {
       "name": "天保山マーケットプレース小店",
@@ -2319,7 +2448,9 @@
         "url": "https://www.kaiyukan.com/about/news/20748.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9",
+      "zone": "port",
+      "id": "shop-market"
      }
     ]
    },
@@ -2589,7 +2720,9 @@
         "url": "https://www.uenotoshogu.com/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E6%9D%B1%E7%85%A7%E5%AE%AE"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E6%9D%B1%E7%85%A7%E5%AE%AE",
+      "zone": "ueno",
+      "id": "toshogu"
      },
      {
       "name": "不忍池・弁天堂",
@@ -2602,7 +2735,9 @@
         "url": "https://bentendo.kaneiji.jp/about"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8D%E5%BF%8D%E6%B1%A0+%E5%BC%81%E5%A4%A9%E5%A0%82"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8D%E5%BF%8D%E6%B1%A0+%E5%BC%81%E5%A4%A9%E5%A0%82",
+      "zone": "ueno",
+      "id": "shinobazu"
      },
      {
       "name": "東京国立博物館｜本館の一部だけ",
@@ -2615,7 +2750,9 @@
         "url": "https://www.tnm.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8",
+      "zone": "ueno",
+      "id": "tohaku"
      },
      {
       "name": "湯島天満宮",
@@ -2628,7 +2765,9 @@
         "url": "https://www.gotokyo.org/jp/spot/116/index.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E5%B3%B6%E5%A4%A9%E6%BA%80%E5%AE%AE"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E5%B3%B6%E5%A4%A9%E6%BA%80%E5%AE%AE",
+      "zone": "ueno",
+      "id": "yushima"
      }
     ]
    },
@@ -2654,7 +2793,9 @@
         "url": "https://www.kahaku.go.jp/riyou/nyukan-annai/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8",
+      "zone": "ueno",
+      "id": "kahaku"
      },
      {
       "name": "COMPASS（親子で探検する広場）",
@@ -2671,7 +2812,9 @@
         "url": "https://www.kahaku.go.jp/learning/compass/ticket.php"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8+%E3%82%B3%E3%83%B3%E3%83%91%E3%82%B9"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8+%E3%82%B3%E3%83%B3%E3%83%91%E3%82%B9",
+      "zone": "ueno",
+      "id": "compass"
      },
      {
       "name": "上野公園短散步：展馆前后的缓冲",
@@ -2684,7 +2827,9 @@
         "url": "https://www.kahaku.go.jp/riyou/nyukan-annai/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E5%85%AC%E5%9C%92",
+      "zone": "ueno",
+      "id": "park"
      }
     ]
    },
@@ -2714,7 +2859,9 @@
         "url": "https://www.kandamyoujin.or.jp/access/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E7%94%B0%E6%98%8E%E7%A5%9E"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E7%94%B0%E6%98%8E%E7%A5%9E",
+      "zone": "kanda",
+      "id": "myojin"
      },
      {
       "name": "中央通りと脇道",
@@ -2731,7 +2878,9 @@
         "url": "https://www.mandarake.co.jp/dir/cmp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E7%A7%8B%E8%91%89%E5%8E%9F+%E4%B8%AD%E5%A4%AE%E9%80%9A%E3%82%8A"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E7%A7%8B%E8%91%89%E5%8E%9F+%E4%B8%AD%E5%A4%AE%E9%80%9A%E3%82%8A",
+      "zone": "akiba",
+      "id": "chuo"
      }
     ]
    },
@@ -2761,7 +2910,9 @@
         "url": "https://magnetbyshibuya109.jp/MAG8/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA109"
+      "map": "https://www.google.com/maps/search/?api=1&query=SHIBUYA109",
+      "zone": "shibuya",
+      "id": "crossing"
      },
      {
       "name": "MAG8 CROSSING VIEW",
@@ -2778,7 +2929,9 @@
         "url": "https://magnetbyshibuya109.jp/MAG8/qa.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=MAGNET+by+SHIBUYA109+MAG8"
+      "map": "https://www.google.com/maps/search/?api=1&query=MAGNET+by+SHIBUYA109+MAG8",
+      "zone": "shibuya",
+      "id": "mag"
      },
      {
       "name": "《428》对照摄影：2008／2027",
@@ -2786,7 +2939,9 @@
       "body": "游戏里是2008年的涩谷，之后站前改造了十几年。带几张游戏截图，用相机找同一个角度拍，凑一组前后对照：八公、路口、中心街、109门口都还在。",
       "fam": "找不到原角度就拍现在的样子；过斑马线时别停下等画面。",
       "links": [],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97",
+      "zone": "shibuya",
+      "id": "428"
      },
      {
       "name": "中心街／PARCO：边走边认现实中的渋谷",
@@ -2803,7 +2958,9 @@
         "url": "https://shop.pokemon.co.jp/en/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97",
+      "zone": "shibuya",
+      "id": "center"
      },
      {
       "name": "MIYASHITA PARK",
@@ -2816,7 +2973,9 @@
         "url": "https://www.miyashita-park.tokyo/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=MIYASHITA+PARK"
+      "map": "https://www.google.com/maps/search/?api=1&query=MIYASHITA+PARK",
+      "zone": "shibuya",
+      "id": "miyashita"
      },
      {
       "name": "GiGO 渋谷宮益坂",
@@ -2829,7 +2988,9 @@
         "url": "https://location.am-all.net/alm/shop?sid=29331"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=GiGO%E6%B8%8B%E8%B0%B7%E5%AE%AE%E7%9B%8A%E5%9D%82"
+      "map": "https://www.google.com/maps/search/?api=1&query=GiGO%E6%B8%8B%E8%B0%B7%E5%AE%AE%E7%9B%8A%E5%9D%82",
+      "zone": "shibuya",
+      "id": "gigo"
      },
      {
       "name": "道玄坂",
@@ -2837,7 +2998,9 @@
       "body": "《428》对照摄影的延伸。从109旁边往上走，坡道和招牌是另一种涩谷。",
       "fam": "它在西侧，和东口的GiGO、MIYASHITA方向相反，二选一更省力。再往里是酒吧和宾馆街，带孩子走主路就好。",
       "links": [],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E7%8E%84%E5%9D%82+%E6%B8%8B%E8%B0%B7"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E7%8E%84%E5%9D%82+%E6%B8%8B%E8%B0%B7",
+      "zone": "shibuya",
+      "id": "dogenzaka"
      }
     ]
    },
@@ -2863,7 +3026,9 @@
         "url": "https://www.city.taito.lg.jp/bunka_kanko/kankoinfo/info/oyakudachi/kankocenter/a-tic-gaiyo.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E6%96%87%E5%8C%96%E8%A6%B3%E5%85%89%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E6%96%87%E5%8C%96%E8%A6%B3%E5%85%89%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "zone": "asakusa",
+      "id": "info"
      },
      {
       "name": "隅田川／すみだリバーウォーク／東京ミズマチ",
@@ -2876,7 +3041,9 @@
         "url": "https://www.gotokyo.org/jp/spot/1795/index.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%BF%E3%81%A0%E3%83%AA%E3%83%90%E3%83%BC%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%BF%E3%81%A0%E3%83%AA%E3%83%90%E3%83%BC%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF",
+      "zone": "asakusa",
+      "id": "river"
      },
      {
       "name": "東京スカイツリー 外観",
@@ -2889,7 +3056,9 @@
         "url": "https://www.tokyo-skytree.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC",
+      "zone": "oshiage",
+      "id": "skytree"
      }
     ]
    },
@@ -2919,7 +3088,9 @@
         "url": "https://www.mitsuifudosan.co.jp/corporate/news/2026/0311/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2%E5%85%AC%E5%9C%92",
+      "zone": "toyosu",
+      "id": "toyosu-park"
      },
      {
       "name": "豊洲 → 浅草｜Urban Launch 水上巴士",
@@ -2940,14 +3111,18 @@
         "url": "https://www.suijobus.co.jp/price/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2%E8%88%B9%E7%9D%80%E5%A0%B4%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E8%B1%8A%E6%B4%B2%E8%88%B9%E7%9D%80%E5%A0%B4%20%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E8%B1%8A%E6%B4%B2",
+      "zone": "toyosu",
+      "id": "boat"
      },
      {
       "name": "お台場海浜公園",
       "tag": "台场版／海边散步",
       "body": "台场版的下午就去海边散步，看海湾与城市天际线。高达购物另看“买”攻略里的高达店。",
       "links": [],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92",
+      "zone": "odaiba",
+      "id": "beach"
      }
     ]
    },
@@ -3158,7 +3333,9 @@
         "url": "https://www.doguyasuji.or.jp/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B",
+      "zone": "namba",
+      "id": "shop-doguya"
      },
      {
       "name": "難波八阪神社：巨大的狮子殿",
@@ -3171,7 +3348,9 @@
         "url": "https://osaka-info.jp/experience/ja/osaka/spot/246"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE",
+      "zone": "namba",
+      "id": "yasaka"
      },
      {
       "name": "でんでんタウン：两家目标店＋街景",
@@ -3188,7 +3367,9 @@
         "url": "https://www.animate.co.jp/shop/nipponbashi/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B+%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B+%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89",
+      "zone": "nippon",
+      "id": "denden"
      }
     ]
    },
@@ -3218,7 +3399,9 @@
         "url": "https://tsutenkaku.co.jp/tour/tower-slider.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E9%80%9A%E5%A4%A9%E9%96%A3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E9%80%9A%E5%A4%A9%E9%96%A3",
+      "zone": "shinsekai",
+      "id": "tsutenkaku"
      },
      {
       "name": "てんしば 芝生広場とカフェ",
@@ -3231,7 +3414,9 @@
         "url": "https://www.tennoji-park.jp/facility"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%A6%E3%82%93%E3%81%97%E3%81%B0"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%A6%E3%82%93%E3%81%97%E3%81%B0",
+      "zone": "tennoji",
+      "id": "tenshiba"
      },
      {
       "name": "天王寺動物園",
@@ -3244,7 +3429,9 @@
         "url": "https://www.tennojizoo.jp/info/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8B%95%E7%89%A9%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8B%95%E7%89%A9%E5%9C%92",
+      "zone": "tennoji",
+      "id": "zoo"
      },
      {
       "name": "四天王寺",
@@ -3257,7 +3444,9 @@
         "url": "https://osaka-info.jp/experience/ja/osaka/spot/286"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%A4%A9%E7%8E%8B%E5%AF%BA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E5%A4%A9%E7%8E%8B%E5%AF%BA",
+      "zone": "tennoji",
+      "id": "temple"
      }
     ]
    },
@@ -3283,7 +3472,9 @@
         "url": "https://www.kidsplaza.or.jp/floor/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%83%E3%82%BA%E3%83%97%E3%83%A9%E3%82%B6%E5%A4%A7%E9%98%AA"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%83%E3%82%BA%E3%83%97%E3%83%A9%E3%82%B6%E5%A4%A7%E9%98%AA",
+      "zone": "kita",
+      "id": "kids-plaza"
      },
      {
       "name": "大阪くらしの今昔館",
@@ -3296,7 +3487,9 @@
         "url": "https://www.osaka-angenet.jp/konjyakukan/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E3%81%8F%E3%82%89%E3%81%97%E3%81%AE%E4%BB%8A%E6%98%94%E9%A4%A8",
+      "zone": "kita",
+      "id": "kurashi"
      },
      {
       "name": "中之島公園・中央公会堂",
@@ -3309,7 +3502,9 @@
         "url": "https://discover.osaka-info.jp/jp/spots/nakanoshima-park"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E4%B9%8B%E5%B3%B6%E5%85%AC%E5%9C%92",
+      "zone": "naka",
+      "id": "nakanoshima"
      }
     ]
    },
@@ -3335,7 +3530,9 @@
         "url": "https://www.kaiyukan.com/thv/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8",
+      "zone": "port",
+      "id": "harbor"
      },
      {
       "name": "天保山大観覧車／帆船型観光船サンタマリア",
@@ -3348,7 +3545,9 @@
         "url": "https://www.kaiyukan.com/thv/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E5%A4%A7%E8%A6%B3%E8%A6%A7%E8%BB%8A"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E5%A4%A7%E8%A6%B3%E8%A6%A7%E8%BB%8A",
+      "zone": "port",
+      "id": "wheel"
      },
      {
       "name": "大阪城公園",
@@ -3361,7 +3560,9 @@
         "url": "https://osaka-info.jp/spot/osaka-castle-park/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92",
+      "zone": "castle",
+      "id": "park-osaka"
      },
      {
       "name": "大阪城天守閣",
@@ -3374,7 +3575,9 @@
         "url": "https://osaka-info.jp/spot/osaka-castle-park/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3",
+      "zone": "castle",
+      "id": "tower"
      }
     ]
    },
@@ -3404,7 +3607,9 @@
         "url": "https://www.visitnara.jp/venues/S01487/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%E5%85%AC%E5%9C%92"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%A5%88%E8%89%AF%E5%85%AC%E5%9C%92",
+      "zone": "nara",
+      "id": "deer"
      },
      {
       "name": "東大寺 大仏殿",
@@ -3417,7 +3622,9 @@
         "url": "https://www.todaiji.or.jp/en/information/haikan/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E5%A4%A7%E5%AF%BA+%E5%A4%A7%E4%BB%8F%E6%AE%BF"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E5%A4%A7%E5%AF%BA+%E5%A4%A7%E4%BB%8F%E6%AE%BF",
+      "zone": "nara",
+      "id": "daibutsu"
      }
     ]
    },
@@ -3455,7 +3662,9 @@
         "url": "https://www.ndw.jp/nintendomuseum-240925-shop-houou/"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0",
+      "zone": "uji",
+      "id": "nintendo-museum"
      },
      {
       "name": "平等院・宇治川",
@@ -3468,7 +3677,9 @@
         "url": "https://www.city.uji.kyoto.jp/soshiki/88/2906.html"
        }
       ],
-      "map": "https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E7%AD%89%E9%99%A2"
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E7%AD%89%E9%99%A2",
+      "zone": "uji",
+      "id": "byodo"
      }
     ]
    }
