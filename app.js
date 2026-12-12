@@ -1,5 +1,5 @@
 (function(){
-// Data lives in data/*.json: days, cards, books, base, info. See AGENTS.md for the shapes.
+// Data lives in data/*.json: days, cards, books, base, info, atlas. See AGENTS.md for the shapes.
 // Dates own fixed facts (hotel, intercity moves, dated dinners, luggage); cards own reusable
 // activities. A "slot" day shows whichever card the plan puts on it; everything shown for
 // that day (title, route, eat/shop/see, nearby, prep to-dos, "on days" chips) comes from view(d).
@@ -681,6 +681,179 @@ function renderNext(){
     '<a href="#info-todo">'+row+'<span class="ar" aria-hidden="true">→</span></a>').join('')+'</div>' : '';
 }
 
+/* ----- 街区图。行程决定热度，资料只决定街区里列什么。 ----- */
+function mapHref(city, zone='', mode='plan', kind='', source=''){
+  return '#map-'+city+('~'+zone+'~'+mode+'~'+kind+'~'+source).replace(/~+$/,'').replace(/^~~plan$/,'');
+}
+const mapLink = (href, label='地图') => !D.atlas.tokyo ? '' : '<a class="mapgo" href="'+href+'">'+label+' ↗</a>';
+function dayMap(d){
+  const city = D.atlas[d.city] ? d.city : d.city==='ret' ? 'tokyo' : '';
+  return city ? mapLink(mapHref(city,'','plan','','d'+d.n),'当天地图') : '';
+}
+function zoneCity(id){ return Object.keys(D.atlas).find(city=>Object.hasOwn(D.atlas[city].zones,id)); }
+function stationMap(b,s){
+  const z = s.entries.find(e=>e.zone)?.zone, city = zoneCity(z);
+  return city ? mapLink(mapHref(city,z,'all',b,b+'-'+s.code),'街区地图') : '';
+}
+function zoneData(city){
+  const a = D.atlas[city], rows = dict();
+  for (const [id,z] of Object.entries(a.zones))
+    rows[id] = {...z,id, visits:new Map(), transfers:[], cards:[], places:[], nights:0};
+  const bs = D.base.find(x=>x.city===city);
+  rows[a.home].nights = bs.nights;
+  for (const d of D.days){
+    const v = view(d);
+    const add = (id, who='') => {
+      const r = rows[id];
+      if (r && !r.visits.has(d.n)) r.visits.set(d.n,who);
+    };
+    (d.zones||[]).forEach(id=>add(id));
+    (d.transfer||[]).forEach(id=>rows[id]?.transfers.push(d.n));
+    for (const ref of v.card?.zones||[]){
+      const zone=refOn(ref,v.sel), opt=v.card.opts.find(o=>o.id===ref.split('@')[1]);
+      if (zone) add(zone, WHO[opt?.who] || '');
+    }
+  }
+  for (const c of D.cards.cards) for (const ref of c.zones||[]){
+    const [id,opt]=ref.split('@');
+    if (rows[id]) rows[id].cards.push({c,opt:c.opts.find(o=>o.id===opt)});
+  }
+  for (const e of bs.entries){
+    const kinds = Object.keys(BOOK).filter(b=>inBook(e,b));
+    rows[e.zone]?.places.push({e,kinds,href:'#base-'+e.id});
+  }
+  for (const [b,book] of Object.entries(D.books)) for (const s of book.sections)
+    for (const e of s.entries) if (rows[e.zone] && !e.base)
+      rows[e.zone].places.push({e,kinds:[b],href:'#'+b+'-'+s.code+'-'+e.id});
+  return rows;
+}
+// 底图为地理院淡色地图裁片。墨卡托投影，标签位置独立于锚点。
+function projectZone(a,z){
+  const [lon,lat]=a.center, n=256*2**a.zoom, merc=x=>Math.asinh(Math.tan(x*Math.PI/180));
+  return [a.size[0]/2+n*(z.lon-lon)/360,a.size[1]/2+n*(merc(lat)-merc(z.lat))/(2*Math.PI)];
+}
+function zoneHeat(r){
+  return r.nights ? 'stay' : r.visits.size>1 ? 'many' : r.visits.size ? 'once' : r.transfers.length ? 'via' : 'alt';
+}
+function zoneCount(r){
+  return r.nights ? r.nights+'晚' : r.visits.size ? r.visits.size+'天' : r.transfers.length ? '换乘' : r.cards.length ? '备选' : '资料';
+}
+function zoneGraphic(a,visible,selected,highlight){
+  const [w,h]=a.size;
+  let lines='',labels='';
+  for (const z of visible.filter(z=>z.label)){
+    const [x,y]=projectZone(a,z), [u,v]=z.label, heat=zoneHeat(z), radius={stay:63,many:51,once:37}[heat]||0;
+    const state='zh-'+heat+(highlight.includes(z.id)?' zfocus':'')+(selected===z?' zpick':'');
+    lines+='<g class="'+state+'">'+(radius?'<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="url(#glow-'+heat+')"/>':'')
+      +'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="var(--dot)" stroke-width="1.7"/>'
+      +'<circle cx="'+x+'" cy="'+y+'" r="'+(selected===z?9:6)+'" stroke="white" stroke-width="2" fill="var(--dot)"/></g>';
+    labels+='<button class="zpin '+state+'" data-zone="'+z.id+'" style="left:'+100*u/w+'%;top:'+100*v/h+'%" aria-pressed="'+(selected===z)+'" aria-label="'+esc(z.name)+' · '+zoneCount(z)+'"><span>'+esc(z.name)+'</span></button>';
+  }
+  const grad=['stay','many','once'].map(k=>'<radialGradient id="glow-'+k+'" class="zh-'+k+'"><stop stop-color="var(--dot)" stop-opacity=".82"/><stop offset="100%" stop-color="var(--dot)" stop-opacity="0"/></radialGradient>').join('');
+  return '<div class="zview" style="--ratio:'+w+'/'+h+'"><div class="zplane" style="aspect-ratio:'+w+'/'+h+'"><img draggable="false" alt="" src="data:image/webp;base64,'+a.webp+'"><svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'"><defs>'+grad+'</defs>'+lines+'</svg>'+labels+'</div></div>';
+}
+function zonePanel(z,kind,city){
+  const dates=[...z.visits].map(([n,who])=>'<a href="#d'+n+'">DAY '+pad(n)+' · '+D.days[n-1].date+(who?' · '+who:'')+' →</a>');
+  const hotel=D.base.find(b=>b.city===city);
+  if (z.nights) dates.unshift('<a href="#base-'+hotel.code+'">宿 · '+esc(hotel.dates)+' →</a>');
+  z.transfers.forEach(n=>dates.push('<a href="#d'+n+'">DAY '+pad(n)+' 换乘 →</a>'));
+  const cards=z.cards.map(({c,opt})=>'<a href="#card-'+c.id+'">'+esc(c.name)+(opt?' · '+esc(opt.label):'')+' →</a>');
+  const items=z.places.filter(p=>!kind||p.kinds.includes(kind));
+  const tabs=['',...Object.keys(BOOK)].map(k=>'<button data-kind="'+k+'" aria-pressed="'+(kind===k)+'">'+(k?BOOK[k][0]:'全部')+' '+(k?z.places.filter(p=>p.kinds.includes(k)).length:z.places.length)+'</button>').join('');
+  const list=items.map(({e,kinds,href})=>'<li><a class="zdetail" href="'+href+(href.startsWith('#base-')?sfx(kind):'')+'"><b>'+(kinds.map(k=>BOOK[k][0]).join('·')||'宿')+'</b><span>'+esc(e.name)+'<small>'+esc(e.hours||e.tag)+'</small></span></a>'
+    +(e.map?'<a class="znav" href="'+esc(e.map)+'" target="_blank" rel="noopener" aria-label="'+esc(e.name)+' 外部地图">地图 ↗</a>':'')+'</li>').join('');
+  return '<h2>'+esc(z.name)+'<small>'+zoneCount(z)+'</small></h2>'
+    +'<div class="zlinks">'+dates.join('')+'</div>'
+    +(cards.length?'<div class="zcards"><small>相关活动</small>'+cards.join('')+'</div>':'')
+    +(z.places.length?'<div class="ztabs">'+tabs+'</div><ul>'+list+'</ul>'+(items.length?'':'<p class="small">这一类还没有条目。</p>'):'');
+}
+function renderAtlas(hash){
+  const [key,requested,layer,filter,src='']=hash.split('~');
+  if (!D.atlas.tokyo){
+    $('#v-map').innerHTML='<a class="back" href="#trip">← 全部行程</a><p>地图还未保存，联网刷新后再试。</p>';
+    return;
+  }
+  const city=key==='map-osaka'?'osaka':'tokyo', a=D.atlas[city], rows=zoneData(city);
+  const day=D.days.find(d=>'d'+d.n===src), card=D.cards.cards.find(c=>'card-'+c.id===src&&c.city===city);
+  const station=/^(eat|shop|see)-[A-Z0-9]+$/.test(src)||/^base-[OT](?:[0-9]{2})?(?::(?:eat|shop|see))?$/.test(src);
+  const origin=day||card||station ? src : 'trip-'+city;
+  const back=origin.replace(':','~');
+  const title=day?'DAY '+pad(day.n):card?card.name:station?'返回资料':'全部行程';
+  const current=day&&view(day), focus=card||current?.card;
+  const highlighted=day?[...(day.zones||[]),...(day.transfer||[]),...(focus?.zones||[]).map(r=>refOn(r,current.sel))]
+    :card?(card.zones||[]).map(r=>r.split('@')[0]):[];
+  const featured=highlighted.filter(z=>rows[z]);
+  let mode=['all','more'].includes(layer)?layer:'plan', kind=Object.hasOwn(BOOK,filter)?filter:'';
+  let id=requested||featured[0]||a.home, scale=1;
+  const root=$('#v-map'), other=city==='tokyo'?'osaka':'tokyo';
+  root.className='view c-'+city;
+  root.innerHTML='<div class="zhead"><a href="#'+back+'">← '+esc(title)+'</a><a href="#cards">活动卡片 →</a></div>'
+    +'<div class="ztitle"><h1>'+CITY[city][0]+' <small>'+CITY[city][1].toUpperCase()+'</small></h1><a href="#map-'+other+'">切到'+CITY[other][0]+' ⇄</a></div>'
+    +'<div class="zgrid"><div class="zleft"><div class="ztabs zmodes"></div>'
+    +'<div class="zframe"></div><div class="ztools"><div class="zlegend"><span class="zh-stay">住宿</span><span class="zh-many">多日</span><span class="zh-once">一天</span><span class="zh-alt">备选</span><span class="zh-via">换乘</span></div>'
+    +'<button data-scale="-1" aria-label="缩小">−</button><button data-scale="0">复位</button><button data-scale="1" aria-label="放大">＋</button></div>'
+    +'<div class="zout"></div><div class="zcredit">街区示意 · 同日只计一次 · <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 · 地理院タイル（裁切调色）</a></div></div>'
+    +'<section class="zpanel" aria-live="polite"></section></div>';
+  const at=s=>root.querySelector(s);
+  function save(){
+    history.replaceState(history.state,'',mapHref(city,id,mode,kind,origin));
+  }
+  function draw(){
+    const shown=Object.values(rows).filter(z=>z.nights||z.visits.size||z.transfers.length||featured.includes(z.id)||mode==='all'||mode==='more'&&z.cards.length);
+    const z=shown.find(z=>z.id===id)||rows[featured[0]]||rows[a.home]; id=z.id;
+    const view=at('.zview'), x=view?.scrollLeft||0,y=view?.scrollTop||0;
+    at('.zmodes').innerHTML=['当前方案','叠加备选','全部地点'].map((s,i)=>'<button data-mode="'+['plan','more','all'][i]+'" aria-pressed="'+(mode===['plan','more','all'][i])+'">'+s+'</button>').join('');
+    at('.zframe').innerHTML=zoneGraphic(a,shown,z,featured);
+    at('.zplane').style.width=scale*100+'%';
+    at('.zview').scrollTo(x,y);
+    const chips=arr=>arr.map(r=>'<button data-zone="'+r.id+'" aria-pressed="'+(r===z)+'">'+esc(r.name)+'</button>').join('');
+    const outside=shown.filter(r=>!r.label&&!featured.includes(r.id));
+    at('.zout').innerHTML=(featured.length?'<div>'+(day?'DAY '+pad(day.n):'卡片预览')+' '+chips(featured.map(k=>rows[k]))+'</div>':'')
+      +(outside.length?'<div>图外 '+chips(outside)+'</div>':'');
+    at('.zpanel').innerHTML=zonePanel(z,kind,city);
+  }
+  draw();
+  // Native touch scrolling when zoomed; mouse dragging on desktop.
+  let drag;
+  root.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||scale===1||e.button||!e.target.closest('.zplane')||e.target.closest('button')) return;
+    const v=at('.zview');
+    drag=[v.scrollLeft+e.clientX,v.scrollTop+e.clientY];
+    root.setPointerCapture(e.pointerId);
+  };
+  root.onpointermove=e=>{ if(drag)at('.zview').scrollTo(drag[0]-e.clientX,drag[1]-e.clientY); };
+  root.onlostpointercapture=()=>{drag=null;};
+  root.onclick=e=>{
+    let el=e.target.closest('button');
+    if (!el && e.target.closest('.zplane')){
+      const rect=at('.zplane').getBoundingClientRect();
+      let nearest=16;
+      for (const button of root.querySelectorAll('.zpin')){
+        const [x,y]=projectZone(a,rows[button.dataset.zone]);
+        const dist=Math.hypot(rect.left+x*rect.width/a.size[0]-e.clientX,rect.top+y*rect.height/a.size[1]-e.clientY);
+        if(dist<nearest){nearest=dist;el=button;}
+      }
+    }
+    if(!el)return;
+    const data=el.dataset;
+    if (data.scale!=null){
+      const v=at('.zview'),p=at('.zplane'), next=+data.scale?Math.min(3,Math.max(1,scale+data.scale*.5)):1;
+      const x=(v.scrollLeft+v.clientWidth/2)*next/scale,y=(v.scrollTop+v.clientHeight/2)*next/scale;
+      scale=next;p.style.width=scale*100+'%';v.scrollTo(x-v.clientWidth/2,y-v.clientHeight/2);return;
+    }
+    if (data.kind!=null){
+      kind=data.kind;at('.zpanel').innerHTML=zonePanel(rows[id],kind,city);
+    } else {
+      if (data.mode) mode=data.mode;
+      if (data.zone){ id=data.zone; kind=''; }
+      draw();
+    }
+    save();
+    const field=data.mode?'mode':data.zone?'zone':'kind';
+    at('[data-'+field+'="'+data[field]+'"]')?.focus({preventScroll:true});
+  };
+}
+
 /* ----- itinerary ----- */
 function renderTrip(){
   const groups = [];
@@ -688,7 +861,7 @@ function renderTrip(){
   let h = planBanner();
   groups.forEach(g => {
     const departure = g.city === 'dep';
-    h += '<div class="c-'+g.city+'"><div class="city-h" id="trip-'+g.city+'" role="heading" aria-level="2" tabindex="-1"><span class="nm" lang="ja">'+CITY[g.city][0]+'</span><span class="ro">'+CITY[g.city][1]+'</span><span class="cstay">'+esc(STAY[g.city])+'</span></div>'
+    h += '<div class="c-'+g.city+'"><div class="city-h" id="trip-'+g.city+'" role="heading" aria-level="2" tabindex="-1"><span class="nm" lang="ja">'+CITY[g.city][0]+'</span><span class="ro">'+CITY[g.city][1]+'</span><span class="cstay">'+esc(STAY[g.city])+'</span>'+(D.atlas[g.city]?mapLink('#map-'+g.city):'')+'</div>'
       + (D.cards.presets || []).filter(ps => Object.keys(ps.options[0].days).some(id => dayById(id).city === g.city)).map(presetRow).join('')
       + '<ol class="line">';
     if (departure) h += '<li><a class="eve-link" href="#info-ord-eve"><small>3/12</small><span>出发前夜 · 还车与酒店接驳 →</span></a></li>';
@@ -855,7 +1028,7 @@ function renderDay(n, opts){
   }
   // the field order: route first, then where to eat, then the way home; planning bits below
   const trio = [['食','eat'],['买','shop'],['观','see']].map(([k,f]) => [k, f, trioGo(v.rel, f)]).filter(([,f,go]) => v[f].length || go);
-  h += '<div class="blk"><div class="lbl">今日路线 <span class="en">ROUTE</span></div>'+stepsHTML(v.plan, v.card, tagFor, !!d.slot)+'</div>'
+  h += '<div class="blk"><div class="lbl">今日路线 <span class="en">ROUTE</span>'+dayMap(d)+'</div>'+stepsHTML(v.plan, v.card, tagFor, !!d.slot)+'</div>'
     + (trio.length ? '<div class="blk"><div class="lbl">吃 · 买 · 看 <span class="en">EAT · SHOP · SEE</span></div><div class="trio">'
       + trio.map(([k,f,go]) => '<section><span class="mk" lang="ja">'+k+'</span><div>'+(v[f].length ? '<ul>'+li(v[f])+'</ul>' : '')+go+'</div></section>').join('')
       + '</div></div>' : '')
@@ -953,7 +1126,7 @@ function renderCard(id){
           + '</li>'; }).join('')
     + '</ul></div>'
     + (c.opts.length ? '<div class="blk"><div class="lbl">支线 <span class="en">OPTIONS</span></div><ul class="olist">'+c.opts.map(o => '<li><b>'+esc(o.label)+'</b>'+(o.group ? '<span class="fxt">'+c.opts.filter(x => x.group === o.group).length+' 选 1'+(o.on?' · 默认':'')+'</span>' : o.on ? '<span class="fxt">默认选上</span>' : '')+(o.who ? '<span class="fxt who">'+WHO[o.who]+'</span>' : '')+(o.closed ? '<small>'+esc(o.closed.text)+'</small>' : '')+'</li>').join('')+'</ul><p class="small">支线在安排到的那一天页面上勾选。</p></div>' : '')
-    + '<div class="blk"><div class="lbl">推荐顺序 <span class="en">ROUTE</span></div>'+stepsHTML(c.route, c, tags, true)+'</div>'
+    + '<div class="blk"><div class="lbl">推荐顺序 <span class="en">ROUTE</span>'+(c.zones?mapLink(mapHref(c.city,'','plan','','card-'+c.id),'地图预览'):'')+'</div>'+stepsHTML(c.route, c, tags, true)+'</div>'
     + '<div class="blk"><div class="lbl">吃 · 买 · 看 <span class="en">EAT · SHOP · SEE</span></div><div class="trio">'
     + [['食','eat'],['买','shop'],['观','see']].filter(([,f]) => c[f].length).map(([k,f]) => '<section><span class="mk" lang="ja">'+k+'</span><ul>'+li(c[f])+'</ul></section>').join('')+'</div></div>'
     + (c.note ? '<div class="note"><span class="stamp">待确认</span><p>'+fmt(c.note)+'</p></div>' : '');
@@ -1299,7 +1472,7 @@ function renderBase(code, focus, sc){
   const fs = ['all', ...BF].filter(k => !sc || count(k));
   if (!fs.includes(bfilter[fk])) bfilter[fk] = 'all';
   const f = bfilter[fk];
-  let h = '<div class="c-'+bs.city+'">'+(sc ? '<a class="back" href="#'+sc+'">← '+BOOK[sc][0]+' · 全部站</a>' : '<a class="back" href="#base">← 两个大本营</a>')
+  let h = '<div class="c-'+bs.city+'"><span class="mapback">'+mapLink(mapHref(bs.city,target?.zone || D.atlas[bs.city]?.home,'all',sc||'','base-'+(focus||code)+(sc?':'+sc:'')),'街区地图')+'</span>'+(sc ? '<a class="back" href="#'+sc+'">← '+BOOK[sc][0]+' · 全部站</a>' : '<a class="back" href="#base">← 两个大本营</a>')
     + '<div class="sign"><div class="top"><div class="kana" lang="ja">'+esc(bs.kana)+'</div><div class="big" lang="ja">'+esc(bs.sign)+'</div><div class="rom">'+esc(bs.ro)+'</div></div>'
     + '<div class="band">'
     + (prev ? '<a href="#base-'+prev.code+sfx(sc)+'"><small>'+previous+'</small><b lang="ja">'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
@@ -1467,7 +1640,7 @@ function renderBookBody(b){
 function renderStation(b, code){
   const B = D.books[b], i = B.sections.findIndex(x => x.code === code); if (i < 0) return false;
   const s = B.sections[i], prev = B.sections[i-1], next = B.sections[i+1], dn = daysFor(b, code);
-  const h = '<div class="c-'+s.city+'"><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
+  const h = '<div class="c-'+s.city+'"><span class="mapback">'+stationMap(b,s)+'</span><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
     + '<div class="sign"><div class="top"><div class="big"'+langAttr(s.sign)+'>'+esc(s.sign)+'</div><div class="rom">'+esc(s.ro)+'</div></div>'
     + '<div class="band">'
     + (prev ? '<a href="#'+b+'-'+prev.code+'" aria-label="上一站"><small>'+previous+'</small><b'+langAttr(prev.sign)+'>'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
@@ -1640,6 +1813,7 @@ function route(keep){
       target?.focus({preventScroll:true});
     }
   }
+  else if (/^map-(tokyo|osaka)(~|$)/.test(h)){ show('map'); renderAtlas(h); }
   else if (h === 'cards'){ renderCards(); show('cards'); }
   else if (h === 'museum'){ renderPreset('museum'); show('museum'); }
   else if (h === 'plan'){ renderPlanIO(); show('plan'); }
@@ -2178,7 +2352,7 @@ function boot(){
 // sw.js marks what it served from its saved copy (x-jp27-from-cache) and when that copy was saved
 // (x-jp27-saved); the page goes by those headers, never by navigator.onLine
 let src = [], flaky = false;
-const DATA = ['days','cards','books','base','info'];
+const DATA = ['days','cards','books','base','info','atlas'];
 const coreCache = async () => { const n = (await caches.keys()).filter(k => k.startsWith('jp27-core-')).pop(); return n && caches.open(n); };
 // while a new version's copy is still filling up, sw.js keeps the earlier one: the newest copy with every file
 async function savedCache(){
@@ -2226,8 +2400,8 @@ const get = f => fetch('data/'+f+'.json', {cache:'no-cache'}).then(r => {
   return r.json().then(j => [j, meta(r)]);
 });
 // Some files fresh, some from the saved copy: the two may come from different releases (fresh days.json
-// naming a card the old cards.json lacks). Use the saved copy for all five, which were saved together.
-// The same when all five are saved ones but from two copies (another tab saved a release meanwhile).
+// naming a card the old cards.json lacks). Use the saved copy for all six, which were saved together.
+// The same when all six are saved ones but from two copies (another tab saved a release meanwhile).
 async function oneRelease(got){
   const all = got.every(([, m]) => m.cache);
   if (!got.some(([, m]) => m.cache) || all && new Set(got.map(([, m]) => m.copy)).size === 1 || !('caches' in window)) return got;
@@ -2238,15 +2412,18 @@ async function oneRelease(got){
     return Promise.all(rs.map(r => r.json().then(j => [j, {...meta(r), cache:true}])));
   } catch(e){ return got; }
 }
-Promise.all(DATA.map(get)).then(oneRelease).then(got => {
+// Older installed workers do not know atlas.json yet. Keep the rest of the guide usable
+// during the upgrade, but never commit an incomplete set as an offline release.
+Promise.all(DATA.map(f=>f==='atlas' ? get(f).catch(()=>[{}, {cache:false}]) : get(f))).then(oneRelease).then(got => {
   src = got.map(([, m]) => m);
-  const [days, cards, books, base, info] = got.map(([j]) => j);
-  D = {days, cards, books, base, todo:info.todo, apx:info.apx, ref:info.ref, apxAliases:dict(info.aliases), hotels:info.hotels || []};
+  const [days, cards, books, base, info, atlas] = got.map(([j]) => j);
+  if (!atlas.tokyo) $('.mast-map')?.setAttribute('hidden','');
+  D = {days, cards, books, base, atlas, todo:info.todo, apx:info.apx, ref:info.ref, apxAliases:dict(info.aliases), hotels:info.hotels || []};
   offlineBanner();
   try {
     boot();
     // started cleanly on fresh data, and cloud.js came with the same API: this release becomes the saved offline copy
-    if (!src.some(x => x.cache) && navigator.serviceWorker && navigator.serviceWorker.controller)
+    if (atlas.tokyo && !src.some(x => x.cache) && navigator.serviceWorker && navigator.serviceWorker.controller)
       cloudReady.then(okApi => { if (okApi && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'jp27-commit'}); });
   }
   catch(err){
