@@ -1534,7 +1534,7 @@ function fbHTML(e, q){
   // its station matched stays one line
   const has = xs => !!q && xs.join(' ').toLowerCase().includes(q.toLowerCase());
   const hid = !has([e.name, e.tag]) && has([e.body, e.fam, ...mealText(e), ...e.links.map(l => l.label)]);
-  return '<li class="ent fb"'+(e.id ? ' id="ee-'+e.id+'"' : '')+'><details'+(hid ? ' open' : '')+'><summary><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4><span class="tg">'+fmt(e.tag,q)+'</span></summary>'
+  return '<li class="ent fb"'+(e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><details'+(hid ? ' open' : '')+'><summary><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4><span class="tg">'+fmt(e.tag,q)+'</span></summary>'
     + mealHTML(e, q) + paras(e.body, q)
     + (e.fam ? '<p class="fm"><b>一家四口</b>　'+fmt(e.fam,q)+'</p>' : '')
     + (e.links.length ? '<div class="lk">'+extLinks(e.links)+'</div>' : '') + '</details>'
@@ -1548,7 +1548,7 @@ function entHTML(s, e, q, b){
       + '<div class="tg">'+fmt(e.tag || be.hours,q)+'</div></div></div>'
       + mealHTML(be, q) + '<p class="bd">'+fmt(be.body,q)+'</p>' + (be.note ? '<p class="fm">'+fmt(be.note,q)+'</p>' : '')
       + linkRow(be) + '<a class="goto" href="#base-'+be.id+sfx(b)+'">收在「宿 · '+esc(bs.sign)+'」，离酒店'+esc(be.walk)+' →</a></li>'; }
-  return '<li class="ent"'+(e.id ? ' id="ee-'+e.id+'"' : '')+'><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4>'
+  return '<li class="ent"'+(e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4>'
     + '<div class="tg">'+fmt(e.tag,q)+'</div></div></div>'
     + mealHTML(e, q) + paras(e.body, q)
     + (e.fam ? '<p class="fm"><b>一家四口</b>　'+fmt(e.fam,q)+'</p>' : '')
@@ -1831,7 +1831,7 @@ function route(keep){
     if (id && (!f || f.bs.code !== code)) { location.replace('#base-'+code+sfx(sc)); return; }
     if (f && sc && !inBook(f.e, sc)) { location.replace('#base-'+id); return; }
     renderBase(code, id, sc); show('base'); tab = sc || 'base';
-    if (id){ target = document.getElementById('be-'+id); target.classList.add('flash'); }
+    if (id){ target = $('#v-base #be-'+id); target.classList.add('flash'); }
   }
   else if ((m = h.match(/^(eat|shop|see)(?:-([A-Z0-9]+)(?:-([a-z0-9-]+))?)?$/))){
     // one entry: #eat-T5-toriton; the entry id is unique in its book, so a moved entry follows to its station
@@ -1842,7 +1842,7 @@ function route(keep){
     }
     show(m[1]); tab = m[1];
     const v = $('#v-'+m[1]), st = m[2] && renderStation(m[1], m[2]);
-    if (st && m[3]){ target = document.getElementById('ee-'+m[3]); target.classList.add('flash'); const dt = target.querySelector('details'); if (dt) dt.open = true; }
+    if (st && m[3]){ target = v.querySelector('.stp #ee-'+m[3]); target.classList.add('flash'); const dt = target.querySelector('details'); if (dt) dt.open = true; }
     if (!st) renderBookBody(m[1]);
     v.querySelector('.idx').hidden = !!st; v.querySelector('.stp').hidden = !st;
   }
