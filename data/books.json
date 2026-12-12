@@ -2002,7 +2002,7 @@
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%AE%E3%83%95%E3%83%88%E3%83%91%E3%83%AC%E3%83%83%E3%83%88",
       "zone": "tokyo-st",
-      "id": "okashi"
+      "id": "shop-okashi"
      },
      {
       "name": "丸善 丸の内本店",
@@ -2269,7 +2269,7 @@
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B",
       "zone": "namba",
-      "id": "doguya"
+      "id": "shop-doguya"
      }
     ]
    },
@@ -2450,7 +2450,7 @@
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%BF%9D%E5%B1%B1%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9",
       "zone": "port",
-      "id": "market"
+      "id": "shop-market"
      }
     ]
    },
@@ -3335,7 +3335,7 @@
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B",
       "zone": "namba",
-      "id": "doguya"
+      "id": "shop-doguya"
      },
      {
       "name": "難波八阪神社：巨大的狮子殿",
