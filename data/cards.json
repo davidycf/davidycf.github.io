@@ -123,7 +123,10 @@
       "q": "浅草花やしき"
      }
     ]
-   }
+   },
+   "zones": [
+    "asakusa"
+   ]
   },
   {
    "id": "teamlab",
@@ -287,7 +290,12 @@
       "q": "teamLab Planets TOKYO 豊洲"
      }
     ]
-   }
+   },
+   "zones": [
+    "toyosu",
+    "odaiba@pm-odaiba",
+    "asakusa@pm-boat"
+   ]
   },
   {
    "id": "arakawa",
@@ -391,7 +399,11 @@
       "q": "あらかわ遊園"
      }
     ]
-   }
+   },
+   "zones": [
+    "minowa",
+    "arakawa"
+   ]
   },
   {
    "id": "ueno-akiba",
@@ -614,7 +626,12 @@
       "q": "ヨドバシカメラ マルチメディアAkiba"
      }
     ]
-   }
+   },
+   "zones": [
+    "ueno",
+    "akiba",
+    "kanda@kanda"
+   ]
   },
   {
    "id": "shibuya",
@@ -729,7 +746,10 @@
       "q": "渋谷PARCO"
      }
     ]
-   }
+   },
+   "zones": [
+    "shibuya"
+   ]
   },
   {
    "id": "asakusa-skytree",
@@ -892,7 +912,13 @@
       "q": "東京スカイツリー"
      }
     ]
-   }
+   },
+   "zones": [
+    "asakusa",
+    "oshiage",
+    "kappa@kappabashi",
+    "ginza@ginza"
+   ]
   },
   {
    "id": "asakusa-boat",
@@ -1017,7 +1043,12 @@
       "q": "東京都観光汽船 浅草乗船場"
      }
     ]
-   }
+   },
+   "zones": [
+    "asakusa",
+    "hama",
+    "shiodome@clock"
+   ]
   },
   {
    "id": "oshiage",
@@ -1133,7 +1164,10 @@
       "q": "すみだ水族館"
      }
     ]
-   }
+   },
+   "zones": [
+    "oshiage"
+   ]
   },
   {
    "id": "railway",
@@ -1214,7 +1248,10 @@
       "q": "鉄道博物館 大宮"
      }
     ]
-   }
+   },
+   "zones": [
+    "omiya"
+   ]
   },
   {
    "id": "yokohama",
@@ -1314,7 +1351,10 @@
       "q": "横浜アンパンマンこどもミュージアム"
      }
     ]
-   }
+   },
+   "zones": [
+    "yokohama"
+   ]
   },
   {
    "id": "toy-museum",
@@ -1390,7 +1430,10 @@
       "q": "東京おもちゃ美術館"
      }
     ]
-   }
+   },
+   "zones": [
+    "yotsuya"
+   ]
   },
   {
    "id": "tokyo-tower",
@@ -1463,7 +1506,10 @@
       "q": "東京タワー"
      }
     ]
-   }
+   },
+   "zones": [
+    "tower"
+   ]
   },
   {
    "id": "rest-tokyo",
@@ -1514,7 +1560,10 @@
    "quick": {
     "line": "今天留在住处附近，没有固定的出门时间。",
     "maps": []
-   }
+   },
+   "zones": [
+    "shin"
+   ]
   },
   {
    "id": "rakujuen",
@@ -2209,7 +2258,15 @@
       "q": "千日前道具屋筋商店街"
      }
     ]
-   }
+   },
+   "zones": [
+    "shinsaibashi",
+    "dotonbori",
+    "namba",
+    "nippon",
+    "shinsekai@shinsekai",
+    "tennoji@shinsekai"
+   ]
   },
   {
    "covers": [
@@ -2339,7 +2396,11 @@
       "q": "天保山マーケットプレース"
      }
     ]
-   }
+   },
+   "zones": [
+    "port",
+    "castle@pm-castle"
+   ]
   },
   {
    "covers": [],
@@ -2466,7 +2527,10 @@
       "q": "奈良公園"
      }
     ]
-   }
+   },
+   "zones": [
+    "nara"
+   ]
   },
   {
    "covers": [],
@@ -2578,7 +2642,10 @@
       "q": "うめきた公園"
      }
     ]
-   }
+   },
+   "zones": [
+    "umeda"
+   ]
   },
   {
    "covers": [],
@@ -2666,7 +2733,10 @@
       "q": "ニンテンドーミュージアム"
      }
     ]
-   }
+   },
+   "zones": [
+    "uji"
+   ]
   },
   {
    "covers": [],
@@ -2717,7 +2787,10 @@
    "quick": {
     "line": "今天留在住处附近，没有固定的出门时间。",
     "maps": []
-   }
+   },
+   "zones": [
+    "shinsaibashi"
+   ]
   }
  ],
  "presets": [
