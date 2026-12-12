@@ -9,9 +9,9 @@
 // or when a file joins FILES. A renamed CORE fills up next to the old one; the old copy is kept (and
 // answers offline requests) until the new one has every file.
 'use strict';
-const CORE = 'jp27-core-v5', FONTS = 'jp27-fonts', SDK = 'jp27-sdk', STAGE = 'jp27-next-', TIMEOUT = 4000, FONT_MAX = 300;
+const CORE = 'jp27-core-v6', FONTS = 'jp27-fonts', SDK = 'jp27-sdk', STAGE = 'jp27-next-', TIMEOUT = 4000, FONT_MAX = 300;
 const FILES = ['./', './app.js', './cloud.js',
-  './data/days.json', './data/cards.json', './data/books.json', './data/base.json', './data/info.json',
+  './data/days.json', './data/cards.json', './data/books.json', './data/base.json', './data/info.json', './data/atlas.json',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 // the page reads this list back from the cache to tell whether every file is saved
 const LIST = './jp27-core.json';
@@ -200,10 +200,10 @@ function networkFirst(e, key){
   };
   const net = fetch(e.request).then(res => { if (res.ok) saving = Promise.all([keep(res.clone()), key === ROOT && fill()]); return res; });
   e.waitUntil(net.then(() => saving, () => {}));
-  // release files from the one copy that has the whole release (so the five JSONs and app.js agree);
+  // release files from the one copy that has the whole release (so the six JSONs and app.js agree);
   // otherwise this version's copy, or while it is still filling up, the newest earlier one that has the file.
   // x-jp27-copy names the copy: another tab can save a release between two requests of one start, and the
-  // page then reads all five again from one copy
+  // page then reads all six again from one copy
   const cached = async () => {
     let from = RELEASE.has(key) && await home(), r = from && await (await caches.open(from)).match(key);
     for (const n of r ? [] : [...await mine(), ...await older()]){ r = await (await caches.open(n)).match(key); if (r){ from = n; break; } }
