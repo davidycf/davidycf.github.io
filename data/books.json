@@ -277,6 +277,20 @@
       "map": "https://www.google.com/maps/search/?api=1&query=Jikasei+MENSHO+%E6%B8%8B%E8%B0%B7PARCO"
      },
      {
+      "id": "nishimura",
+      "name": "渋谷西村フルーツパーラー 道玄坂店",
+      "tag": "路口旁 · 宇田川町 22-2 二楼",
+      "body": "楼下卖水果，上楼坐下来分一杯当季水果芭菲。",
+      "fam": "周一至六 10:30 开，周日假日 10:00 开，20:20 收单，不接受订位。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://snfruits.com/shop/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%B8%8B%E8%B0%B7%E8%A5%BF%E6%9D%91%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC+%E9%81%93%E7%8E%84%E5%9D%82%E5%BA%97"
+     },
+     {
       "id": "shibuya109-sweets",
       "name": "SHIBUYA109 B2甜食补给",
       "fb": true,
@@ -369,7 +383,7 @@
     "area": "浅草／スカイツリー",
     "head": "老店、寿司和商场兜底",
     "lead": "浅草老店与押上商场餐厅。",
-    "hint": "浅草寺周边先吃 → 再过隅田川到晴空塔。",
+    "hint": "浅草寺 → 吾妻桥。坐船前在松屋买便当，去押上则可过河到晴空塔吃。",
     "tip": "浅草一餐、晴空塔一餐，看孩子什么时候饿，就在哪一侧坐下。",
     "entries": [
      {
@@ -479,6 +493,20 @@
       "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC%E3%81%A6%E3%82%93%E3%82%84+%E6%B5%85%E8%8D%89%E5%BA%97"
      },
      {
+      "id": "shitamachi-deli",
+      "name": "松屋浅草「浅草・下町デリ」",
+      "tag": "浅草ごちそう横丁 · 上船前买便当",
+      "body": "在东武浅草站的松屋挑好，再去吾妻桥码头。按店铺进货表，3/18 周四看割烹とんぼ的枫糖西京烧便当；3/15 周一有福寿家的稻荷寿司。浅草今半牛肉重只在周六、周日进货。",
+      "fam": "坐船去浜离宫，留到园内允许用餐的区域再吃。",
+      "links": [
+       {
+        "label": "各店进货日",
+        "url": "https://www.matsuya.com/asakusa/news/2026/0217/sitamachi-deli/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%E6%B5%85%E8%8D%89+%E6%B5%85%E8%8D%89%E3%81%94%E3%81%A1%E3%81%9D%E3%81%86%E6%A8%AA%E4%B8%81"
+     },
+     {
       "id": "toriton",
       "name": "回転寿し トリトン ソラマチ",
       "tag": "北海道系寿司／押上 ソラマチ 6F／不能预约",
@@ -509,6 +537,28 @@
        }
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E8%BB%A2%E5%AF%BF%E3%81%97%E3%83%88%E3%83%AA%E3%83%88%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81%E5%BA%97"
+     },
+     {
+      "id": "kirby-tokyo",
+      "name": "卡比餐厅 · Kirby Café TOKYO",
+      "tag": "ソラマチ East Yard 4F 9番地 · 10:00–22:00",
+      "body": "在押上逛晴空塔时接一餐，21:00 收单。若从浅草坐船去浜离宫，卡比留给大阪心斋桥店。",
+      "fam": "订 4 人。提前 10 分钟带预约邮件和预约人证件到店，含结账共 85 分钟。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://kirbycafe.jp/cafe/tokyo/"
+       },
+       {
+        "label": "カービィカフェ 预约／注册",
+        "url": "https://kirbycafe-reserve.com/"
+       },
+       {
+        "label": "账户验证与入店规则",
+        "url": "https://kirbycafe.jp/cafe/faq/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%BC%E3%83%93%E3%82%A3%E3%82%AB%E3%83%95%E3%82%A7+TOKYO+%E6%9D%B1%E4%BA%AC%E3%82%BD%E3%83%A9%E3%83%9E%E3%83%81"
      },
      {
       "id": "solamachi-food",
@@ -1034,6 +1084,20 @@
       "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%89%E5%AF%BF%E5%8F%B8+%E3%81%AA%E3%82%93%E3%81%B0%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97"
      },
      {
+      "id": "chitose",
+      "name": "千とせ べっかん",
+      "tag": "なんばグランド花月 1F · 肉吸い",
+      "body": "肉うどん拿掉面，剩下一碗热汤、薄牛肉和葱。想吃饱就点「肉吸い豆腐入り」再配白饭。",
+      "fam": "11:00–20:00，19:30 收单，卖完早收。去道具屋筋前可先吃。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://www.chitose-nikusui.com/chitose/bekkan.html"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E3%81%A8%E3%81%9B+%E3%81%B9%E3%81%A3%E3%81%8B%E3%82%93"
+     },
+     {
       "base": "O18",
       "tag": "豚包／戎桥筋路过买一份"
      },
@@ -1551,9 +1615,41 @@
     "area": "秋葉原",
     "head": "中古寻宝，也把电器和花札买好",
     "lead": "ヨドバシ负责新品和花札，中古店负责寻宝。",
-    "hint": "中央通与支路为主。",
+    "hint": "御徒町 → 2k540 → SEEKBASE。到秋叶原站，往东是ヨドバシ，往西是中央通。",
     "tip": "先选スーパーポテト＋駿河屋；想翻画集才再加まんだらけ。3/19 要用的花札在ヨドバシ买好。",
     "entries": [
+     {
+      "base": "T08",
+      "tag": "2k540 高架下 · 創心万華鏡／周三休"
+     },
+     {
+      "id": "beep",
+      "name": "BEEP 秋葉原店",
+      "tag": "SEEKBASE 3 区画 · 周三休",
+      "body": "从 2k540 继续往秋叶原站走，找高架下的新址。比起只翻主机卡带，这里值得找老电脑、旧软件和当年的游戏资料。",
+      "fam": "平日 12:00–20:00，周末假日 11:00–20:00。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://www.akihabara-beep.com/company/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=BEEP+%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97+SEEKBASE+%E7%A5%9E%E7%94%B0%E7%B7%B4%E5%A1%80%E7%94%BA15-1"
+     },
+     {
+      "id": "second-base",
+      "name": "2nd BASE by 三宝カメラ",
+      "tag": "SEEKBASE 01 栋 · 周三休",
+      "body": "和 BEEP 同一片高架下。爸爸看中古机身和老镜头，想在富士机身上试镜，先问有没有对应的转接环。",
+      "fam": "从这里到秋叶原站电气街口约 3 分钟。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://www.2ndbase.jp/html/page17.html"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=2nd+BASE+%E7%A7%8B%E8%91%89%E5%8E%9F+SEEKBASE"
+     },
      {
       "name": "ヨドバシAkiba",
       "tag": "电器、玩具、相机与花札／按目标楼层找",
@@ -1687,6 +1783,24 @@
        }
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=Nintendo+TOKYO"
+     },
+     {
+      "id": "sega-tokyo",
+      "name": "SEGA STORE TOKYO",
+      "tag": "渋谷 PARCO 6F · 10:00–21:00",
+      "body": "跟 Nintendo TOKYO、宝可梦中心同层。找 ATLUS 的杰克霜精和摩尔加纳挂件，东京版抱着可丽饼，大阪版抱着章鱼烧。",
+      "fam": "",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://www.sega.jp/segastore/tokyo/"
+       },
+       {
+        "label": "真・女神転生／Persona 5 地区限定款",
+        "url": "https://www.sega.jp/segastore/topics/detail/9/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=SEGA+STORE+TOKYO"
      }
     ]
    },
@@ -1991,6 +2105,20 @@
       "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88+%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97"
      },
      {
+      "id": "game-tanteidan",
+      "name": "ゲーム探偵団",
+      "tag": "日本橋 5-7-18 · 12:00–18:45",
+      "body": "电电城继续往南，找游戏原声 CD、攻略本和老游戏。想翻《真・女神転生》或《女神异闻录》的资料，留意书架和唱片区。",
+      "fam": "中午才开，先吃饭再往南走。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://game-tanteidan.com/main/omise/oindex.html"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B2%E3%83%BC%E3%83%A0%E6%8E%A2%E5%81%B5%E5%9B%A3+%E5%A4%A7%E9%98%AA+%E6%97%A5%E6%9C%AC%E6%A9%8B5-7-18"
+     },
+     {
       "name": "まんだらけ グランドカオス",
       "tag": "日本桥4‑12‑6／旧漫画、玩具与收藏品",
       "body": "请导航到日本桥现址。资料书与旧角色物件适合慢慢翻。",
@@ -2131,6 +2259,20 @@
        }
       ],
       "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E3%83%8A%E3%83%8B%E3%83%AF+%E6%A2%85%E7%94%B0%E4%B8%AD%E5%8F%A4%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC"
+     },
+     {
+      "id": "grand-calbee",
+      "name": "グランカルビー · GRAND Calbee",
+      "tag": "阪急うめだ本店 B1",
+      "body": "走到阪急这侧，在地下食品层找厚切薯片，带几种口味回酒店一起尝。",
+      "fam": "认准阪急百货，和阪神地下的鱿鱼烧分属两栋楼。",
+      "links": [
+       {
+        "label": "店铺信息",
+        "url": "https://www.calbee.co.jp/grandcalbee/"
+       }
+      ],
+      "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%AB%E3%83%AB%E3%83%93%E3%83%BC+%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97"
      }
     ]
    },
@@ -2558,17 +2700,8 @@
     "tip": "给全家一个“工艺街或神社”的短支线，给你自己留一两家认真翻的游戏店。",
     "entries": [
      {
-      "name": "2k540 AKI‑OKA ARTISAN",
-      "tag": "顺路工艺支线／30–60分钟",
-      "body": "御徒町与秋叶原之间的铁路高架下，聚集工艺、生活物件和小店。木、皮、布等质感，与电器街的招牌形成很有趣的街区变化。",
-      "fam": "店铺各有休息日，晚上大多关门；白天从近场慢慢走过去。",
-      "links": [
-       {
-        "label": "2k540工艺商店街",
-        "url": "https://jrtk.jp/2k540/"
-       }
-      ],
-      "map": "https://www.google.com/maps/search/?api=1&query=2k540+AKI-OKA+ARTISAN"
+      "base": "T08",
+      "tag": "2k540 高架下 · 創心万華鏡／周三休"
      },
      {
       "name": "神田明神",

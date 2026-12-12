@@ -202,12 +202,20 @@
     "ring": 1,
     "walk": "约 10 分",
     "hours": "11:00–19:00 · 周三休",
-    "body": "御徒町和秋叶原之间的高架下，约 50 家工艺小店：皮件、木器、饰品、布。有的店可以当场做个小东西。",
+    "body": "御徒町往秋叶原走，高架下约 50 家工艺小店，皮件、木器、布艺都能看，慢逛留 30–60 分钟。带哥哥妹妹找 **創心万華鏡**，转一转看看筒里的花纹怎么变。",
     "note": "**3/17 周三休息。**",
     "links": [
      {
+      "label": "2k540 店铺目录",
+      "url": "https://www.jrtk.jp/2k540/shop/"
+     },
+     {
       "label": "台东区观光：2k540",
       "url": "https://t-navi.city.taito.lg.jp/spot/1038"
+     },
+     {
+      "label": "万花筒店地图",
+      "url": "https://www.google.com/maps/search/?api=1&query=%E5%89%B5%E5%BF%83%E4%B8%87%E8%8F%AF%E9%8F%A1+2k540"
      }
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=2k540+AKI-OKA+ARTISAN",
@@ -784,6 +792,25 @@
     "id": "T35"
    },
    {
+    "name": "上野精養軒 本店 レストラン",
+    "k": [
+     "eat"
+    ],
+    "ring": 2,
+    "walk": "上野公园内",
+    "hours": "平日 11:00–17:00，周末假日 10:30–18:00，提前一小时收单 · 周一休",
+    "body": "沿不忍池散步后，留在公园里吃洋食。认准本店的「レストラン（洋食）」。",
+    "note": "有儿童餐，可带推车。3/15 周一休，3/16 逛上野可接午饭。",
+    "links": [
+     {
+      "label": "本店洋食厅",
+      "url": "https://www.seiyoken.co.jp/restaurant/landaulet/shop.html"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8A%E9%87%8E%E7%B2%BE%E9%A4%8A%E8%BB%92+%E6%9C%AC%E5%BA%97+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3",
+    "id": "T36"
+   },
+   {
     "name": "浅草寺の夜（筑波快线一站）",
     "k": [
      "see",
@@ -901,7 +928,7 @@
     "ring": 0,
     "walk": "约 5–7 分",
     "hours": "10:00–20:00；B2 美食区、10F 餐厅到 22:00",
-    "body": "9F 是宝可梦中心 OSAKA DX 和宝可梦咖啡，离酒店最近的“孩子目的地”。B2 地下美食街有熟食和便当，买回房用厨房热一热，就是一顿晚饭。",
+    "body": "9F 有宝可梦中心 OSAKA DX、宝可梦咖啡和卡比餐厅。两家餐厅分别预约。B2 有今井乌冬和熟食便当。",
     "note": "宝可梦咖啡须网上预约：3 月场预计 2/1 18:00 JST 整月放号，东京和大阪的时间等官网公告。一次订四人，两孩不用各点一份。前一日 22:00 前可在线取消；商店随时可进。",
     "links": [
      {
@@ -919,6 +946,79 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97+%E6%9C%AC%E9%A4%A8",
     "id": "O01"
+   },
+   {
+    "name": "卡比餐厅 · Kirby Café OSAKA",
+    "k": [
+     "eat"
+    ],
+    "ring": 0,
+    "walk": "约 5–7 分",
+    "hours": "大丸本馆 9F · 10:00–20:00，19:00 收单",
+    "body": "和宝可梦咖啡同层。堂食看汽车塞满嘴拼盘、瓦豆鲁迪午睡蛋包饭和大阪限定串炸。**外带不用订位**，卡比汉堡配薯条、星星可乐饼，还能带走卡比午餐盒。",
+    "note": "先注册并完成电话验证，再订 4 人。提前 10 分钟到店，出示预约邮件和预约人证件，含结账共 85 分钟。前一天可在个人页取消。",
+    "links": [
+     {
+      "label": "カービィカフェ 预约／注册",
+      "url": "https://kirbycafe-reserve.com/"
+     },
+     {
+      "label": "账户验证与入店规则",
+      "url": "https://kirbycafe.jp/cafe/faq/"
+     },
+     {
+      "label": "大阪店",
+      "url": "https://kirbycafe.jp/cafe/osaka/"
+     },
+     {
+      "label": "菜单与外带",
+      "url": "https://kirbycafe.jp/cafe/"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%BC%E3%83%93%E3%82%A3%E3%82%AB%E3%83%95%E3%82%A7+OSAKA+%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97",
+    "id": "O39"
+   },
+   {
+    "name": "モンベル 大丸心斎橋店",
+    "k": [
+     "shop"
+    ],
+    "ring": 0,
+    "walk": "大丸南馆",
+    "hours": "南馆 6F · 11:00–20:00",
+    "body": "找 mont-bell 的托特包，带上平时装的水瓶和随身物件试背。大丸本馆 9F 是角色餐厅，隔壁 PARCO 6F 是 SEGA。",
+    "note": "在难波逛街时，另有なんばCITY 南馆店。",
+    "links": [
+     {
+      "label": "心斋桥店",
+      "url": "https://store.montbell.jp/search/shopinfo/?shop_no=678624"
+     },
+     {
+      "label": "なんばCITY 店",
+      "url": "https://store.montbell.jp/search/shopinfo/?shop_no=678546"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%B3%E3%83%99%E3%83%AB+%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97",
+    "id": "O40"
+   },
+   {
+    "name": "道頓堀 今井 大丸心斎橋店",
+    "k": [
+     "eat"
+    ],
+    "ring": 0,
+    "walk": "约 5–7 分",
+    "hours": "大丸本馆 B2 · 随大丸休业",
+    "body": "从 9F 下来就能吃乌冬、丼，或买便当带回房间。",
+    "note": "店铺只列 5 席，不能预约。四人想坐在一起吃，另有道顿堀本店。",
+    "links": [
+     {
+      "label": "大丸店菜单与座位",
+      "url": "https://www.daimaru.co.jp/shinsaibashi/restaurant/imai.html"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97",
+    "id": "O42"
    },
    {
     "name": "心斎橋PARCO",
@@ -941,6 +1041,29 @@
     "id": "O02"
    },
    {
+    "name": "SEGA STORE OSAKA",
+    "k": [
+     "shop"
+    ],
+    "ring": 0,
+    "walk": "约 5 分",
+    "hours": "心斎橋 PARCO 6F · 10:00–20:00",
+    "body": "找《女神异闻录 4》的小熊，逛 ATLUS 货架。涩谷看过可丽饼款，这里找章鱼烧版的杰克霜精和摩尔加纳。",
+    "note": "",
+    "links": [
+     {
+      "label": "大阪店",
+      "url": "https://sega.jp/segastore/osaka/"
+     },
+     {
+      "label": "真・女神転生／Persona 5 地区限定款",
+      "url": "https://www.sega.jp/segastore/topics/detail/9/"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=SEGA+STORE+OSAKA",
+    "id": "O41"
+   },
+   {
     "name": "心斎橋筋商店街",
     "k": [
      "shop",
@@ -959,6 +1082,25 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97",
     "id": "O03"
+   },
+   {
+    "name": "銀装 カフェ・ラ・サール",
+    "k": [
+     "snack"
+    ],
+    "ring": 0,
+    "walk": "心斋桥筋往戎桥",
+    "hours": "心斎橋本店 2F · 11:00–19:00，18:30 收单",
+    "body": "沿商店街往戎桥走，想歇脚就上二楼分一杯长崎蛋糕芭菲。赶路在一楼买切片。",
+    "note": "二楼不接受订位。",
+    "links": [
+     {
+      "label": "银装本店与咖啡厅",
+      "url": "https://ginso.co.jp/docosl_storelist/"
+     }
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=%E9%8A%80%E8%A3%85+%E5%BF%83%E6%96%8E%E6%A9%8B%E6%9C%AC%E5%BA%97+%E3%82%AB%E3%83%95%E3%82%A7%E3%83%BB%E3%83%A9%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%AB",
+    "id": "O43"
    },
    {
     "name": "クリスタ長堀",
