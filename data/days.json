@@ -101,9 +101,10 @@
    "card": "hanayashiki",
    "suggest": [
     "hanayashiki",
-    "teamlab"
+    "teamlab",
+    "arakawa"
    ],
-   "pending": "待孩子选择：花やしき 或 teamLab"
+   "pending": "待孩子选择：花やしき、teamLab 或荒川游园"
   },
   "ctx": "",
   "fixed": {
@@ -158,7 +159,7 @@
     "rest-tokyo"
    ]
   },
-  "ctx": "",
+  "ctx": "今晚浅草堂上げ，往年约 18:00 开始。时间和带娃看点见附录#sanja-eve。",
   "fixed": {
    "plan": [],
    "eat": []
@@ -181,11 +182,12 @@
    "card": "asakusa-skytree",
    "suggest": [
     "asakusa-skytree",
+    "asakusa-boat",
     "oshiage",
     "rest-tokyo"
    ]
   },
-  "ctx": "",
+  "ctx": "浅草寺本尊示现会。想看堂下げ或金龙之舞，出发前查附录#sanja-eve。",
   "fixed": {
    "plan": [
     {
