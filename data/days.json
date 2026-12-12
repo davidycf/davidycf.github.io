@@ -89,7 +89,11 @@
      "q": "京成上野駅"
     }
    ]
-  }
+  },
+  "zones": [
+   "ueno",
+   "shin"
+  ]
  },
  {
   "id": "0315",
@@ -302,7 +306,10 @@
      "q": "静岡県三島市 うなぎ 桜家"
     }
    ]
-  }
+  },
+  "transfer": [
+   "tokyo-st"
+  ]
  },
  {
   "id": "0320",
@@ -407,7 +414,14 @@
      "q": "新大阪駅"
     }
    ]
-  }
+  },
+  "zones": [
+   "shinsaibashi",
+   "dotonbori"
+  ],
+  "transfer": [
+   "shin-osaka"
+  ]
  },
  {
   "id": "0322",
@@ -603,7 +617,15 @@
      "q": "品川駅 京急"
     }
    ]
-  }
+  },
+  "zones": [
+   "shinsaibashi",
+   "haneda"
+  ],
+  "transfer": [
+   "shin-osaka",
+   "shinagawa"
+  ]
  },
  {
   "id": "0327",
@@ -642,6 +664,9 @@
      "q": "羽田空港 第3ターミナル 出発ロビー"
     }
    ]
-  }
+  },
+  "zones": [
+   "haneda"
+  ]
  }
 ]
