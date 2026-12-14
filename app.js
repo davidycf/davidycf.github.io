@@ -766,9 +766,17 @@ function interchange(id, current='', extra=[], row){
     +(D.atlas[city].home===id?'<a href="#base-'+hotel.code+'"'+(location.hash==='#base-'+hotel.code?' aria-current="page"':'')+'>宿</a>':'')+'</nav>'
     +areaLinks(extra.filter(x=>x!==id));
 }
-function areaLinks(ids,kind=''){
-  const links=[...new Set(ids)].filter(zoneCity).map(id=>'<a href="'+districtHref(id,kind)+'">'+esc(areaName(id))+(kind?'':' →')+'</a>');
-  return links.length?'<div class="'+(kind?'district-index':'zlinks')+'">'+links.join('')+'</div>':'';
+const transferArrow = arrowIcon('d="M2 8h12M8 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"');
+function areaLinks(ids,kind='',related){
+  const stops=[...new Set(ids)].filter(zoneCity);
+  if (!stops.length) return '';
+  const links=stops.map(id=>{
+    const hint=related ? ' title="'+(related.has(id)?'同线':'邻站')+'"' : '';
+    return '<a class="stop-link c-'+zoneCity(id)+'" href="'+districtHref(id,kind)+'"'+hint+'>'+esc(areaName(id))+'</a>';
+  }).join('');
+  if (kind) return '<div class="stop-links district-index">'+links+'</div>';
+  return '<div class="stop-links c-'+zoneCity(stops[0])+'" role="group" aria-label="街区换乘">'
+    +transferArrow+'<div class="stop-names">'+links+'</div></div>';
 }
 const entryZone=e=>e.zone || (e.base && baseById(e.base)?.e.zone);
 const stationZones=s=>s.entries.map(entryZone).filter(zoneCity);
@@ -799,8 +807,7 @@ function renderDistrict(id,kind){
     +'<div class="band"><span></span><span class="mid">'+(kind?BOOK[kind][0]:'街区')+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
     +interchange(id,kind,[],z)
     +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
-    +(near.length?'<div class="zlinks"><small>邻站</small>'+areaLinks(near)+'</div>':'')
-    +(related.size?'<div class="zlinks"><small>同线</small>'+areaLinks(related)+'</div>':'')
+    +areaLinks([...near,...related],'',related)
     +'<section class="zpanel">'+zonePanel(z,kind,city,true)+'</section>';
 }
 
