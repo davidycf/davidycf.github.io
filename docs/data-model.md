@@ -38,3 +38,8 @@
 ## 街区图
 - `data/atlas.json` 按城市存底图 WebP、中心经纬度、瓦片缩放级别和像素宽高。来源为国土地理院「地理院タイル」淡色地図，经拼接裁切调色。zones 键全局唯一。lon/lat 用于街区锚点，label 为原图文字中心像素，图外区域仅需 name。home 关联酒店所在街区。
 - 日期 zones 为固定停留，transfer 为换乘。活动卡 zones 按路线列街区，可写 `ginza@ginza` 仅在支线开启时计入。吃买玩和宿用 zone 归属街区，需稳定 id。引用宿沿用原记录。不要从资料站反推经过区域。
+
+## 现场入口
+- 活动 route 步骤可选 nearby 街区 ID 数组。只链接当天生效的 zones，不改变热度或方案。
+- base 条目的 scenes 可含 breakfast、market、supply、rain，独立于用途 k 和吃买玩投影。
+- info 的附录 part 可选 action 一句操作摘要，p 仍保留完整说明。

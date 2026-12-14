@@ -691,8 +691,8 @@ function dayMap(d){
   return city ? mapLink(mapHref(city,'','plan','','d'+d.n),'当天地图') : '';
 }
 function zoneCity(id){ return Object.keys(D.atlas).find(city=>Object.hasOwn(D.atlas[city].zones,id)); }
-function stationMap(b,s){
-  const z = s.entries.find(e=>e.zone)?.zone, city = zoneCity(z);
+function stationMap(b,s,focus){
+  const z = focus || stationZones(s)[0], city = zoneCity(z);
   return city ? mapLink(mapHref(city,z,'all',b,b+'-'+s.code),'街区地图') : '';
 }
 function zoneData(city){
@@ -752,7 +752,59 @@ function zoneGraphic(a,visible,selected,highlight){
   const grad=['stay','many','once'].map(k=>'<radialGradient id="glow-'+k+'" class="zh-'+k+'"><stop stop-color="var(--dot)" stop-opacity=".82"/><stop offset="100%" stop-color="var(--dot)" stop-opacity="0"/></radialGradient>').join('');
   return '<div class="zview" style="--ratio:'+w+'/'+h+'"><div class="zplane" style="aspect-ratio:'+w+'/'+h+'"><img draggable="false" alt="" src="data:image/webp;base64,'+a.webp+'"><svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'"><defs>'+grad+'</defs>'+lines+'</svg>'+labels+'</div></div>';
 }
-function zonePanel(z,kind,city){
+// 街区和地图共用地点、支线与宿投影。没有地图的站按原有站号换乘。
+const areaName=id=>id==='oshiage'?'押上·晴空塔':D.atlas[zoneCity(id)].zones[id].name;
+const districtHref = (id,k='') => '#area-'+id+sfx(k);
+function interchange(id, current='', extra=[], row){
+  const city=zoneCity(id);
+  if (!city) return '';
+  const places=(row||zoneData(city)[id]).places;
+  const links=[['',areaName(id)+(places.length?' · 全部':'')], ...Object.keys(BOOK).filter(k=>places.some(p=>p.kinds.includes(k))).map(k=>[k,BOOK[k][0]])];
+  const hotel=D.base.find(bs=>bs.city===city);
+  return '<nav class="switches" aria-label="同地换乘">'+links.map(([k,label])=>
+    '<a href="'+districtHref(id,k)+'"'+(current===k?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('')
+    +(D.atlas[city].home===id?'<a href="#base-'+hotel.code+'"'+(location.hash==='#base-'+hotel.code?' aria-current="page"':'')+'>宿</a>':'')+'</nav>'
+    +areaLinks(extra.filter(x=>x!==id));
+}
+function areaLinks(ids,kind=''){
+  const links=[...new Set(ids)].filter(zoneCity).map(id=>'<a href="'+districtHref(id,kind)+'">'+esc(areaName(id))+(kind?'':' →')+'</a>');
+  return links.length?'<div class="'+(kind?'district-index':'zlinks')+'">'+links.join('')+'</div>':'';
+}
+const entryZone=e=>e.zone || (e.base && baseById(e.base)?.e.zone);
+const stationZones=s=>s.entries.map(entryZone).filter(zoneCity);
+function stationSwitch(s,focus){
+  const ids=stationZones(s);
+  if (ids.length) return interchange(focus||ids[0],null,ids);
+  const links=Object.keys(BOOK).filter(k=>D.books[k].sections.some(t=>t.code===s.code&&t.sign===s.sign))
+    .map(k=>'<a href="#'+k+'-'+s.code+'">'+BOOK[k][0]+'</a>');
+  return links.length>1?'<nav class="switches" aria-label="同地换乘">'+links.join('')+'</nav>':'';
+}
+function renderDistrict(id,kind){
+  const city=zoneCity(id), rows=zoneData(city), z=rows[id];
+  const near=Object.values(rows).map(r=>({r,km:Math.hypot((r.lon-z.lon)*91,(r.lat-z.lat)*111)}))
+    .filter(x=>x.r!==z && x.km<=3 && (x.r.places.length||x.r.cards.length))
+    .sort((a,b)=>a.km-b.km).slice(0,3).map(x=>x.r.id);
+  // 同属一份攻略的两地可能相隔很远，单列，不冒充邻站。
+  const related=new Set();
+  for (const book of Object.values(D.books)) for (const section of book.sections){
+    const ids=stationZones(section);
+    if (ids.includes(id)) for (const other of ids) if (other!==id && !near.includes(other)) related.add(other);
+  }
+  const count=kind?z.places.filter(p=>p.kinds.includes(kind)).length:z.places.length;
+  const root=$('#v-area');
+  root.className='view c-'+city;
+  root.innerHTML='<span class="mapback">'+mapLink(mapHref(city,id,'all',kind,'area-'+id+(kind?':'+kind:'')),'街区地图')+'</span>'
+    +'<a class="back" href="#trip">← 全部行程</a>'
+    +'<div class="sign"><div class="top"><div class="big">'+esc(areaName(id))+'</div><div class="rom">'+CITY[city][1]+'</div></div>'
+    +'<div class="band"><span></span><span class="mid">'+(kind?BOOK[kind][0]:'街区')+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
+    +interchange(id,kind,[],z)
+    +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
+    +(near.length?'<div class="zlinks"><small>邻站</small>'+areaLinks(near)+'</div>':'')
+    +(related.size?'<div class="zlinks"><small>同线</small>'+areaLinks(related)+'</div>':'')
+    +'<section class="zpanel">'+zonePanel(z,kind,city,true)+'</section>';
+}
+
+function zonePanel(z,kind,city,district=false){
   const dates=[...z.visits].map(([n,who])=>'<a href="#d'+n+'">DAY '+pad(n)+' · '+D.days[n-1].date+(who?' · '+who:'')+' →</a>');
   const hotel=D.base.find(b=>b.city===city);
   if (z.nights) dates.unshift('<a href="#base-'+hotel.code+'">宿 · '+esc(hotel.dates)+' →</a>');
@@ -762,10 +814,15 @@ function zonePanel(z,kind,city){
   const tabs=['',...Object.keys(BOOK)].map(k=>'<button data-kind="'+k+'" aria-pressed="'+(kind===k)+'">'+(k?BOOK[k][0]:'全部')+' '+(k?z.places.filter(p=>p.kinds.includes(k)).length:z.places.length)+'</button>').join('');
   const list=items.map(({e,kinds,href})=>'<li><a class="zdetail" href="'+href+(href.startsWith('#base-')?sfx(kind):'')+'"><b>'+(kinds.map(k=>BOOK[k][0]).join('·')||'宿')+'</b><span>'+esc(e.name)+'<small>'+esc(e.hours||e.tag)+'</small></span></a>'
     +(e.map?'<a class="znav" href="'+esc(e.map)+'" target="_blank" rel="noopener" aria-label="'+esc(e.name)+' 外部地图">地图 ↗</a>':'')+'</li>').join('');
-  return '<h2>'+esc(z.name)+'<small>'+zoneCount(z)+'</small></h2>'
+  let content='';
+  if (z.places.length){
+    if (!district) content='<div class="ztabs">'+tabs+'</div>';
+    content+=items.length?'<ul>'+list+'</ul>':'<p class="small">这一类还没有条目。</p>';
+  } else if (district && !dates.length && !cards.length) content='<p class="small">这个街区还没有收录地点。</p>';
+  return (district?content:'<h2><a href="'+districtHref(z.id,kind)+'">'+esc(areaName(z.id))+' →</a><small>'+zoneCount(z)+'</small></h2>')
     +'<div class="zlinks">'+dates.join('')+'</div>'
     +(cards.length?'<div class="zcards"><small>相关活动</small>'+cards.join('')+'</div>':'')
-    +(z.places.length?'<div class="ztabs">'+tabs+'</div><ul>'+list+'</ul>'+(items.length?'':'<p class="small">这一类还没有条目。</p>'):'');
+    +(district?'':content);
 }
 function renderAtlas(hash){
   const [key,requested,layer,filter,src='']=hash.split('~');
@@ -775,10 +832,11 @@ function renderAtlas(hash){
   }
   const city=key==='map-osaka'?'osaka':'tokyo', a=D.atlas[city], rows=zoneData(city);
   const day=D.days.find(d=>'d'+d.n===src), card=D.cards.cards.find(c=>'card-'+c.id===src&&c.city===city);
+  const district=src.startsWith('area-') && zoneCity(src.split(':')[0].slice(5))===city && /^(?:area-[a-z-]+)(?::(?:eat|shop|see))?$/.test(src);
   const station=/^(eat|shop|see)-[A-Z0-9]+$/.test(src)||/^base-[OT](?:[0-9]{2})?(?::(?:eat|shop|see))?$/.test(src);
-  const origin=day||card||station ? src : 'trip-'+city;
+  const origin=day||card||station||district ? src : 'trip-'+city;
   const back=origin.replace(':','~');
-  const title=day?'DAY '+pad(day.n):card?card.name:station?'返回资料':'全部行程';
+  const title=day?'DAY '+pad(day.n):card?card.name:district?'返回街区':station?'返回资料':'全部行程';
   const current=day&&view(day), focus=card||current?.card;
   const highlighted=day?[...(day.zones||[]),...(day.transfer||[]),...(focus?.zones||[]).map(r=>refOn(r,current.sel))]
     :card?(card.zones||[]).map(r=>r.split('@')[0]):[];
@@ -896,18 +954,18 @@ function relCard(r){
 // a step that only shows with an add-on branch: it can be dropped. Steps of a pick-one group
 // (e.g. 3/16's morning) always happen in one form, so they read as the main route.
 const addOn = (c, x) => !!(c && x.opt && !(c.opts.find(o => o.id === x.opt) || {}).group);
-const tagFor = (x, c) => (x.fixed ? '<span class="fxt">'+(x.conditional ? '按约定' : '固定')+'</span>' : addOn(c, x) ? '<span class="fxt">支线</span>' : '') + (x.who ? '<span class="fxt who">'+WHO[x.who]+'</span>' : '');
+const tagFor = (x, c, mixed) => (x.fixed && (mixed || x.conditional) ? '<span class="fxt">'+(x.conditional ? '按约定' : '固定')+'</span>' : addOn(c, x) ? '<span class="fxt">支线</span>' : '') + (x.who ? '<span class="fxt who">'+WHO[x.who]+'</span>' : '');
 // Route steps of card c (null on plain days). seg: a time-of-day heading wherever the part of the day
 // changes (activity days and card pages; plain days have no `at`). An add-on step gets a hollow circle.
 // A step may run to several lines: the first is what to do, the rest (fallbacks, details) in small print.
 const SEG = {early:'上午', am:'上午', noon:'中午', pm:'下午', eve:'晚上'};
-function stepsHTML(a, c, tags, seg){
+function stepsHTML(a, c, tags, seg, nearby=()=> ''){
   let last = null;
   return '<ol class="steps">'+a.map(x => {
     const s = seg && x.at ? SEG[x.at] : null, head = s && s !== last ? '<li class="seg">'+s+'</li>' : '';
     if (s) last = s;
     const [p0, ...rest] = txt(x).split('\n');
-    return head+'<li'+(addOn(c, x) ? ' class="op"' : '')+'>'+fmt(p0)+tags(x, c)+(x.place ? ' '+placeLink(x.place) : '')+rest.map(p => '<p class="sub">'+fmt(p)+'</p>').join('')+'</li>';
+    return head+'<li'+(addOn(c, x) ? ' class="op"' : '')+'>'+fmt(p0)+tags(x, c)+(x.place ? ' '+placeLink(x.place) : '')+rest.map(p => '<p class="sub">'+fmt(p)+'</p>').join('')+nearby(x)+'</li>';
   }).join('')+'</ol>';
 }
 // links from a day's eat/shop/see rows straight to the stations it passes (the same refs as 这一带还能)
@@ -926,10 +984,11 @@ function trioGo(rel, f){
 function placeLink(p){
   return '<a class="point" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'" target="_blank" rel="noopener" aria-label="地图打开'+esc(p.label)+'">'+esc(p.label)+' '+outward+'</a>';
 }
+const firstLeg=(d,v)=>d.quick || v.plan.find(x=>x.quick)?.quick || v.card?.quick;
 function quickStart(d, v){
   const branch = v.plan.find(x => x.quick)?.quick;
   const card = v.card?.quick;
-  const first = d.quick || branch || card;
+  const first = firstLeg(d,v);
   if (!first) return '';
   const maps = branch && !d.quick && card ? branch.maps.concat(card.maps) : first.maps;
   const reminder = v.plan.find(x => x.conditional && x.at === 'early');
@@ -939,7 +998,10 @@ function quickStart(d, v){
     + '<div class="lk">'+maps.map(placeLink).join('')+(d.n === 1 ? '<a href="#info-ord-eve">前夜接驳 →</a>' : '')+homeLink(d,true)+'</div></section>';
 }
 function homeLink(d, inline=false){
-  const ht = d.n < D.days.length && D.hotels.find(x => x.city === d.city);
+  return d.n < D.days.length ? hotelDirections(d.city,inline) : '';
+}
+function hotelDirections(city,inline){
+  const ht = D.hotels.find(x => x.city === city);
   if (!ht) return '';
   const link = '<a class="map" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ht.q)+'&travelmode=transit" target="_blank" rel="noopener">回酒店 <span class="ar">'+outward+'</span></a>';
   return inline ? link : '<div class="lk">'+link+'</div>';
@@ -1004,7 +1066,11 @@ function optsPanel(c, d, sel){
 let optsOpen = false;
 function renderDay(n, opts){
   const d = D.days[n-1], prev = D.days[n-2], next = D.days[n], v = view(d), pv = prev && view(prev), nv = next && view(next);
-  const li = a => a.map(x => '<li>'+fmt(txt(x))+tagFor(x)+'</li>').join('');
+  const mixed=v.plan.some(x=>!x.fixed);
+  const li = a => {
+    const distinguish=a.some(x=>!x.fixed);
+    return a.map(x=>'<li>'+fmt(txt(x))+tagFor(x,null,distinguish)+'</li>').join('');
+  };
   let h = '<div class="c-'+d.city+'"><a class="back" href="#trip">← 全部行程</a>'
     + '<div class="sign"><div class="top"><div class="big" lang="ja">'+esc(v.ja)+'</div><div class="rom">'+esc(v.ro)+'</div></div>'
     + '<div class="band">'
@@ -1014,22 +1080,37 @@ function renderDay(n, opts){
     + '</div><div class="under"><span>2027 · '+d.date+' <span class="zh">'+esc(d.dow)+'</span></span><span class="zh"'+langAttr(v.area)+'>'+esc(v.area)+'</span></div></div>'
     + quickStart(d, v)
     + '<h2 class="day-heading">'+esc(v.title)+'</h2>';
+  let planning='';
   if (d.slot){
     const c = v.card;
-    h += '<div class="sx day-actions"><span class="bdg'+(isMine(d)?' mine':'')+'">'+(isMine(d)?'我的选择':'推荐方案')+'</span>'
+    h += warnHTML(dayWarnings(d),d);
+    if (c.ticket && bookedDay(c)) h+=ticketPanel(c,d);
+    planning += '<div class="sx day-actions"><span class="bdg'+(isMine(d)?' mine':'')+'">'+(isMine(d)?'我的选择':'推荐方案')+'</span>'
       + (!isMine(d) && d.slot.pending ? '<span class="bdg pend">'+esc(d.slot.pending)+'</span>' : '')
       + '<a class="btn sm ghost" href="#card-'+c.id+'">卡片详情</a>'
       + (presetOf(d) ? '<a class="btn sm ghost" href="#museum">Museum 换日</a>' : '')
       + '<button type="button" class="btn sm" data-act="toggle-swap" aria-expanded="'+(opts && opts.swap ? 'true' : 'false')+'" aria-controls="swap">'+(opts && opts.swap ? '收起' : '换活动')+'</button></div>'
-      + swapPanel(d, opts && opts.swap) + warnHTML(dayWarnings(d), d) + optsPanel(c, d, v.sel) + ticketPanel(c, d);
+      + swapPanel(d, opts && opts.swap) + optsPanel(c, d, v.sel)+(c.ticket && !bookedDay(c)?ticketPanel(c,d):'');
   }
   // the field order: route first, then where to eat, then the way home; planning bits below
+  const zones=[...new Set([...(d.zones||[]),...(v.card?.zones||[]).map(r=>refOn(r,v.sel))].filter(zoneCity))];
+  const linked=new Set();
+  const nearby=x=>{
+    const ids=(x.nearby||[]).filter(id=>zones.includes(id));
+    ids.forEach(id=>linked.add(id));
+    return areaLinks(ids);
+  };
   const trio = [['食','eat'],['买','shop'],['观','see']].map(([k,f]) => [k, f, trioGo(v.rel, f)]).filter(([,f,go]) => v[f].length || go);
-  h += '<div class="blk"><div class="lbl">今日路线 <span class="en">ROUTE</span>'+dayMap(d)+'</div>'+stepsHTML(v.plan, v.card, tagFor, !!d.slot)+'</div>'
+  h += '<div class="blk"><div class="lbl">今日路线 <span class="en">ROUTE</span>'+dayMap(d)+'</div>'+stepsHTML(v.plan, v.card, (x,c)=>tagFor(x,c,mixed), !!d.slot,nearby)
+    +areaLinks(zones.filter(id=>!linked.has(id)))+'</div>'
     + (trio.length ? '<div class="blk"><div class="lbl">吃 · 买 · 看 <span class="en">EAT · SHOP · SEE</span></div><div class="trio">'
       + trio.map(([k,f,go]) => '<section><span class="mk" lang="ja">'+k+'</span><div>'+(v[f].length ? '<ul>'+li(v[f])+'</ul>' : '')+go+'</div></section>').join('')
       + '</div></div>' : '')
     + '<div class="blk"><div class="lbl">住 · 今晚落点 <span class="en">STAY</span></div><div class="stay">'+v.stay.map((x,i)=>'<p class="'+(i===0?'l0':'')+'">'+fmt(x)+'</p>').join('')+homeLink(d)+'</div></div>';
+  const tomorrow=next && view(next);
+  const first=next && firstLeg(next,tomorrow);
+  if (first) h+='<div class="blk"><div class="lbl">明早出发</div><a class="ax" href="#d'+next.n+'">'+esc(first.line)+' →</a></div>';
+  h+=planning;
   // date-owned to-dos (bookings for fixed dinners, travel tickets, shipping…) plus the current card's
   const prep = prepList(d.slot ? v.card : null, d.slot ? v.sel : null, d.todos, true);
   if (prep) h += '<div class="blk"><div class="lbl">这一天的准备 <span class="en">PREP</span></div>'+prep+'<p class="small">和「附录 · 尚待确认」是同一份勾选。</p></div>';
@@ -1374,9 +1455,10 @@ let bq = '';   // 宿 search, shared by the index (both hotels) and each hotel p
 const baseText = e => [e.name, e.hours, e.body, e.note, e.walk, ...mealText(e), ...e.k.map(k => KIND[k][1]), ...e.links.map(l => l.label)].join(' ').toLowerCase();
 // 宿 use filters: the KIND uses plus 嘗 right after 吃饭
 const BF = ['eat','treat',...Object.keys(KIND).filter(k => k !== 'eat')];
-const bfLabel = f => f === 'treat' ? TREAT[1] : KIND[f][1];
-const bfKd = f => f === 'treat' ? treatKd : kd(f);
-const bfHas = (e, f) => f === 'all' || (f === 'treat' ? !!e.treat : e.k.includes(f));
+const scenes={breakfast:'早餐',market:'超市',supply:'日用',rain:'雨天'};
+const bfLabel = f => scenes[f] || (f === 'treat' ? TREAT[1] : KIND[f][1]);
+const bfKd = f => scenes[f] ? '' : f === 'treat' ? treatKd : kd(f);
+const bfHas = (e, f) => scenes[f] ? e.scenes?.includes(f) : f === 'all' || (f === 'treat' ? !!e.treat : e.k.includes(f));
 // 宿 places also show up in 吃 / 买 / 玩 by use (night alone never counts); one record, shown in several books
 const SCOPE = dict({eat:['eat','snack'], shop:['shop'], see:['see','kids']});
 const inScope = (e, sc) => !sc || SCOPE[sc].some(k => e.k.includes(k));
@@ -1466,7 +1548,7 @@ function renderBase(code, focus, sc){
   if (target){ bfilter[fk] = 'all'; if (!baseMatch(target, bq, sc)) bq = ''; }
   const bs = D.base[i], prev = D.base[i-1], next = D.base[i+1];
   const count = k => bs.entries.filter(e => inBook(e, sc) && bfHas(e, k)).length;
-  const fs = ['all', ...BF].filter(k => !sc || count(k));
+  const fs = ['all', 'night', ...Object.keys(scenes), ...BF.filter(k=>k!=='night')].filter(k => !sc || count(k));
   if (!fs.includes(bfilter[fk])) bfilter[fk] = 'all';
   const f = bfilter[fk];
   let h = '<div class="c-'+bs.city+'"><span class="mapback">'+mapLink(mapHref(bs.city,target?.zone || D.atlas[bs.city]?.home,'all',sc||'','base-'+(focus||code)+(sc?':'+sc:'')),'街区地图')+'</span>'+(sc ? '<a class="back" href="#'+sc+'">← '+BOOK[sc][0]+' · 全部站</a>' : '<a class="back" href="#base">← 两个大本营</a>')
@@ -1476,6 +1558,7 @@ function renderBase(code, focus, sc){
     + '<span class="mid">宿 · '+bs.nights+' 泊</span>'
     + (next ? '<a href="#base-'+next.code+sfx(sc)+'"><b lang="ja">'+esc(next.sign)+'</b><small>'+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span>2027 · '+esc(bs.dates)+'</span><span class="zh" lang="ja">'+esc(bs.stay)+'</span></div></div>'
+    + interchange(target?.zone || D.atlas[bs.city]?.home,null)
     + '<div class="dtitle"><p>'+fmt(bs.lead)+'</p><p class="hint">'+esc(bs.hint)+'</p></div>'
     + (sc ? '<p class="scope">从「'+BOOK[sc][0]+'」进来，只看'+scopeLabel(sc)+'。<a href="#base-'+code+'">看全部用途 →</a></p>' : '')
     + '<div class="btools">'+searchBox('q-base-'+code, '在这里搜：店名、用途、正文…', '搜索'+bs.sign+'周边', bq)+'<div class="bchips">'
@@ -1601,7 +1684,9 @@ function renderBookBody(b){
   if (!q){
     if (b === 'eat') h += treatsHTML();
     const cityLine = c => { const secs = B.sections.filter(s => s.city === c); if (!secs.length) return '';
-      return '<div class="c-'+c+'"><div class="city-h"><span class="nm" lang="ja">'+CITY[c][0]+'</span><span class="ro">'+CITY[c][1]+'</span><span class="cstay">'+secs.length+' 站</span></div>'
+      const districts=D.atlas[c]?Object.values(zoneData(c)).filter(z=>z.places.some(p=>p.kinds.includes(b))).map(z=>z.id):[];
+      return '<div class="c-'+c+'"><div class="city-h"><span class="nm" lang="ja">'+CITY[c][0]+'</span><span class="ro">'+CITY[c][1]+'</span><span class="cstay">'+(districts.length?districts.length+' 街区 · ':'')+secs.length+' 站</span></div>'
+        + areaLinks(districts,b)
         + '<div class="stns">'+D.base.filter(bs => bs.city === c).map(bs => hotelLink(b, bs)).join('')+secs.map(s => stnLink(b, s)).join('')+'</div></div>'; };
     const cities = ['tokyo','mishima','osaka','hakone','misc'], spare = cities.filter(c => idle(c) && B.sections.some(s => s.city === c));
     h += cities.filter(c => !idle(c)).map(cityLine).join('');
@@ -1635,16 +1720,18 @@ function renderBookBody(b){
   if (!total) h = '<p class="empty">「'+BOOK[b][0]+'」和两家酒店周边都没有找到“'+esc(query[b])+'”。换个词，比如日文店名或料理。</p>';
   $('#v-'+b+' .body').innerHTML = h;
 }
-function renderStation(b, code){
+function renderStation(b, code, entry){
   const B = D.books[b], i = B.sections.findIndex(x => x.code === code); if (i < 0) return false;
   const s = B.sections[i], prev = B.sections[i-1], next = B.sections[i+1], dn = daysFor(b, code);
-  const h = '<div class="c-'+s.city+'"><span class="mapback">'+stationMap(b,s)+'</span><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
+  const focus=entryZone(s.entries.find(e=>e.id===entry)||{});
+  const h = '<div class="c-'+s.city+'"><span class="mapback">'+stationMap(b,s,focus)+'</span><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
     + '<div class="sign"><div class="top"><div class="big"'+langAttr(s.sign)+'>'+esc(s.sign)+'</div><div class="rom">'+esc(s.ro)+'</div></div>'
     + '<div class="band">'
     + (prev ? '<a href="#'+b+'-'+prev.code+'" aria-label="上一站"><small>'+previous+'</small><b'+langAttr(prev.sign)+'>'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
     + '<span class="mid">'+BOOK[b][0]+' '+pad(i+1)+'/'+pad(B.sections.length)+'</span>'
     + (next ? '<a href="#'+b+'-'+next.code+'" aria-label="下一站"><b'+langAttr(next.sign)+'>'+esc(next.sign)+'</b><small>'+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span class="zh"'+langAttr(s.area)+'>'+esc(s.area)+'</span><span class="zh">'+entCount(s)+'</span></div></div>'
+    + stationSwitch(s,focus)
     + '<div class="dtitle"><h2>'+esc(s.head)+'</h2>'+(s.lead ? '<p>'+fmt(s.lead)+'</p>' : '')
     + (s.tip ? '<div class="tip"><span class="tl">今天这样挑</span><span>'+fmt(s.tip)+'</span></div>' : '')
     + (s.hint ? '<p class="hint"'+langAttr(s.hint)+'>'+esc(s.hint)+'</p>' : '')+'</div>'
@@ -1735,6 +1822,12 @@ function renderInfo(){
 }
 // One appendix card on its own page: text, checklist, its official links, the to-dos whose
 // details live here, the days that point here, and the previous/next card across all sections.
+function appendixText(p){
+  const paragraphs=(p.p||[]).map(x=>'<p>'+x.split('\n').map(l=>fmt(l)).join('<br>')+'</p>');
+  if (p.id==='emergency') return paragraphs.join('');
+  if (!p.action) return paragraphs.join('');
+  return '<p>'+esc(p.action)+'</p><details class="apx-more"><summary>详细步骤与注意事项</summary>'+paragraphs.join('')+'</details>';
+}
 function renderApx(id){
   const {p, a} = APX[id], i = APX_ORDER.indexOf(id), [n, ...g] = p.h.split('：');
   const cl = apxChecks(p), off = (p.checklist || []).filter(t => t.card && !activeRef(t.card));
@@ -1744,7 +1837,7 @@ function renderApx(id){
   let h = '<nav class="crumb" aria-label="位置"><a href="#info">附录</a><span aria-hidden="true">›</span><a href="#info-'+a.id+'">'+a.id+' '+esc(secName(a))+'</a></nav>'
     + '<article class="apx apage" id="apx-'+id+'"><div class="id">APPENDIX '+a.id+' · '+(a.parts.indexOf(p)+1)+'/'+a.parts.length+'</div>'
     + '<h2>'+esc(n)+'</h2>'+(g.length ? '<p class="ld">'+esc(g.join('：'))+'</p>' : '')
-    + (p.p || []).map(x => '<p>'+x.split('\n').map(l => fmt(l)).join('<br>')+'</p>').join('')
+    + appendixText(p)
     + (cl.length ? '<ul class="todo">'+cl.map(t => checkbox(t.id, t.id, t.text)).join('')+'</ul>' : '')
     + off.map(t => '<p class="small">'+esc(CARDS[t.card].name)+' 不在当前行程，相关一项收在<a class="ax" href="#card-'+t.card+'">卡片</a>里。</p>').join('')
     + (p.links && p.links.length ? '<div class="lk">'+extLinks(p.links)+'</div>' : '')+'</article>';
@@ -1786,6 +1879,34 @@ function watchInfoNav(){
 function show(v){ document.querySelectorAll('.view').forEach(x => x.hidden = x.id !== 'v-'+v); }
 // keep = re-render in place after a plan change (no scroll jump)
 let lastApx = null;   // the appendix card page just left, so the index can scroll back to its tile
+// 来源属于浏览历史条目，不拼进分享链接。换乘时沿用最初的行程或地图。
+const isStop = h => /^#(area|base|eat|shop|see)-/.test(h);
+function startVisit(link,h){
+  const from=location.hash||'#trip', old=history.state||{};
+  const pos={y:scrollY, open:[...document.querySelectorAll('.view:not([hidden]) details')].flatMap((d,i)=>d.open?[i]:[])};
+  history.replaceState({...old,pos},'');
+  let state={};
+  if (link.hasAttribute('data-return')) state={pos:old.source.pos,source:old.source.parent};
+  else if (h.startsWith('#map-')) state.source={from,label:'返回资料',pos,parent:old.source};
+  else if (isStop(h)){
+    const label=/^#d\d/.test(from)?'DAY '+pad(parseInt(from.slice(2),10)):
+      from.startsWith('#map-')?(CITY[from.split('~')[0].slice(5)]?.[0]||'')+'地图':
+      from.startsWith('#area-') && zoneCity(from.slice(6).split('~')[0])?areaName(from.slice(6).split('~')[0]):
+      from.startsWith('#card-')?'活动卡片':from==='#base'?'酒店周边':
+      BOOK[from.slice(1)]?.[0]||'返回上一页';
+    state.source=isStop(from)&&old.source ? old.source : {from,label,pos,parent:old.source};
+  }
+  history.pushState(state,'',h);
+  route();
+}
+function visitBack(){
+  const s=history.state?.source, map=location.hash.startsWith('#map-');
+  const back=$(map?'#v-map .zhead a':'.view:not([hidden]) a.back');
+  if (!s || !back || (!map && !isStop(location.hash)) || !s.from.startsWith('#')) return;
+  back.setAttribute('href',s.from);
+  back.textContent='← '+s.label;
+  back.dataset.return='';
+}
 function route(keep){
   const h = (location.hash || '#trip').slice(1);
   let tab = 'trip', target = null, idx = false;
@@ -1812,6 +1933,9 @@ function route(keep){
     }
   }
   else if (/^map-(tokyo|osaka)(~|$)/.test(h)){ show('map'); renderAtlas(h); }
+  else if ((m=h.match(/^area-([a-z-]+)(?:~(eat|shop|see))?$/)) && zoneCity(m[1])){
+    renderDistrict(m[1],m[2]||''); show('area'); tab=m[2]||'trip';
+  }
   else if (h === 'cards'){ renderCards(); show('cards'); }
   else if (h === 'museum'){ renderPreset('museum'); show('museum'); }
   else if (h === 'plan'){ renderPlanIO(); show('plan'); }
@@ -1839,7 +1963,7 @@ function route(keep){
       if (s.code !== m[2]) { location.replace('#'+m[1]+'-'+s.code+'-'+m[3]); return; }
     }
     show(m[1]); tab = m[1];
-    const v = $('#v-'+m[1]), st = m[2] && renderStation(m[1], m[2]);
+    const v = $('#v-'+m[1]), st = m[2] && renderStation(m[1], m[2], m[3]);
     if (st && m[3]){ target = v.querySelector('.stp #ee-'+m[3]); target.classList.add('flash'); const dt = target.querySelector('details'); if (dt) dt.open = true; }
     if (!st) renderBookBody(m[1]);
     v.querySelector('.idx').hidden = !!st; v.querySelector('.stp').hidden = !st;
@@ -1869,7 +1993,14 @@ function route(keep){
   else { renderTrip(); show('trip'); idx = true; }
   document.getElementById('mast').hidden = !idx;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
+  visitBack();
   if (keep) return;
+  const saved=history.state?.pos;
+  if (saved){
+    document.querySelectorAll('.view:not([hidden]) details').forEach((el,i)=>{ el.open=saved.open.includes(i); });
+    requestAnimationFrame(()=>window.scrollTo({top:saved.y,behavior:'instant'}));
+    return;
+  }
   if (target) requestAnimationFrame(() => target.scrollIntoView({block: target.matches('.be, .ent, .atile') ? 'center' : 'start', behavior:'instant'}));
   else window.scrollTo({top:0, behavior:'instant'});
 }
@@ -2329,7 +2460,9 @@ function boot(){
     e.preventDefault();
     const h = l.getAttribute('href');
     if (l.dataset.bq != null) bq = l.dataset.bq;
-    if (location.hash === h) route(); else location.hash = h;
+    if (location.hash === h) route();
+    else if (isStop(h) || l.hasAttribute('data-return') || (isStop(location.hash) && h.startsWith('#map-'))) startVisit(l,h);
+    else location.hash = h;
   });
   document.addEventListener('change', onChange);
   addEventListener('scroll', onInfoScroll, {passive:true});
