@@ -1543,9 +1543,12 @@ function renderBase(code, focus, sc){
   const target = focus && D.base[i].entries.find(e => e.id === focus);
   if (focus && !target) return false;
   const fk = code+sfx(sc);   // use filter per hotel and per entry book, so one never leaks into the other
-  // A deep link must always reveal its entry: drop the use filter, and drop a search
+  // A deep link must always reveal its entry: drop a use filter or search
   // that would hide it (e.g. after going back in history), so the box matches what is shown.
-  if (target){ bfilter[fk] = 'all'; if (!baseMatch(target, bq, sc)) bq = ''; }
+  if (target){
+    if (!bfilter[fk] || !bfHas(target,bfilter[fk])) bfilter[fk]='all';
+    if (!baseMatch(target,bq,sc)) bq='';
+  }
   const bs = D.base[i], prev = D.base[i-1], next = D.base[i+1];
   const count = k => bs.entries.filter(e => inBook(e, sc) && bfHas(e, k)).length;
   const fs = ['all', 'night', ...Object.keys(scenes), ...BF.filter(k=>k!=='night')].filter(k => !sc || count(k));
@@ -1822,13 +1825,13 @@ function renderInfo(){
 }
 // One appendix card on its own page: text, checklist, its official links, the to-dos whose
 // details live here, the days that point here, and the previous/next card across all sections.
-function appendixText(p){
+function appendixText(p, expanded){
   const paragraphs=(p.p||[]).map(x=>'<p>'+x.split('\n').map(l=>fmt(l)).join('<br>')+'</p>');
   if (p.id==='emergency') return paragraphs.join('');
   if (!p.action) return paragraphs.join('');
-  return '<p>'+esc(p.action)+'</p><details class="apx-more"><summary>详细步骤与注意事项</summary>'+paragraphs.join('')+'</details>';
+  return '<p>'+esc(p.action)+'</p><details class="apx-more"'+(expanded?' open':'')+'><summary>详细步骤与注意事项</summary>'+paragraphs.join('')+'</details>';
 }
-function renderApx(id){
+function renderApx(id, expanded){
   const {p, a} = APX[id], i = APX_ORDER.indexOf(id), [n, ...g] = p.h.split('：');
   const cl = apxChecks(p), off = (p.checklist || []).filter(t => t.card && !activeRef(t.card));
   const ts = apxTodos(id).filter(todoActive), parked = apxTodos(id).filter(t => !todoActive(t)), used = apxDays(id);
@@ -1837,7 +1840,7 @@ function renderApx(id){
   let h = '<nav class="crumb" aria-label="位置"><a href="#info">附录</a><span aria-hidden="true">›</span><a href="#info-'+a.id+'">'+a.id+' '+esc(secName(a))+'</a></nav>'
     + '<article class="apx apage" id="apx-'+id+'"><div class="id">APPENDIX '+a.id+' · '+(a.parts.indexOf(p)+1)+'/'+a.parts.length+'</div>'
     + '<h2>'+esc(n)+'</h2>'+(g.length ? '<p class="ld">'+esc(g.join('：'))+'</p>' : '')
-    + appendixText(p)
+    + appendixText(p, expanded)
     + (cl.length ? '<ul class="todo">'+cl.map(t => checkbox(t.id, t.id, t.text)).join('')+'</ul>' : '')
     + off.map(t => '<p class="small">'+esc(CARDS[t.card].name)+' 不在当前行程，相关一项收在<a class="ax" href="#card-'+t.card+'">卡片</a>里。</p>').join('')
     + (p.links && p.links.length ? '<div class="lk">'+extLinks(p.links)+'</div>' : '')+'</article>';
@@ -1884,6 +1887,11 @@ const isStop = h => /^#(area|base|eat|shop|see)-/.test(h);
 function startVisit(link,h){
   const from=location.hash||'#trip', old=history.state||{};
   const pos={y:scrollY, open:[...document.querySelectorAll('.view:not([hidden]) details')].flatMap((d,i)=>d.open?[i]:[])};
+  // 直达另一条记录可能清空宿的共享搜索和用途，只在返回来源时恢复。
+  if (from==='#base' || from.startsWith('#base-')){
+    pos.baseQuery=bq;
+    pos.baseFilter=$('#v-base .bchips .on')?.dataset.f;
+  }
   history.replaceState({...old,pos},'');
   let state={};
   if (link.hasAttribute('data-return')) state={pos:old.source.pos,source:old.source.parent};
@@ -1909,6 +1917,8 @@ function visitBack(){
 }
 function route(keep){
   const h = (location.hash || '#trip').slice(1);
+  const saved=!keep && history.state?.pos;
+  if (saved?.baseQuery!=null) bq=saved.baseQuery;
   let tab = 'trip', target = null, idx = false;
   const fromApx = lastApx; lastApx = null;
   let m;
@@ -1952,6 +1962,7 @@ function route(keep){
     if (sc !== undefined && !(sc in SCOPE)) { location.replace('#base-'+(f ? id : code)); return; }
     if (id && (!f || f.bs.code !== code)) { location.replace('#base-'+code+sfx(sc)); return; }
     if (f && sc && !inBook(f.e, sc)) { location.replace('#base-'+id); return; }
+    if (saved?.baseFilter) bfilter[code+sfx(sc)]=saved.baseFilter;
     renderBase(code, id, sc); show('base'); tab = sc || 'base';
     if (id){ target = $('#v-base #be-'+id); target.classList.add('flash'); }
   }
@@ -1981,7 +1992,10 @@ function route(keep){
     // an appendix card id that was renamed goes to its new id; anything unknown goes to the index
     if (k && !/^([A-E]|todo|ref)$/.test(k) && !(k in APX)){ const to = apxId(k); location.replace(to ? '#info-'+to : '#info'); return; }
     tab = 'info';
-    if (k && k in APX){ renderApx(k); show('info'); lastApx = k; }
+    if (k && k in APX){
+      const expanded=keep && k===fromApx && $('#v-info .apx-more')?.open;
+      renderApx(k,expanded); show('info'); lastApx = k;
+    }
     else {
       renderInfo(); show('info');
       // back from a card page to the index (or to that card's own section): land on its tile
@@ -1995,7 +2009,6 @@ function route(keep){
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
   visitBack();
   if (keep) return;
-  const saved=history.state?.pos;
   if (saved){
     document.querySelectorAll('.view:not([hidden]) details').forEach((el,i)=>{ el.open=saved.open.includes(i); });
     requestAnimationFrame(()=>window.scrollTo({top:saved.y,behavior:'instant'}));
