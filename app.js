@@ -588,7 +588,7 @@ function dayChips(ns){
     return '<a class="c-'+d.city+'" href="#d'+n+'"><b>DAY '+pad(n)+'</b><span lang="ja">'+esc(v.ja)+'</span><small>'+d.date+' '+esc(d.dow)+'</small></a>'; }).join('')+'</div>';
 }
 // the way between the day list and the card library: one button beside each page's title
-const vhead = (title, lead, btn) => '<div class="vhead"><div class="vt"><h2>'+title+'</h2>'+btn+'</div><p>'+lead+'</p></div>';
+const vhead = (title, btn) => '<div class="vhead"><div class="vt"><h2>'+title+'</h2>'+btn+'</div></div>';
 function planBanner(){
   let h = '';
   if (sync.phase === 'empty' && sync.auth === 'member' && location.hash !== '#plan') h += '<p class="pnote">已登录。家里还没有共用的行程，现在显示的是这台设备的方案：<a class="ax" href="#plan">去创建</a>。</p>';
@@ -1012,9 +1012,9 @@ function renderDay(n, opts){
     + '<span class="mid">DAY '+pad(d.n)+(d.n === todayN ? ' <span class="tag-today">TODAY</span>' : '')+'</span>'
     + (next ? '<a href="#d'+next.n+'" aria-label="后一天"><b lang="ja">'+esc(nv.ja)+'</b><small>'+pad(next.n)+' '+following+'</small></a>' : '<span class="nil"></span>')
     + '</div><div class="under"><span>2027 · '+d.date+' <span class="zh">'+esc(d.dow)+'</span></span><span class="zh"'+langAttr(v.area)+'>'+esc(v.area)+'</span></div></div>'
-    + quickStart(d, v);
+    + quickStart(d, v)
+    + '<h2 class="day-heading">'+esc(v.title)+'</h2>';
   if (d.slot){
-    h += '<h2 class="day-heading">'+esc(v.title)+'</h2>';
     const c = v.card;
     h += '<div class="sx day-actions"><span class="bdg'+(isMine(d)?' mine':'')+'">'+(isMine(d)?'我的选择':'推荐方案')+'</span>'
       + (!isMine(d) && d.slot.pending ? '<span class="bdg pend">'+esc(d.slot.pending)+'</span>' : '')
@@ -1022,9 +1022,6 @@ function renderDay(n, opts){
       + (presetOf(d) ? '<a class="btn sm ghost" href="#museum">Museum 换日</a>' : '')
       + '<button type="button" class="btn sm" data-act="toggle-swap" aria-expanded="'+(opts && opts.swap ? 'true' : 'false')+'" aria-controls="swap">'+(opts && opts.swap ? '收起' : '换活动')+'</button></div>'
       + swapPanel(d, opts && opts.swap) + warnHTML(dayWarnings(d), d) + optsPanel(c, d, v.sel) + ticketPanel(c, d);
-  } else {
-    h += '<div class="dtitle"><h2>'+esc(v.title)+'</h2><p>'+fmt(v.sub)+'</p>'
-      + (v.judge ? '<span class="judge">'+esc(v.judge)+'</span>' : '')+'</div>';
   }
   // the field order: route first, then where to eat, then the way home; planning bits below
   const trio = [['食','eat'],['买','shop'],['观','see']].map(([k,f]) => [k, f, trioGo(v.rel, f)]).filter(([,f,go]) => v[f].length || go);
@@ -1061,7 +1058,7 @@ function cardItem(c){
 }
 function renderCards(){
   const v = $('#v-cards');
-  let h = vhead('活动卡片', '可以安排到东京、三岛、大阪活动日的活动。每张卡是一次出游：推荐顺序、有限的支线、准备事项。点名字看详情，在详情里“安排到哪天”。', '<a class="btn sm ghost" href="#trip">← 行程</a>') + planBanner()
+  let h = vhead('活动卡片', '<a class="btn sm ghost" href="#trip">← 行程</a>') + planBanner()
     + '<div class="tools"><div class="search"><input id="q-cards" type="search" placeholder="搜活动：中文、日文、内容…" aria-label="搜索活动卡片" autocomplete="off" value="'+esc(cfilter.q)+'"><button type="button"'+(cfilter.q?'':' hidden')+'>清除</button></div>'
     + '<div class="bchips" role="group" aria-label="筛选">'
     + [['st','all','全部'],['st','on','已安排'],['st','off','未安排']].concat(['tokyo','mishima','osaka','hakone'].map(c => ['city',c,CITY[c][0]]), Object.entries(CKIND).map(([k,l]) => ['k',k,l]))
@@ -1431,7 +1428,7 @@ function renderBaseResults(){
   out.innerHTML = h;
 }
 function renderBaseIndex(){
-  let h = '<div class="vhead"><h2><span class="k" lang="ja">宿</span>两个大本营的周边</h2><p>酒店步行圈里能吃、能买、能玩、能看的地方，按远近分三圈。白天带孩子出门，晚上你一个人散步，都从这里挑。</p></div>'
+  let h = '<div class="vhead"><h2><span class="k" lang="ja">宿</span>酒店周边</h2></div>'
     + '<div class="tools">'+searchBox('q-base', '搜两家酒店周边：店名、用途、正文…', '搜索两家酒店周边', bq)+'</div><div class="bres"></div><div class="bases">';
   D.base.forEach(bs => {
     const here = todayN && bs.days.includes(todayN);
@@ -1587,10 +1584,11 @@ function stnLink(b, s){
     + '<span class="tx"><b'+langAttr(s.area)+'>'+esc(s.area)+(s.entries.some(e => e.treat) ? treatKd : '')+'</b><span>'+esc(s.head)+'</span></span>'
     + '<span class="n">'+(dn.length ? 'DAY '+dn.map(pad).join(' · ')+' ' : '')+'→</span></a>';
 }
+const BOOK_SEARCH = {eat:'搜店名、料理、区域…', shop:'搜店名、品牌、区域…', see:'搜景点、活动、区域…'};
 function renderBookShell(b){
   const B = D.books[b], el = $('#v-'+b);
-  el.innerHTML = '<div class="idx"><div class="vhead"><h2><span class="k" lang="ja">'+BOOK[b][1]+'</span>'+esc(B.sub)+'</h2><p>'+esc(B.lead)+'</p></div>'
-    + '<div class="tools"><div class="search"><input id="q-'+b+'" type="search" placeholder="搜店名、料理、区域…" aria-label="搜索'+B.name+'" autocomplete="off"><button type="button" hidden>清除</button></div></div>'
+  el.innerHTML = '<div class="idx"><div class="vhead"><h2><span class="k" lang="ja">'+BOOK[b][1]+'</span>'+esc(B.sub)+'</h2></div>'
+    + '<div class="tools"><div class="search"><input id="q-'+b+'" type="search" placeholder="'+BOOK_SEARCH[b]+'" aria-label="搜索'+B.name+'" autocomplete="off"><button type="button" hidden>清除</button></div></div>'
     + '<div class="body"></div></div><div class="stp" hidden></div>';
   const inp = el.querySelector('input'), clr = el.querySelector('.search button');
   inp.addEventListener('input', () => { query[b] = inp.value.trim(); clr.hidden = !query[b]; renderBookBody(b); });
