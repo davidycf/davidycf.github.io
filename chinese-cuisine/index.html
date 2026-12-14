@@ -1,0 +1,474 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一桌中国味 · 中餐申遗图鉴</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:auto;background:#fcf6e9;color:#252e2b;font:16px/1.6 "PingFang SC","Noto Sans CJK SC",sans-serif;max-width:1150px;padding:0 4% 40px}
+header,footer,.bar,summary,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 13px;border-bottom:3px double;font-size:13px;letter-spacing:2px}
+b,a{color:#a43420}
+h1,h2,h3,strong{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0}
+h1{font-size:clamp(42px,7.3vw,82px);letter-spacing:.03em;line-height:1.35}
+h1 span{color:#bc3721}
+p{margin:12px 0}
+main{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:24px 0}
+main p{max-width:31em;line-height:1.9}
+svg{width:100%;display:block}
+small,footer,.muted{color:#675f50;font-size:13px}
+button,select,input{font:inherit;color:inherit;background:transparent;border:1px solid #c9bda7;padding:9px 13px;border-radius:6px;cursor:pointer}
+button:hover,summary:hover{background:#efe5d2}
+button.on{background:#243e39;color:white}
+nav{margin-bottom:24px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+nav button{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+em{font: bold 21px Georgia}
+input{width:100%;min-width:0;cursor:text}
+select{max-width:38%}
+.bar button{white-space:nowrap}
+.line{margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+details{border-top:1px solid #cbbda3;padding:8px 0}
+summary{cursor:pointer;list-style:none;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';color:#a43420}
+details[open] summary:after{content:'−'}
+summary div{flex:1}
+strong{font-size:20px}
+details p{margin:5px 0 10px 36px;color:#70492e}
+.id{font:italic 17px Georgia;color:#965735;width:28px}
+footer{margin-top:30px;border-top:3px double;padding-top:14px;flex-wrap:wrap}
+.print{display:none}
+
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:680px){main,.grid{display:block}
+main{padding:20px 0 0}
+svg{max-width:310px;margin:auto}
+header{letter-spacing:0;font-size:12px}
+nav{grid-template-columns:repeat(2,1fr)}
+.bar{flex-wrap:wrap}
+.bar select{flex:1;max-width:100%}
+h1{font-size:12vw}
+strong{font-size:18px}
+}
+
+#list{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+details[open]{background:#fffaf0;border-top:2px solid #a43420}
+
+details[open] summary{padding-inline:10px}
+
+.entry{padding:0 18px 15px 48px;overflow-wrap:anywhere}
+
+.entry p{margin:6px 0 14px;color:#253934;font-size:16px;line-height:1.9}
+
+.entry .record{font-size:13px;line-height:1.8;color:#645b4e;border-top:1px solid #d5caba;padding:12px 0 6px}
+
+.record b{font-weight:600;color:#23564d}
+
+.entry .note{margin:6px 0;color:#765036;font-size:13px}
+
+.entry a{font-size:14px;display:inline-block;padding:6px 0;text-underline-offset:4px}
+
+.bar{margin-top:22px}
+.line{flex-wrap:wrap}
+#expand{white-space:nowrap}
+
+@media(max-width:680px){.entry{padding:0 12px 12px}
+.line h2{font-size:19px}
+#expand{font-size:14px;padding:7px 9px}
+details[open] summary{padding-inline:6px}
+details[open]{margin-bottom:10px}
+}
+
+
+html{-webkit-text-size-adjust:100%}
+
+[hidden],html:not(.ready) nav,html:not(.ready) .bar,html:not(.ready) #expand{display:none!important}
+
+button,select,input{min-height:44px}
+
+button:disabled{opacity:.55}
+
+summary div{min-width:0}
+
+#count{font-size:21px}
+
+@media(max-width:680px){
+  main{position:relative;padding:14px 0 18px}
+
+  main h1{font-size:10.5vw;line-height:23vw}
+
+  #dish{position:absolute;right:0;top:10px;width:26vw}
+
+  main p{line-height:1.7;margin:10px 0;text-wrap:pretty}
+
+  main small{font-size:14px}
+
+  nav{gap:6px;margin:0 0 14px}
+
+  nav button{padding:6px 10px}
+
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin:0}
+
+  input{grid-column:1/-1}
+
+  .bar select{min-width:0;width:100%}
+
+  .bar button,select{padding:8px;font-size:16px}
+
+  .line{margin:14px 0 8px;flex-wrap:nowrap}
+
+  #count{font-size:17px;line-height:1.4}
+
+  header{padding:16px 0 10px}
+
+  .entry p{line-height:1.75}
+
+  footer{font-size:12px}
+
+}
+
+@media(max-width:360px){nav button{padding:6px;font-size:13px}
+.bar button{font-size:14px}
+header{font-size:11px}
+}
+
+</style>
+<body>
+<header><b>中餐申遗　／　子项图鉴</b><span>厦门　·　2026.12.01</span></header>
+<main><div><h1>一桌<span>中国味</span></h1>
+<p>从查干淖尔的冬捕，到除夕夜的一桌团圆饭，中国人怎样找食材、做饭、一起吃饭，都写进了这次申遗的故事里。</p>
+<p>2026 年 12 月 1 日，联合国教科文组织在厦门将“中餐——中国人关于食物烹饪及享用的知识和实践”列入人类非物质文化遗产代表作名录。82 个子项共同讲述这一个项目。</p>
+<small><a href="https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444" target="_blank" rel="noopener">▶︎ 观看中餐申报片 · 联合国教科文组织 ↗︎</a></small></div><div id="dish"><svg viewBox="-190 -189 413 378" aria-label="当前选中 82 项" role="img"><circle r="181" fill="#fffcf4" stroke="#233f3c" stroke-width="2"/><circle r="176" fill="none" stroke="#ad813f"/>
+<rect data-index="5" transform="rotate(0)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="12" transform="rotate(4.390243902439025)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="13" transform="rotate(8.78048780487805)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="15" transform="rotate(13.170731707317072)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="16" transform="rotate(17.5609756097561)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="17" transform="rotate(21.951219512195124)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="18" transform="rotate(26.341463414634145)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="19" transform="rotate(30.73170731707317)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="25" transform="rotate(35.1219512195122)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="27" transform="rotate(39.51219512195122)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="32" transform="rotate(43.90243902439025)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="33" transform="rotate(48.292682926829265)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="35" transform="rotate(52.68292682926829)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="40" transform="rotate(57.073170731707314)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="47" transform="rotate(61.46341463414634)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="49" transform="rotate(65.85365853658537)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="51" transform="rotate(70.2439024390244)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="52" transform="rotate(74.63414634146342)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="53" transform="rotate(79.02439024390245)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="62" transform="rotate(83.41463414634147)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="63" transform="rotate(87.8048780487805)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="64" transform="rotate(92.1951219512195)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="65" transform="rotate(96.58536585365853)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="66" transform="rotate(100.97560975609755)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="68" transform="rotate(105.36585365853658)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="70" transform="rotate(109.7560975609756)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="71" transform="rotate(114.14634146341463)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="76" transform="rotate(118.53658536585365)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#176659"/>
+<rect data-index="3" transform="rotate(122.92682926829268)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="4" transform="rotate(127.3170731707317)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="6" transform="rotate(131.70731707317074)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="7" transform="rotate(136.09756097560975)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="8" transform="rotate(140.4878048780488)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="9" transform="rotate(144.8780487804878)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="10" transform="rotate(149.26829268292684)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="11" transform="rotate(153.65853658536585)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="14" transform="rotate(158.0487804878049)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="20" transform="rotate(162.4390243902439)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="21" transform="rotate(166.82926829268294)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="22" transform="rotate(171.21951219512195)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="24" transform="rotate(175.609756097561)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="28" transform="rotate(180)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="29" transform="rotate(184.390243902439)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="30" transform="rotate(188.78048780487805)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="38" transform="rotate(193.17073170731706)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="39" transform="rotate(197.5609756097561)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="41" transform="rotate(201.9512195121951)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="42" transform="rotate(206.34146341463415)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="44" transform="rotate(210.73170731707316)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="46" transform="rotate(215.1219512195122)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="50" transform="rotate(219.5121951219512)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="58" transform="rotate(223.90243902439025)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="60" transform="rotate(228.29268292682926)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="69" transform="rotate(232.6829268292683)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="72" transform="rotate(237.0731707317073)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#be4228"/>
+<rect data-index="1" transform="rotate(241.46341463414635)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="2" transform="rotate(245.85365853658536)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="26" transform="rotate(250.2439024390244)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="34" transform="rotate(254.6341463414634)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="54" transform="rotate(259.0243902439024)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="55" transform="rotate(263.4146341463415)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="56" transform="rotate(267.8048780487805)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="57" transform="rotate(272.1951219512195)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="61" transform="rotate(276.5853658536585)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#c38119"/>
+<rect data-index="73" transform="rotate(280.9756097560976)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="74" transform="rotate(285.3658536585366)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="75" transform="rotate(289.7560975609756)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="77" transform="rotate(294.1463414634146)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="78" transform="rotate(298.5365853658537)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="79" transform="rotate(302.9268292682927)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="80" transform="rotate(307.3170731707317)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="81" transform="rotate(311.7073170731707)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#335780"/>
+<rect data-index="36" transform="rotate(316.0975609756098)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#854a65"/>
+<rect data-index="37" transform="rotate(320.4878048780488)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#854a65"/>
+<rect data-index="43" transform="rotate(324.8780487804878)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#854a65"/>
+<rect data-index="45" transform="rotate(329.2682926829268)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#854a65"/>
+<rect data-index="48" transform="rotate(333.6585365853659)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#854a65"/>
+<rect data-index="31" transform="rotate(338.0487804878049)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#657835"/>
+<rect data-index="59" transform="rotate(342.4390243902439)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#657835"/>
+<rect data-index="67" transform="rotate(346.8292682926829)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#994e21"/>
+<rect data-index="23" transform="rotate(351.219512195122)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#674684"/>
+<rect data-index="0" transform="rotate(355.609756097561)" x="-4.6" y="-169" rx="4" width="9.2" height="40" fill="#292d27"/><circle r="121" stroke="#264c48" stroke-width="2" fill="none"/><circle r="115" stroke="#b99659" fill="none"/><g text-anchor="middle" fill="#233f3c"><text y="-54" font-size="15" letter-spacing="3">中 餐 申 遗</text><text id="number" y="36" font-family="Georgia,serif" font-size="104" font-weight="bold">82</text><text id="caption" y="73" fill="#ae3721" font-size="18">个子项</text></g><g transform="translate(196 0) rotate(3)" fill="#802814"><path d="M-11 -176h10l-2 352h-5zM6 -176h10l-3 352H8z"/><path stroke="#e8b558" stroke-width="5" d="M-11 -151h10m7 0h10M-11 -141h10m7 0h10"/></g></svg></div></main>
+<nav aria-label="按类别筛选">
+<button data-category=""><span>全部类别</span><em>82</em></button>
+<button data-category="面食·小吃"><span><i style="background:#176659"></i>面食·小吃</span><em>28</em></button>
+<button data-category="菜肴烹制"><span><i style="background:#be4228"></i>菜肴烹制</span><em>27</em></button>
+<button data-category="发酵腌渍"><span><i style="background:#c38119"></i>发酵腌渍</span><em>9</em></button>
+<button data-category="食材获取"><span><i style="background:#335780"></i>食材获取</span><em>8</em></button>
+<button data-category="豆制品"><span><i style="background:#854a65"></i>豆制品</span><em>5</em></button>
+<button data-category="节令食俗"><span><i style="background:#657835"></i>节令食俗</span><em>2</em></button>
+<button data-category="宴席食俗"><span><i style="background:#994e21"></i>宴席食俗</span><em>1</em></button>
+<button data-category="奶制品"><span><i style="background:#674684"></i>奶制品</span><em>1</em></button>
+<button data-category="综合性总项"><span><i style="background:#292d27"></i>综合性总项</span><em>1</em></button>
+</nav>
+
+<section class=live><div class=bar><input type=search aria-label=搜索 placeholder="搜菜名、技法、地名或编号"><select aria-label=地区><option value="">全部地区</option><option>全国</option><option>北京</option><option>天津</option><option>河北</option><option>山西</option><option>内蒙古</option><option>辽宁</option><option>吉林</option><option>上海</option><option>江苏</option><option>浙江</option><option>安徽</option><option>福建</option><option>山东</option><option>河南</option><option>湖南</option><option>广东</option><option>广西</option><option>重庆</option><option>四川</option><option>贵州</option><option>云南</option><option>陕西</option><option>甘肃</option><option>青海</option><option>宁夏</option><option>新疆</option><option>澳门</option><option>南方多省</option></select><button id=reset>重置</button><button id=random>随便来一味</button></div>
+<div class=line><h2 id=count aria-live=polite>全部子项 · 82 项</h2><button id=expand>全部展开</button></div><p id="empty" hidden>没有匹配项，试试重置筛选。</p>
+<div id=list class=grid>
+<details open data-id="01" data-area="全国" data-category="综合性总项"><summary><span class=id>01</span><div><strong>中餐烹饪技艺与食俗</strong><br><small><i style="background:#292d27"></i>综合性总项　全国共享 </small></div></summary>
+<div class="entry"><p>一桌饭从什么时候开始？按这项食俗的范围，挑选当季食材时就已经开始了。怎样备料、调和五味，到最后与谁一起享用，都在其中。各地吃法千差万别，顺着时令安排饭菜，却是许多家庭共有的经验。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-269</b><br>中餐烹饪技艺与食俗<br>申报地区或单位　中国烹饪协会<br>保护单位　中国烹饪协会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23583.html" aria-label="查看中餐烹饪技艺与食俗的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="02" data-area="北京" data-category="发酵腌渍"><summary><span class=id>02</span><div><strong>王致和腐乳</strong><br><small><i style="background:#c38119"></i>发酵腌渍　北京 </small></div></summary>
+<div class="entry"><p>据老店的沿革记载，王致和在北京备考时靠卖豆腐谋生，想用家乡酿腐乳的办法保存卖剩的豆腐，意外做出了臭豆腐。康熙十七年，他在前门外延寿寺街开了南酱园，前面卖，后面做。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-157</b><br>腐乳酿造技艺（王致和腐乳酿造技艺）<br>申报地区或单位　北京市海淀区<br>保护单位　北京王致和食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14639/" aria-label="查看王致和腐乳的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="03" data-area="北京" data-category="发酵腌渍"><summary><span class=id>03</span><div><strong>六必居酱菜</strong><br><small><i style="background:#c38119"></i>发酵腌渍　北京 </small></div></summary>
+<div class="entry"><p>六必居的“六必”，把一间酱园从备料到用火的规矩都写进了招牌。除了原料要备齐、用量要足，连水质、盛酱的陶器、操作时的洁净和火候也各有要求。师傅带徒弟，口传的正是这些细节。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-158</b><br>酱菜制作技艺（六必居酱菜制作技艺）<br>申报地区或单位　北京六必居食品有限公司<br>保护单位　北京六必居食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14640/" aria-label="查看六必居酱菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="04" data-area="北京" data-category="菜肴烹制"><summary><span class=id>04</span><div><strong>全聚德挂炉烤鸭</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>北京烤鸭的两支老手艺，差别在炉里。全聚德用挂炉，把做好的鸭坯吊起来，见明火烤。入炉前还得经过制坯、晾皮、上饴等工序。全聚德开于清同治三年，算起来比便宜坊晚了四百多年。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-167</b><br>烤鸭技艺（全聚德挂炉烤鸭技艺）<br>申报地区或单位　北京市全聚德（集团）股份有限公司<br>保护单位　中国全聚德（集团）股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14657.html" aria-label="查看全聚德挂炉烤鸭的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="05" data-area="北京" data-category="菜肴烹制"><summary><span class=id>05</span><div><strong>便宜坊焖炉烤鸭</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>便宜坊的鸭子从入炉到烤成，始终不见明火。焖炉用暗火把鸭皮烤到油亮的枣红色，片开却能看到白嫩的肉。老店所说的“三绝”，从造炉、选鸭制坯，一直算到烤好后那一刀怎么片。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-167</b><br>烤鸭技艺（便宜坊焖炉烤鸭技艺）<br>申报地区或单位　北京便宜坊烤鸭集团有限公司<br>保护单位　北京便宜坊烤鸭集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14656" aria-label="查看便宜坊焖炉烤鸭的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="06" data-area="北京" data-category="面食·小吃"><summary><span class=id>06</span><div><strong>都一处烧麦</strong><br><small><i style="background:#176659"></i>面食·小吃　北京 </small></div></summary>
+<div class="entry"><p>一张都一处的烧麦皮，擀好时就有二十四道褶。老店早先是山西人王瑞福开的酒铺，后来以烧麦出名。三鲜馅里有猪肉、海参和虾仁，四季烧麦则随时令换上茴香、南瓜或西葫芦。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-171</b><br>都一处烧麦制作技艺<br>申报地区或单位　北京便宜坊烤鸭集团有限公司<br>保护单位　北京便宜坊烤鸭集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14667/" aria-label="查看都一处烧麦的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="07" data-area="北京" data-category="菜肴烹制"><summary><span class=id>07</span><div><strong>东来顺涮羊肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>涮羊肉的功夫，有一部分藏在桌边那碟糖蒜里。东来顺把切肉、制锅、调料和腌糖蒜都算作这门手艺。肉片下锅看刀工和火力，入口有鲜汤和蘸料，吃到中间还要有一口脆蒜。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（东来顺涮羊肉制作技艺）<br>申报地区或单位　北京市东来顺集团有限责任公司<br>保护单位　北京东来顺集团有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14658.html" aria-label="查看东来顺涮羊肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="08" data-area="北京" data-category="菜肴烹制"><summary><span class=id>08</span><div><strong>月盛斋酱烧牛羊肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>月盛斋的“月”字有两层来历。老铺靠近前门箭楼西边的月形墙，开张又恰逢回族斋月，便取了月月兴盛的好意头。店里以羊肉出名，熟肉手艺分酱、烧两路，兼采宫廷和民间的做法。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（月盛斋酱烧牛羊肉制作技艺）<br>申报地区或单位　北京月盛斋清真食品有限公司<br>保护单位　北京月盛斋清真食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14661.html" aria-label="查看月盛斋酱烧牛羊肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="09" data-area="北京" data-category="菜肴烹制"><summary><span class=id>09</span><div><strong>鸿宾楼全羊席</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>鸿宾楼的全羊席有一百二十道菜，翻开菜单却难找一个“羊”字。羊肝叫“红叶含霜”，用羊眼和脊髓做的菜叫“鞭打绣球”。据名录记载，这套雅名沿袭清末旧例，与避讳慈禧太后的生肖有关。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（鸿宾楼全羊席制作技艺）<br>申报地区或单位　北京市鸿宾楼餐饮有限责任公司<br>保护单位　北京华天饮食控股集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14659.html" aria-label="查看鸿宾楼全羊席的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="10" data-area="北京" data-category="菜肴烹制"><summary><span class=id>10</span><div><strong>北京烤肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>认北京烤肉，可以先认桌上那块圆铁盘，老北京叫它“炙子”。牛羊肉先切片腌好，再放上炙子烤。两家老字号各有所长，烤肉季以羊肉出名，烤肉宛擅长牛肉。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（北京烤肉制作技艺）<br>申报地区或单位　北京市聚德华天控股有限公司<br>保护单位　北京华天饮食控股集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14660" aria-label="查看北京烤肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="11" data-area="北京" data-category="菜肴烹制"><summary><span class=id>11</span><div><strong>天福号酱肘子</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>乾隆三年，山东掖县的刘凤翔带孙子来京谋生，在西单牌楼东北角开了天福号。祖孙俩反复琢磨酱肘子的火候，要让同一块肘子的肥肉吃着不腻、瘦肉不柴，连肘皮放凉后也不返硬。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-169</b><br>天福号酱肘子制作技艺<br>申报地区或单位　北京天福号食品有限公司<br>保护单位　北京天福号食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/art/detail/id/14664.html" aria-label="查看天福号酱肘子的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="12" data-area="北京" data-category="菜肴烹制"><summary><span class=id>12</span><div><strong>仿膳·清廷御膳</strong><br><small><i style="background:#be4228"></i>菜肴烹制　北京 </small></div></summary>
+<div class="entry"><p>仿膳饭庄把清宫里的大菜和小点心一起带到了民间。大菜里能看到满族的烧烤和汉族的炖焖，点心里则有豌豆黄、芸豆卷和小窝头。1979 年，饭庄整理旧法，重新推出成套的清廷御膳。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-204</b><br>仿膳（清廷御膳）制作技艺<br>申报地区或单位　北京市西城区<br>保护单位　北京市仿膳饭庄有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14725/" aria-label="查看仿膳·清廷御膳的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="13" data-area="天津" data-category="面食·小吃"><summary><span class=id>13</span><div><strong>桂发祥十八街麻花</strong><br><small><i style="background:#176659"></i>面食·小吃　天津 </small></div></summary>
+<div class="entry"><p>十八街麻花的香气，除了来自炸面，还来自搓进面条里的酥馅。桂花、芝麻仁、闽姜和花生仁等小料各添一种滋味。从养面肥、熬糖浆、热油烫酥到把不同的条搓在一起，要过二十多道工序。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-160</b><br>传统面食制作技艺（桂发祥十八街麻花制作技艺）<br>申报地区或单位　天津市河西区<br>保护单位　天津桂发祥十八街麻花食品股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14646.html" aria-label="查看桂发祥十八街麻花的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="14" data-area="天津" data-category="面食·小吃"><summary><span class=id>14</span><div><strong>天津“狗不理”包子</strong><br><small><i style="background:#176659"></i>面食·小吃　天津 </small></div></summary>
+<div class="entry"><p>狗不理的师傅把面皮里的死面比作骨头，发面比作肉。一部分撑起筋骨，一部分带来松软，合起来才既有咬劲又不容易透油。包的时候还要把褶捏得匀整，收口像一朵将开的白菊。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-160</b><br>传统面食制作技艺（天津“狗不理”包子制作技艺）<br>申报地区或单位　天津市和平区<br>保护单位　狗不理集团股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14644" aria-label="查看天津“狗不理”包子的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="15" data-area="河北" data-category="菜肴烹制"><summary><span class=id>15</span><div><strong>直隶官府菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　河北 保定市</small></div></summary>
+<div class="entry"><p>保定的官府席上，食材多是本地出产，做法却来自四面八方。历任直隶总督把各自熟悉的口味和厨艺带到任上，久而久之，从菜怎么做，到一道道菜怎样组成筵席，都有了保定自己的规矩。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-205</b><br>直隶官府菜烹饪技艺<br>申报地区或单位　河北省保定市<br>保护单位　保定直隶官府菜研究会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14726/" aria-label="查看直隶官府菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="16" data-area="山西" data-category="面食·小吃"><summary><span class=id>16</span><div><strong>龙须拉面和刀削面</strong><br><small><i style="background:#176659"></i>面食·小吃　山西 </small></div></summary>
+<div class="entry"><p>做龙须面，师傅把长面条反复抻开、卷起，最后像搭毛线那样用双手撑开，一抖，细丝就垂了下来。换成刀削面，讲究的是刀刀削得匀，飞进锅里的面片长短厚薄相近，形似柳叶。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-160</b><br>传统面食制作技艺（龙须拉面和刀削面制作技艺）<br>申报地区或单位　山西省全晋会馆<br>保护单位　山西全晋饮食文化有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14642.html" aria-label="查看龙须拉面和刀削面的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="17" data-area="山西" data-category="面食·小吃"><summary><span class=id>17</span><div><strong>抿尖面和猫耳朵</strong><br><small><i style="background:#176659"></i>面食·小吃　山西 </small></div></summary>
+<div class="entry"><p>抿尖用豌豆面和小麦面调成软糊，隔着密密的小孔往锅里抿。猫耳朵则把面搓成条，掐下一小块，在掌心里一碾就卷了起来。两样面食的形状，正好把“抿”和“碾”两个动作留在了碗里。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-160</b><br>传统面食制作技艺（抿尖面和猫耳朵制作技艺）<br>申报地区或单位　山西省晋韵楼<br>保护单位　太原晋韵楼餐饮文化发展有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/art/detail/id/14643.html" aria-label="查看抿尖面和猫耳朵的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="18" data-area="山西" data-category="面食·小吃"><summary><span class=id>18</span><div><strong>稷山传统面点</strong><br><small><i style="background:#176659"></i>面食·小吃　山西 运城市稷山县</small></div></summary>
+<div class="entry"><p>稷山传统面点这一项，名录着重写的是麻花。晋南一带有油酥麻花，也有干麻花。赵氏四味坊把成品的口感分成五谷香、爽心甜、到口酥、家常脆四路，连出锅淋油和最后整形都有讲究。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-160</b><br>传统面食制作技艺（稷山传统面点制作技艺）<br>申报地区或单位　山西省稷山县<br>保护单位　稷山赵氏四味坊传统面点传习中心</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14645.html" aria-label="查看稷山传统面点的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="19" data-area="山西" data-category="面食·小吃"><summary><span class=id>19</span><div><strong>太谷饼</strong><br><small><i style="background:#176659"></i>面食·小吃　山西 晋中市太谷区</small></div></summary>
+<div class="entry"><p>太谷饼的甜味里有小米的功劳。当地用谷子做粞糖，和冰糖、蜂蜜、胡麻油一起调进面里。饼坯要烫面、翻烤，烤到外皮呈茶黄色，面上还粘着一层去了皮的白芝麻仁。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（太谷饼制作技艺）<br>申报地区或单位　山西省晋中市太谷区<br>保护单位　山西鑫炳记食业股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23788.html" aria-label="查看太谷饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="20" data-area="山西" data-category="面食·小吃"><summary><span class=id>20</span><div><strong>郭杜林晋式月饼</strong><br><small><i style="background:#176659"></i>面食·小吃　山西 </small></div></summary>
+<div class="entry"><p>郭杜林月饼出了炉，做饼的工夫还没完。师傅先在特制的吊炉里凭经验掌握火候，烤好再放进窖圈熟藏，让香味慢慢变浓。清代光绪年间，从晋中到大同，已经有人拿它作中秋节礼。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-163</b><br>月饼传统制作技艺（郭杜林晋式月饼制作技艺）<br>申报地区或单位　山西省太原市<br>保护单位　太原双合成食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14650/" aria-label="查看郭杜林晋式月饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="21" data-area="山西" data-category="菜肴烹制"><summary><span class=id>21</span><div><strong>冠云平遥牛肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　山西 晋中市平遥县</small></div></summary>
+<div class="entry"><p>平遥牛肉走出山西，和晋商的脚程有关。明清时商人在外地经营，平遥也成了货物集散地，家乡的牛肉跟着传到各地。到了清末民初，兴盛雷、自立成、源盛长等作坊都已有了名气。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（冠云平遥牛肉传统加工技艺）<br>申报地区或单位　山西省冠云平遥牛肉集团有限公司<br>保护单位　山西省平遥牛肉集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14662.html" aria-label="查看冠云平遥牛肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="22" data-area="山西" data-category="菜肴烹制"><summary><span class=id>22</span><div><strong>六味斋酱肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　山西 太原市</small></div></summary>
+<div class="entry"><p>太原六味斋始创于乾隆三年。选好肉、分好块，接下来靠的是一锅文火。几十味配料慢慢煮进肉里，出锅时肉要酥软，又不能烂散。老手艺讲究的分寸，连咸、甜、辛、香各自到哪一步都有说法。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-170</b><br>六味斋酱肉传统制作技艺<br>申报地区或单位　山西省太原六味斋实业有限公司<br>保护单位　太原六味斋实业有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/art/detail/id/14666.html" aria-label="查看六味斋酱肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="23" data-area="内蒙古" data-category="菜肴烹制"><summary><span class=id>23</span><div><strong>烤全羊</strong><br><small><i style="background:#be4228"></i>菜肴烹制　内蒙古 </small></div></summary>
+<div class="entry"><p>阿拉善的烤全羊，选羊和选火同样要紧。传统做法用当地的绵羯羊，配专门的烤炉。当地人过去看中梭梭作燃料，取的是火力持久又少异味，足以让一整只羊在炉中慢慢烤透。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（烤全羊技艺）<br>申报地区或单位　内蒙古自治区阿拉善盟<br>保护单位　内蒙古阿拉善宾馆有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14663.html" aria-label="查看烤全羊的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="24" data-area="内蒙古" data-category="奶制品"><summary><span class=id>24</span><div><strong>察干伊德</strong><br><small><i style="background:#674684"></i>奶制品　内蒙古 </small></div></summary>
+<div class="entry"><p>一桶鲜奶，能分出多少种吃法？正蓝旗的察干伊德有三十多种。让鲜奶发酵、分离，或用温火慢慢炼制，改变次序就能做出不同的奶食。连分出去的乳清也有去处，可以用来酿奶酒。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-226</b><br>奶制品制作技艺（察干伊德）<br>申报地区或单位　内蒙古自治区正蓝旗<br>保护单位　正蓝旗文体旅游广电事业发展中心</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14750.html" aria-label="查看察干伊德的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="25" data-area="辽宁" data-category="菜肴烹制"><summary><span class=id>25</span><div><strong>辽菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　辽宁 </small></div></summary>
+<div class="entry"><p>看辽菜师傅做“扒三白”，最值得看的是出锅前的大翻勺。整勺菜翻过去，盛到盘里仍要排得齐齐整整。沈阳鹿鸣春和大连群英楼都是辽菜的代表，从山珍到海味，三十多种技法里尤其以“扒”见长。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-227</b><br>辽菜传统烹饪技艺<br>申报地区或单位　辽宁省沈阳市<br>保护单位　沈阳鹿鸣春饭店有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14751.html" aria-label="查看辽菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="26" data-area="吉林" data-category="面食·小吃"><summary><span class=id>26</span><div><strong>李连贵熏肉大饼</strong><br><small><i style="background:#176659"></i>面食·小吃　吉林 四平市</small></div></summary>
+<div class="entry"><p>熏肉和大饼共用一锅老汤。肉加调料煮好再熏，汤上那层油则捞出来和面粉做成油酥，包入饼里烙出层次。卷上肉片、面酱和葱丝，旁边再配一碗小米绿豆大枣粥，是四平当地的吃法。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（李连贵熏肉大饼制作技艺）<br>申报地区或单位　吉林省四平市<br>保护单位　四平李连贵饮食服务股份有限公司</div><p class="note">原图列作辽宁。国家级名录登记在吉林四平，技艺发源于四平市梨树县。</p><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23789.html" aria-label="查看李连贵熏肉大饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="27" data-area="吉林" data-category="发酵腌渍"><summary><span class=id>27</span><div><strong>朝鲜族泡菜</strong><br><small><i style="background:#c38119"></i>发酵腌渍　吉林 延边州</small></div></summary>
+<div class="entry"><p>延边人家初冬腌过冬泡菜，准备工作却早在春天就开始了。做辣白菜，先把菜腌好，再把辣椒、蒜、姜等调成的作料抹进去，入窖发酵。日常三餐里的酸、辣、咸、甜，就这样在一棵白菜里合到了一起。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-228</b><br>泡菜制作技艺（朝鲜族泡菜制作技艺）<br>申报地区或单位　吉林省延吉市<br>保护单位　延吉友谊有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14752" aria-label="查看朝鲜族泡菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="28" data-area="上海" data-category="面食·小吃"><summary><span class=id>28</span><div><strong>南翔小笼馒头</strong><br><small><i style="background:#176659"></i>面食·小吃　上海 嘉定区</small></div></summary>
+<div class="entry"><p>南翔小笼在上海叫“馒头”，皮却用没发酵的面来做。鲜猪肉馅里拌入肉皮冻，包的时候冻是凝着的，上笼一蒸才化作一包汤。这笼点心从嘉定南翔镇走到城隍庙，后来又有了蟹粉、虾仁等口味。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-160</b><br>传统面食制作技艺（南翔小笼馒头制作技艺）<br>申报地区或单位　上海市嘉定区<br>保护单位　上海南翔老街建设发展有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14647" aria-label="查看南翔小笼馒头的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="29" data-area="上海" data-category="菜肴烹制"><summary><span class=id>29</span><div><strong>功德林素食</strong><br><small><i style="background:#be4228"></i>菜肴烹制　上海 </small></div></summary>
+<div class="entry"><p>在上海功德林，菜单上的“鱼”和“肉”也可以是素菜。厨师用素料做出荤菜的模样，这门手艺叫“素食荤烧”。1927 年店铺搬到黄河路，楼下卖小吃，楼上设包厢，素菜从街头点心一路做到了筵席。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-164</b><br>素食制作技艺（功德林素食制作技艺）<br>申报地区或单位　上海功德林素食有限公司<br>保护单位　上海功德林素食有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14652.html" aria-label="查看功德林素食的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="30" data-area="上海" data-category="菜肴烹制"><summary><span class=id>30</span><div><strong>上海本帮菜肴</strong><br><small><i style="background:#be4228"></i>菜肴烹制　上海 </small></div></summary>
+<div class="entry"><p>上海老城厢的本帮菜，除了浓油赤酱，还有一味藏在糟卤里的酒香。师傅用本地香糟配上陈年花雕，存放后反复过滤。看起来清透的一碗卤，留下的是糟和酒两层香气。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-230</b><br>上海本帮菜肴传统烹饪技艺<br>申报地区或单位　上海市黄浦区<br>保护单位　上海老饭店</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=14754" aria-label="查看上海本帮菜肴的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="31" data-area="江苏" data-category="菜肴烹制"><summary><span class=id>31</span><div><strong>绿柳居素食</strong><br><small><i style="background:#be4228"></i>菜肴烹制　江苏 南京市</small></div></summary>
+<div class="entry"><p>南京绿柳居的菜单跟着节令走，菊花脑、枸杞头等本地时鲜都能入菜。做素菜也讲究手上的功夫，把蔬菜、菌菇和豆制品包、叠、搓、卷成不同形状，再决定哪样适合蒸，哪样适合炸。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-164</b><br>素食制作技艺（绿柳居素食烹制技艺）<br>申报地区或单位　江苏省南京市<br>保护单位　南京金都饮食服务有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23798.html" aria-label="查看绿柳居素食的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="32" data-area="江苏" data-category="节令食俗"><summary><span class=id>32</span><div><strong>徐州伏羊食俗</strong><br><small><i style="background:#657835"></i>节令食俗　江苏 徐州市</small></div></summary>
+<div class="entry"><p>徐州人偏在一年最热的三伏天吃羊肉。地方志里，这个习俗还叫“尝新节”或“姑姑节”。农历六月初六，娘家接出嫁的女儿回家，一家人围桌吃羊肉，尝鲜和团聚便赶在了同一天。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅹ-179</b><br>徐州伏羊食俗<br>申报地区或单位　江苏省徐州市<br>保护单位　徐州文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23627/" aria-label="查看徐州伏羊食俗的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="33" data-area="浙江" data-category="面食·小吃"><summary><span class=id>33</span><div><strong>邵永丰麻饼</strong><br><small><i style="background:#176659"></i>面食·小吃　浙江 衢州市</small></div></summary>
+<div class="entry"><p>衢州邵永丰麻饼，担主角的是黑白两种芝麻。再配上面粉、饴糖、瓜仁和果仁，才凑齐这一口的香、甜、脆。从处理食材到麻饼出炉，老师傅把手上的活细分下来，前后有一百多道。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（邵永丰麻饼制作技艺）<br>申报地区或单位　浙江省衢州市柯城区<br>保护单位　浙江邵永丰成正食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23790/" aria-label="查看邵永丰麻饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="34" data-area="浙江" data-category="面食·小吃"><summary><span class=id>34</span><div><strong>缙云烧饼</strong><br><small><i style="background:#176659"></i>面食·小吃　浙江 丽水市缙云县</small></div></summary>
+<div class="entry"><p>缙云烧饼有两样本地功夫。一样在桶外，细叶九头芥腌过再三蒸三晒，成了拌猪肉馅的菜干。一样在桶里，木桶套着陶胆，两层中间填珍珠岩粉，存得住热，饼贴上去才烤得透。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（缙云烧饼制作技艺）<br>申报地区或单位　浙江省丽水市缙云县<br>保护单位　缙云县缙云烧饼协会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23791.html" aria-label="查看缙云烧饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="35" data-area="浙江" data-category="发酵腌渍"><summary><span class=id>35</span><div><strong>金华火腿</strong><br><small><i style="background:#c38119"></i>发酵腌渍　浙江 金华市</small></div></summary>
+<div class="entry"><p>一只金华火腿，要从冬天等到入伏。立冬到次年立春之间挑好猪后腿，趁气温低用盐腌制。天气转暖，火腿逐渐脱水，再借夏天的高温发酵。等到伏天，熟成的香气才真正出来。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-166</b><br>火腿制作技艺（金华火腿腌制技艺）<br>申报地区或单位　浙江省金华市<br>保护单位　金华火腿行业协会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14654" aria-label="查看金华火腿的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="36" data-area="浙江" data-category="面食·小吃"><summary><span class=id>36</span><div><strong>五芳斋粽子</strong><br><small><i style="background:#176659"></i>面食·小吃　浙江 嘉兴市</small></div></summary>
+<div class="entry"><p>五芳斋从嘉兴孩儿桥边的一副粽子摊起家。1921 年，张锦泉在张家弄口开了第一家店。除了常见的鲜肉、豆沙和蛋黄馅，粽叶里还包过嘉兴南湖的菱，把水乡的时鲜也裹进了糯米里。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-207</b><br>五芳斋粽子制作技艺<br>申报地区或单位　浙江省嘉兴市<br>保护单位　浙江五芳斋实业股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=14728" aria-label="查看五芳斋粽子的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="37" data-area="安徽" data-category="豆制品"><summary><span class=id>37</span><div><strong>淮南豆腐</strong><br><small><i style="background:#854a65"></i>豆制品　安徽 淮南市</small></div></summary>
+<div class="entry"><p>说起淮南豆腐，八公山里能找到三样关键的东西。山下大河湾有黄豆，山间有泉水，山中还产石膏。黄豆加水磨出豆浆，石膏则用来点浆，让原本流动的豆浆慢慢凝成豆花。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-232</b><br>豆腐传统制作技艺（安徽省淮南市）<br>申报地区或单位　安徽省淮南市<br>保护单位　淮南市八公山豆制品有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14756" aria-label="查看淮南豆腐的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="38" data-area="安徽" data-category="豆制品"><summary><span class=id>38</span><div><strong>寿县豆腐</strong><br><small><i style="background:#854a65"></i>豆制品　安徽 六安市寿县</small></div></summary>
+<div class="entry"><p>寿县的八公山豆腐讲究一磨一挤。师傅把泡透的本地黄豆兑上玛瑙泉水，用手推石磨慢慢磨匀。磨出的浆汁倒进布口袋，用力挤出豆浆，豆渣就隔在了袋里。豆腐的细腻从这一步便有了根底。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-232</b><br>豆腐传统制作技艺（安徽省寿县）<br>申报地区或单位　安徽省寿县<br>保护单位　安徽八公山豆制品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14757.html" aria-label="查看寿县豆腐的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="39" data-area="安徽" data-category="菜肴烹制"><summary><span class=id>39</span><div><strong>徽菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　安徽 </small></div></summary>
+<div class="entry"><p>在徽菜厨房里，先问食材从哪里来、什么季节采、取哪一段，再决定怎么下刀。同样一把刀，有的菜要切得精细，有的却要留下大块。等到下锅，师傅再按食材的性子选择烧、焖等做法。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-270</b><br>徽菜烹饪技艺<br>申报地区或单位　安徽省<br>保护单位　安徽省文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23584.html" aria-label="查看徽菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="40" data-area="福建" data-category="菜肴烹制"><summary><span class=id>40</span><div><strong>聚春园佛跳墙</strong><br><small><i style="background:#be4228"></i>菜肴烹制　福建 福州市</small></div></summary>
+<div class="entry"><p>聚春园的佛跳墙要用三十多种主料和配料，肉类、海味、冬菇各有各的脾气。厨师先分头处理，再看食材的特点排好次序，一样样装进绍兴酒坛。等微火慢慢煨透，揭开坛口，几路香味才一起涌出来。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-172</b><br>聚春园佛跳墙制作技艺<br>申报地区或单位　福建省福州市<br>保护单位　福州聚春园集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14668/" aria-label="查看聚春园佛跳墙的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="41" data-area="山东" data-category="面食·小吃"><summary><span class=id>41</span><div><strong>周村烧饼</strong><br><small><i style="background:#176659"></i>面食·小吃　山东 淄博市周村区</small></div></summary>
+<div class="entry"><p>周村烧饼薄到什么地步？拿起来轻轻一折，能听见纸张似的刷刷声。做它只用面粉、芝麻仁，再加糖或盐，便分出甜咸两路。薄是拿在手里听得出的，酥则是入口一嚼就碎。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-162</b><br>周村烧饼制作技艺<br>申报地区或单位　山东省淄博市<br>保护单位　山东周村烧饼有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14649/" aria-label="查看周村烧饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="42" data-area="山东" data-category="菜肴烹制"><summary><span class=id>42</span><div><strong>亓氏酱香源酱肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　山东 济南市莱芜区</small></div></summary>
+<div class="entry"><p>亓氏酱肉从莱芜方下镇嘶马河村传开。师傅手里有两样要紧活，一样是酱肉，一样是“固汤”，把酱汤也当作一门专门的手艺来管。同一门技艺能做出酱鸡、酱牛肉、酱猪蹄、酱肠等十几种熟食。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-169</b><br>酱肉制作技艺（亓氏酱香源肉食酱制技艺）<br>申报地区或单位　山东省莱芜市莱城区<br>保护单位　山东省亓氏酱香源食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14665" aria-label="查看亓氏酱香源酱肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="43" data-area="山东" data-category="菜肴烹制"><summary><span class=id>43</span><div><strong>孔府菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　山东 济宁市曲阜市</small></div></summary>
+<div class="entry"><p>在曲阜孔府，一桌菜要连盛菜的器皿一起看。仅御赐的那套满汉全席银餐具就有四百零四件。孔氏后人的家宴吸收了宫廷与各地的做法，从清鲜细嫩到煨得软烂的菜肴，都有相配的盛器。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-206</b><br>孔府菜烹饪技艺<br>申报地区或单位　山东省曲阜市<br>保护单位　曲阜市公共文化服务中心（曲阜市文化馆、曲阜市图书馆、曲阜市非物质文化遗产保护中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14727.html" aria-label="查看孔府菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="44" data-area="山东" data-category="豆制品"><summary><span class=id>44</span><div><strong>泰山豆腐</strong><br><small><i style="background:#854a65"></i>豆制品　山东 泰安市泰山区</small></div></summary>
+<div class="entry"><p>泰安人把豆腐、白菜和水合称为当地“三美”。黄豆先粉碎去皮，再浸泡、磨浆，撇去浮沫，滤过煮好才点浆上包。这样做出的豆腐含水多，入口嫩，却又经得起久煮，能拿来做泰山豆腐丸。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-232</b><br>豆腐传统制作技艺（山东省泰安市泰山区）<br>申报地区或单位　山东省泰安市泰山区<br>保护单位　泰安市东岳泰山豆腐宴文化研究院</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23813.html" aria-label="查看泰山豆腐的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="45" data-area="山东" data-category="菜肴烹制"><summary><span class=id>45</span><div><strong>德州扒鸡</strong><br><small><i style="background:#be4228"></i>菜肴烹制　山东 德州市</small></div></summary>
+<div class="entry"><p>德州扒鸡下锅前先要“盘鸡”，也就是把整鸡摆好造型。接着浇蜜汁上色，入油锅炸过，最后才轮到带着香料慢慢扒制。成品的模样、皮色和肉香，分别在这几道工序里定下来。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-233</b><br>德州扒鸡制作技艺<br>申报地区或单位　山东省德州市<br>保护单位　山东德州扒鸡股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14758.html" aria-label="查看德州扒鸡的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="46" data-area="山东" data-category="豆制品"><summary><span class=id>46</span><div><strong>龙口粉丝</strong><br><small><i style="background:#854a65"></i>豆制品　山东 烟台市招远市</small></div></summary>
+<div class="entry"><p>名字叫龙口粉丝，名录登记的手艺却在招远。金岭、张星、辛庄等地的作坊以绿豆为原料，要经过推粉、漏粉、晾晒等十几道工序。能把粉丝做得粗细匀、迎光透，还得柔韧不断，水质和晾晒时的天气都很要紧。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-234</b><br>龙口粉丝传统制作技艺<br>申报地区或单位　山东省招远市<br>保护单位　烟台双塔食品股份有限公司</div><p class="note">原图标作龙口市，国家级名录登记的申报地为招远市。</p><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14759.html" aria-label="查看龙口粉丝的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="47" data-area="河南" data-category="菜肴烹制"><summary><span class=id>47</span><div><strong>真不同洛阳水席</strong><br><small><i style="background:#be4228"></i>菜肴烹制　河南 洛阳市</small></div></summary>
+<div class="entry"><p>洛阳水席一开场先上八道冷菜，接着才是汤羹的天下。真不同从豫菜筵席的十六道热菜里选了十道汤羹，撑起整席。席间还有一道考眼力的题，厨师常把素料做得像荤菜，得尝过才认得出来。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-173</b><br>真不同洛阳水席制作技艺<br>申报地区或单位　河南省洛阳市<br>保护单位　洛阳酒家有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14669.html" aria-label="查看真不同洛阳水席的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="48" data-area="河南" data-category="面食·小吃"><summary><span class=id>48</span><div><strong>逍遥胡辣汤</strong><br><small><i style="background:#176659"></i>面食·小吃　河南 周口市西华县</small></div></summary>
+<div class="entry"><p>逍遥镇一碗胡辣汤，汤底里还有鲫鱼。牛骨、羊肉和鱼一起熬出鲜味，再添二十多种香辛料。舀起一勺，能碰到面筋、粉条、黄花菜和熟肉，汤里的辣香和碗里的嚼劲就都齐了。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-276</b><br>小吃制作技艺（逍遥胡辣汤制作技艺）<br>申报地区或单位　河南省周口市西华县<br>保护单位　西华县文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23592" aria-label="查看逍遥胡辣汤的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="49" data-area="湖南" data-category="豆制品"><summary><span class=id>49</span><div><strong>火宫殿臭豆腐</strong><br><small><i style="background:#854a65"></i>豆制品　湖南 长沙市</small></div></summary>
+<div class="entry"><p>火宫殿的臭豆腐，最费时间的是那池卤。冬笋、香菇、紫苏和浏阳豆豉熬汁，加曲酒后经年发酵。白豆腐坯在卤里只泡两到六个小时，等颜色和味道浸进去，再下茶油锅炸。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-276</b><br>小吃制作技艺（火宫殿臭豆腐制作技艺）<br>申报地区或单位　湖南省长沙市<br>保护单位　长沙饮食集团长沙火宫殿有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=23593" aria-label="查看火宫殿臭豆腐的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="50" data-area="广东" data-category="面食·小吃"><summary><span class=id>50</span><div><strong>安琪广式月饼</strong><br><small><i style="background:#176659"></i>面食·小吃　广东 </small></div></summary>
+<div class="entry"><p>安琪广式月饼常用莲蓉、豆蓉配咸蛋黄，馅占得多，留给饼皮的分量就少。薄薄一层还得把模里的花纹印清楚。广式月饼有糖浆皮、酥皮和冰皮等做法，最常见的糖浆皮烤好后金红油润。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-163</b><br>月饼传统制作技艺（安琪广式月饼制作技艺）<br>申报地区或单位　广东省安琪食品有限公司<br>保护单位　深圳安琪食品有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14651.html" aria-label="查看安琪广式月饼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="51" data-area="广东" data-category="菜肴烹制"><summary><span class=id>51</span><div><strong>潮州菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　广东 潮州市</small></div></summary>
+<div class="entry"><p>同样是芋头，潮州师傅能做成绵细的金瓜芋泥，也能做成裹着糖霜的反沙芋头。再从明炉烧响螺看到手打牛肉丸，一桌里有海味、有肉食、有甜品，师傅要看菜色的变化，判断火候到了没有。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-271</b><br>潮州菜烹饪技艺<br>申报地区或单位　广东省潮州市<br>保护单位　潮州市文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=23585" aria-label="查看潮州菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="52" data-area="广东" data-category="面食·小吃"><summary><span class=id>52</span><div><strong>沙河粉</strong><br><small><i style="background:#176659"></i>面食·小吃　广东 广州市</small></div></summary>
+<div class="entry"><p>广州沙河粉有个关键动作叫“摇浆”。晚造籼米用山泉水浸好，过青石磨磨成浆。师傅给竹窝篮抹一层油，舀进米浆迅速转动，等米浆摊成厚薄均匀的一层，才盖上锅盖蒸成粉皮。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-277</b><br>米粉制作技艺（沙河粉传统制作技艺）<br>申报地区或单位　广东省广州市<br>保护单位　广州市耀华沙河粉村饮食有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23594.html" aria-label="查看沙河粉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="53" data-area="广西" data-category="面食·小吃"><summary><span class=id>53</span><div><strong>桂林米粉</strong><br><small><i style="background:#176659"></i>面食·小吃　广西 桂林市</small></div></summary>
+<div class="entry"><p>一碗桂林卤菜粉，米粉在八十五到九十摄氏度的热水里只烫几秒，捞出还要沥干。铺上卤牛肉、牛肚或脆皮锅烧，淋一勺卤水，最后由黄豆、青椒、老蒜添上脆劲和辛香。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-277</b><br>米粉制作技艺（桂林米粉制作技艺）<br>申报地区或单位　广西壮族自治区桂林市<br>保护单位　桂林市戏剧创作研究院（桂林市非物质文化遗产保护传承中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23596.html" aria-label="查看桂林米粉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="54" data-area="广西" data-category="面食·小吃"><summary><span class=id>54</span><div><strong>柳州螺蛳粉</strong><br><small><i style="background:#176659"></i>面食·小吃　广西 柳州市</small></div></summary>
+<div class="entry"><p>柳州这碗粉的几样要紧食材，都能顺着当地的山水找回去。梯田里长稻，泉水多的地方出石螺，湿热的山里又长竹笋。笋经发酵有了酸味，再配上木耳、腐竹和紫苏，一碗粉里便有了好几层口感。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-277</b><br>米粉制作技艺（柳州螺蛳粉制作技艺）<br>申报地区或单位　广西壮族自治区柳州市<br>保护单位　柳州市群众艺术馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23595/" aria-label="查看柳州螺蛳粉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="55" data-area="重庆" data-category="发酵腌渍"><summary><span class=id>55</span><div><strong>永川豆豉</strong><br><small><i style="background:#c38119"></i>发酵腌渍　重庆 永川区</small></div></summary>
+<div class="entry"><p>永川豆豉属于毛霉型豆豉。当地空气湿润，井水丰富，适合制曲所需的微生物生长。大豆淘洗、浸泡、摊晾后要制曲，拌好装进罐里还得接着发酵，豆粒的香味就在这段时间里慢慢长出来。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-156</b><br>豆豉酿制技艺（永川豆豉酿制技艺）<br>申报地区或单位　重庆市<br>保护单位　重庆永川豆豉食品股份有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14637" aria-label="查看永川豆豉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="56" data-area="重庆" data-category="发酵腌渍"><summary><span class=id>56</span><div><strong>涪陵榨菜</strong><br><small><i style="background:#c38119"></i>发酵腌渍　重庆 涪陵区</small></div></summary>
+<div class="entry"><p>涪陵榨菜的“榨”字，藏在青菜头反复脱水的工序里。剥好皮先穿成串，挂上架晾，再分次加盐进池腌，每次起池都要堆起来压。等到修去粗筋、洗净榨水，才拌入辅料，装坛发酵。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-159</b><br>榨菜传统制作技艺（涪陵榨菜传统制作技艺）<br>申报地区或单位　重庆市涪陵区<br>保护单位　重庆市涪陵辣妹子集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14641.html" aria-label="查看涪陵榨菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="57" data-area="四川" data-category="发酵腌渍"><summary><span class=id>57</span><div><strong>郫县豆瓣</strong><br><small><i style="background:#c38119"></i>发酵腌渍　四川 成都市郫都区</small></div></summary>
+<div class="entry"><p>郫县豆瓣的老配方，有一道反复演算的题，辣椒、胡豆和盐各放多少？清末陈家酱园的陈竹安反复调整三者的比例，改进了祖传的做法，还做出了黑豆瓣、金勾豆瓣和香油豆瓣等不同品种。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-155</b><br>豆瓣传统制作技艺（郫县豆瓣传统制作技艺）<br>申报地区或单位　四川省郫县<br>保护单位　成都市郫都区食品工业协会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=14636" aria-label="查看郫县豆瓣的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="58" data-area="四川" data-category="发酵腌渍"><summary><span class=id>58</span><div><strong>潼川豆豉</strong><br><small><i style="background:#c38119"></i>发酵腌渍　四川 绵阳市三台县</small></div></summary>
+<div class="entry"><p>潼川豆豉是四川三台的老特产，当地酿制已有三百多年。黑豆是主料，八角等香料在旁帮忙。师傅除了照看发酵，还要洗霉、增香、脱水，把一粒粒黑豆做成能给别的菜调味的豆豉。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-156</b><br>豆豉酿制技艺（潼川豆豉酿制技艺）<br>申报地区或单位　四川省三台县<br>保护单位　潼川农产品开发有限责任公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14638.html" aria-label="查看潼川豆豉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="59" data-area="四川" data-category="菜肴烹制"><summary><span class=id>59</span><div><strong>川菜</strong><br><small><i style="background:#be4228"></i>菜肴烹制　四川 </small></div></summary>
+<div class="entry"><p>川菜师傅常用的复合味型有二十七种。光看辣椒入川之后的变化就很有意思，同花椒搭配，麻和辣能分出不同层次。再看鱼香、怪味、红油这些名字，点菜时说出一个词，厨房便知道要调出哪一组滋味。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-272</b><br>川菜烹饪技艺<br>申报地区或单位　四川省<br>保护单位　四川旅游学院</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23586.html" aria-label="查看川菜的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="60" data-area="贵州" data-category="节令食俗"><summary><span class=id>60</span><div><strong>仡佬族三幺台习俗</strong><br><small><i style="background:#657835"></i>节令食俗　贵州 遵义市</small></div></summary>
+<div class="entry"><p>在贵州道真的方言里，“幺台”有结束的意思。一桌隆重的仡佬族宴席，茶要吃完一轮，酒要喝完一轮，饭还要再吃一轮，三次收尾才算圆满。祭祖、过节或招待贵客时，三幺台才登场。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅹ-150</b><br>仡佬族三幺台习俗<br>申报地区或单位　贵州省道真仡佬族苗族自治县<br>保护单位　道真仡佬族苗族自治县文化传承与保护服务中心</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15320/" aria-label="查看仡佬族三幺台习俗的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="61" data-area="贵州" data-category="菜肴烹制"><summary><span class=id>61</span><div><strong>凯里酸汤鱼</strong><br><small><i style="background:#be4228"></i>菜肴烹制　贵州 黔东南州凯里市</small></div></summary>
+<div class="entry"><p>凯里酸汤鱼有红白两种汤底，发酵时间能差上好几个月。白酸汤以糯米汤接入老酸汤，在火塘边约五六天就能发酸。红酸汤用番茄和红辣椒，先在坛里等五六个月，再磨浆发酵半个月，才有那一锅红亮的酸味。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-279</b><br>凯里酸汤鱼制作技艺<br>申报地区或单位　贵州省黔东南苗族侗族自治州凯里市<br>保护单位　凯里市非物质文化遗产保护中心</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/Article/Index/detail?id=23598" aria-label="查看凯里酸汤鱼的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="62" data-area="云南" data-category="发酵腌渍"><summary><span class=id>62</span><div><strong>宣威火腿</strong><br><small><i style="background:#c38119"></i>发酵腌渍　云南 曲靖市宣威市</small></div></summary>
+<div class="entry"><p>整只宣威火腿的轮廓像琵琶，骨头小，皮薄肉厚。切开一刀还能看出几层颜色，瘦肉鲜红或带玫瑰色，肥肉乳白，连骨头也微微泛桃红。许多菜名里写的“云腿”，说的就是这种云南火腿。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅷ-166</b><br>火腿制作技艺（宣威火腿制作技艺）<br>申报地区或单位　云南省宣威县<br>保护单位　宣威市文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14655/" aria-label="查看宣威火腿的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="63" data-area="云南" data-category="面食·小吃"><summary><span class=id>63</span><div><strong>蒙自过桥米线</strong><br><small><i style="background:#176659"></i>面食·小吃　云南 红河州蒙自市</small></div></summary>
+<div class="entry"><p>蒙自过桥米线端上来时，米线和汤还分住两只碗。先往滚烫的陶碗里下生料，再放熟料，最后把米线从另一碗引过来。一头已经浸进汤里，另一头还搭在原碗中，两碗之间就架起了一座桥。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅷ-235</b><br>蒙自过桥米线制作技艺<br>申报地区或单位　云南省蒙自市<br>保护单位　蒙自市文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14760.html" aria-label="查看蒙自过桥米线的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="64" data-area="陕西" data-category="面食·小吃"><summary><span class=id>64</span><div><strong>同盛祥牛羊肉泡馍</strong><br><small><i style="background:#176659"></i>面食·小吃　陕西 西安市</small></div></summary>
+<div class="entry"><p>上世纪二十年代初，同盛祥已经在西安经营牛羊肉泡馍。肉要煮到酥烂，汤要熬得浓厚，馍进了汤却还得留着筋道。师傅从选肉、煮肉和熬汤一路安排到最后泡馍，让同一碗里有两种截然不同的口感。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅷ-165</b><br>同盛祥牛羊肉泡馍制作技艺<br>申报地区或单位　陕西省西安市<br>保护单位　西安饮食股份有限公司同盛祥饭庄</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/14653/" aria-label="查看同盛祥牛羊肉泡馍的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="65" data-area="陕西" data-category="面食·小吃"><summary><span class=id>65</span><div><strong>老孙家羊肉泡馍</strong><br><small><i style="background:#176659"></i>面食·小吃　陕西 西安市</small></div></summary>
+<div class="entry"><p>老孙家把香料分成“十大样”和“六小样”。前者以花椒领头，后者是店里的秘方，搭配时还要顾到各味香料的质地。端上桌看的是一碗黄亮的汤，肉已经酥软却不散，烙馍还带一点微甜。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（老孙家羊肉泡馍制作技艺）<br>申报地区或单位　陕西省<br>保护单位　西安饮食股份有限公司老孙家饭庄</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23792/" aria-label="查看老孙家羊肉泡馍的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="66" data-area="陕西" data-category="面食·小吃"><summary><span class=id>66</span><div><strong>西安贾三灌汤包子</strong><br><small><i style="background:#176659"></i>面食·小吃　陕西 西安市</small></div></summary>
+<div class="entry"><p>贾三灌汤包的家传口诀，开头是“椒领先、盐跟上”。先记住调味的次序，后面还要记面揉得怎样、包子成形看什么。师傅把手感、颜色、滋味都编进口诀，徒弟边做边念，便有了核对的办法。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（西安贾三灌汤包子制作技艺）<br>申报地区或单位　陕西省<br>保护单位　西安贾三清真灌汤包子馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/art/detail/id/23793.html" aria-label="查看西安贾三灌汤包子的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="67" data-area="甘肃" data-category="面食·小吃"><summary><span class=id>67</span><div><strong>兰州牛肉面</strong><br><small><i style="background:#176659"></i>面食·小吃　甘肃 兰州市</small></div></summary>
+<div class="entry"><p>兰州牛肉面的两路食材在黄河边相遇。面用黄土高原的小麦，牛肉可取自甘南、青海等地。拉一碗面只消片刻，汤却要让牛肉、牛骨同草果、姜片等十几种调料小火慢炖五到七个小时。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（兰州牛肉面制作技艺）<br>申报地区或单位　甘肃省兰州市<br>保护单位　兰州市文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23794.html" aria-label="查看兰州牛肉面的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="68" data-area="青海/内蒙古" data-category="宴席食俗"><summary><span class=id>68</span><div><strong>德都蒙古全席</strong><br><small><i style="background:#994e21"></i>宴席食俗　青海/内蒙古共享 海西州／阿拉善盟</small></div></summary>
+<div class="entry"><p>“德都蒙古”指生活在青藏高原的蒙古族。盛夏时，席上以新鲜的白食，也就是奶制品为主，人们借此祭天地、敬祖先。到了春节、婚礼或贵客来访时，这套宴饮礼俗又成了团聚和待客的方式。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅹ-180</b><br>德都蒙古全席<br>申报地区或单位　青海省海西蒙古族藏族自治州德令哈市<br>保护单位　青海德都蒙古文化发展有限公司</div><p class="note">原图按青海、内蒙古共享归类。这里介绍的是青海德令哈申报的项目。</p><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23628/" aria-label="查看德都蒙古全席的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="69" data-area="宁夏" data-category="面食·小吃"><summary><span class=id>69</span><div><strong>中宁蒿子面</strong><br><small><i style="background:#176659"></i>面食·小吃　宁夏 中卫市中宁县</small></div></summary>
+<div class="entry"><p>中宁蒿子面的蒿面子，和面时就要同面粉、碱水按比例掺在一起。面团揉好醒透，擀开后还得稍晾一晾，才能叠起来切。擀面杖管薄厚，菜刀管宽窄，两只手上的分寸决定了一把面齐不齐整。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（中宁蒿子面制作技艺）<br>申报地区或单位　宁夏回族自治区中卫市中宁县<br>保护单位　中宁县文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23795.html" aria-label="查看中宁蒿子面的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="70" data-area="宁夏" data-category="菜肴烹制"><summary><span class=id>70</span><div><strong>宁夏手抓羊肉</strong><br><small><i style="background:#be4228"></i>菜肴烹制　宁夏 </small></div></summary>
+<div class="entry"><p>吴忠的手抓羊肉，从锅里到蘸碟都有讲究。大铁锅里先猛火煮开，撇去浮沫再放佐料，改文火煮熟。出锅剔净碎骨和筋头，切成厚薄相近的条，吃时蘸一点专门配的醋，把肉香提起来。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-168</b><br>牛羊肉烹制技艺（宁夏手抓羊肉制作技艺）<br>申报地区或单位　宁夏回族自治区吴忠市<br>保护单位　吴忠市文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23799.html" aria-label="查看宁夏手抓羊肉的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="71" data-area="新疆" data-category="面食·小吃"><summary><span class=id>71</span><div><strong>馕</strong><br><small><i style="background:#176659"></i>面食·小吃　新疆 </small></div></summary>
+<div class="entry"><p>油馕、糖馕、肉馕、芝麻馕，各有各的配料，成形时却有个相通的动作，叫“戳花儿”。面团醒好，分成小块，做出圆圆的馕坯，戳好花纹，再送进烧热的馕坑。出坑时，花纹也烤在了饼面上。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（馕制作技艺）<br>申报地区或单位　新疆维吾尔自治区<br>保护单位　新疆维吾尔自治区非物质文化遗产馆（新疆维吾尔自治区非物质文化遗产保护中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23796" aria-label="查看馕的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="72" data-area="新疆" data-category="面食·小吃"><summary><span class=id>72</span><div><strong>塔塔尔族传统糕点</strong><br><small><i style="background:#176659"></i>面食·小吃　新疆 </small></div></summary>
+<div class="entry"><p>十九世纪，塔塔尔族人从中亚带来糕点手艺，在新疆塔城一带传了下来。奶酪、蜂蜜、果酱和奶油是常见的食材。单是带馅的一类，就有卡巴克百里西、齐比百里西等六种，各有自己的名字。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-160</b><br>传统面食制作技艺（塔塔尔族传统糕点制作技艺）<br>申报地区或单位　新疆维吾尔自治区塔城地区塔城市<br>保护单位　伊犁哈萨克自治州塔城地区塔塔尔族文化协会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23797.html" aria-label="查看塔塔尔族传统糕点的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="73" data-area="澳门" data-category="菜肴烹制"><summary><span class=id>73</span><div><strong>土生葡人美食</strong><br><small><i style="background:#be4228"></i>菜肴烹制　澳门 </small></div></summary>
+<div class="entry"><p>澳门土生葡人把家里的菜叫作“土生菜”。厨房里既有葡萄牙的马介休，也就是盐腌鳕鱼，还有米粉和中式调味料。再打开香料罐，咖喱、丁香、肉桂、黄姜粉，又把印度和东南亚的味道带上了餐桌。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-280</b><br>土生葡人美食烹饪技艺<br>申报地区或单位　澳门特别行政区<br>保护单位　澳门旅游学院</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23599.html" aria-label="查看土生葡人美食的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="74" data-area="吉林" data-category="食材获取"><summary><span class=id>74</span><div><strong>查干淖尔冬捕</strong><br><small><i style="background:#335780"></i>食材获取　吉林 松原市前郭尔罗斯</small></div></summary>
+<div class="entry"><p>查干湖的蒙古语名字“查干淖尔”，有白色的湖、圣洁的湖之意。冬捕开始前，渔民先祭湖、醒网。冰面上第一网鱼还没露面，人与湖泊、渔网之间的这套礼数已经从一代渔民传给了下一代。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-94</b><br>查干淖尔冬捕习俗<br>申报地区或单位　吉林省前郭尔罗斯蒙古族自治县<br>保护单位　前郭尔罗斯蒙古族自治县郭尔罗斯文化生态保护服务中心（前郭尔罗斯蒙古族自治县查干湖生态产业服务中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/ccr_detail/15231/" aria-label="查看查干淖尔冬捕的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="75" data-area="浙江" data-category="食材获取"><summary><span class=id>75</span><div><strong>象山开洋、谢洋节</strong><br><small><i style="background:#335780"></i>食材获取　浙江 宁波市象山县</small></div></summary>
+<div class="entry"><p>在浙江象山，出海和归港各有一次郑重的仪式。开洋时为一船人求平安、盼丰收，谢洋时把平安返航的喜悦化成对大海的谢意。祭海之外还有民间文艺表演，岸上的人也过起节来。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-72</b><br>渔民开洋、谢洋节（浙江省象山县）<br>申报地区或单位　浙江省象山县<br>保护单位　象山县石浦文化馆</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15089/" aria-label="查看象山开洋、谢洋节的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="76" data-area="浙江" data-category="食材获取"><summary><span class=id>76</span><div><strong>岱山开洋、谢洋节</strong><br><small><i style="background:#335780"></i>食材获取　浙江 舟山市岱山县</small></div></summary>
+<div class="entry"><p>舟山群岛的岱山渔民把祭海叫作“谢龙水酒”，也叫“行文书”。旧时有官祭和民祭之分，各有一套礼仪。每逢渔汛，船要开洋或归来谢洋，渔村便按传下来的规矩操办，向海龙王和海上诸神致意。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-72</b><br>渔民开洋、谢洋节（浙江省岱山县）<br>申报地区或单位　浙江省岱山县<br>保护单位　岱山县文化馆（岱山县非物质文化遗产保护中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15090/" aria-label="查看岱山开洋、谢洋节的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="77" data-area="福建" data-category="面食·小吃"><summary><span class=id>77</span><div><strong>沙县小吃</strong><br><small><i style="background:#176659"></i>面食·小吃　福建 三明市沙县区</small></div></summary>
+<div class="entry"><p>沙县小吃的厨房里，木槌、木墩、舂臼和竹制器具各有用处。捶、磨、揉、包是下锅前的手艺，蒸、煮、煎、炖又是另一套。临上桌还有花生酱、豆豉油、沙县辣酱和茂溪冬酒，给小吃添上地方味。</p><div class="record"><b>国家级非遗 · 2021 年公布　Ⅷ-276</b><br>小吃制作技艺（沙县小吃制作技艺）<br>申报地区或单位　福建省三明市<br>保护单位　沙县小吃同业公会</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/23591.html" aria-label="查看沙县小吃的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="78" data-area="南方多省" data-category="食材获取"><summary><span class=id>78</span><div><strong>稻作习俗</strong><br><small><i style="background:#335780"></i>食材获取　南方多省共享 </small></div></summary>
+<div class="entry"><p>以江西万年县为例，每到秋收，村里人会聚到祠堂祭稻祖。香案上摆着鸡、鱼、蛋和果品，还要凑齐稻、黍、稷、麦、菽五谷。一年收成进了仓，人们用这一桌东西向“五谷母”道谢。</p><div class="record"><b>国家级非遗 · 2014 年公布　Ⅹ-149</b><br>稻作习俗<br>申报地区或单位　江西省万年县<br>保护单位　万年县民间民俗文化协会</div><p class="note">原图按南方多省共享归类。这里选取江西万年县的名录记录。</p><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15319.html" aria-label="查看稻作习俗的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="79" data-area="山东" data-category="食材获取"><summary><span class=id>79</span><div><strong>荣成开洋、谢洋节</strong><br><small><i style="background:#335780"></i>食材获取　山东 威海市荣成市</small></div></summary>
+<div class="entry"><p>荣成院夼村的祭海日，跟着鱼群的日历走。谷雨前后，鱼虾洄游到村南的黄海近岸，当地便有了“谷雨百鱼上岸”的说法。渔民挑谷雨这天祭海，盼着接下来的鱼汛里人船平安、渔获丰足。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-72</b><br>渔民开洋、谢洋节（山东省荣成市）<br>申报地区或单位　山东省荣成市<br>保护单位　山东院夼实业集团有限公司</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15092" aria-label="查看荣成开洋、谢洋节的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="80" data-area="山东" data-category="食材获取"><summary><span class=id>80</span><div><strong>日照开洋、谢洋节</strong><br><small><i style="background:#335780"></i>食材获取　山东 日照市</small></div></summary>
+<div class="entry"><p>日照两城镇、石臼所等沿海村镇，相传农历六月十三是海龙王的生日。到了这天，渔民在龙王庙相聚，祭拜之后，还要一道商量来年的渔业生产。过节也是全村人坐下来安排下一年生计的时候。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-72</b><br>渔民开洋、谢洋节（山东省日照市）<br>申报地区或单位　山东省日照市<br>保护单位　日照市东港区北京路街道办事处</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15093.html" aria-label="查看日照开洋、谢洋节的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="81" data-area="山东" data-category="食材获取"><summary><span class=id>81</span><div><strong>即墨开洋、谢洋节</strong><br><small><i style="background:#335780"></i>食材获取　山东 青岛市即墨区</small></div></summary>
+<div class="entry"><p>即墨田横镇周戈庄村有个“上网节”。这里的网是渔网，村民也把节日叫作祭海。上网仪式在明代永乐年间已初具规模。每年谷雨前后，即将出海的渔民聚到一起，祈愿船只平安、鱼虾满网。</p><div class="record"><b>国家级非遗 · 2008 年公布　Ⅹ-72</b><br>渔民开洋、谢洋节（山东省即墨市）<br>申报地区或单位　山东省即墨市<br>保护单位　青岛市即墨区田横岛省级旅游度假区周戈庄村经济合作社</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15091.html" aria-label="查看即墨开洋、谢洋节的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+<details open data-id="82" data-area="广东" data-category="食材获取"><summary><span class=id>82</span><div><strong>装泥鱼习俗</strong><br><small><i style="background:#335780"></i>食材获取　广东 珠海市斗门区</small></div></summary>
+<div class="entry"><p>珠海斗门人说的泥鱼，旧志里还叫花鱼、七星鱼。它身上有花点，底色却和滩涂的泥很像。当地人把捕这种鱼叫作“装泥鱼”，手艺从下滩前就开始了，先得会做渔笼、渔篓和在泥上用的泥板。</p><div class="record"><b>国家级非遗 · 2011 年公布　Ⅹ-141</b><br>装泥鱼习俗<br>申报地区或单位　广东省珠海市斗门区<br>保护单位　珠海市斗门区文化馆（珠海市斗门区非物质文化遗产保护中心）</div><a target="_blank" rel="noopener noreferrer" href="https://www.ihchina.cn/project_details/15310/" aria-label="查看装泥鱼习俗的国家级非遗项目原文">中国非遗数字博物馆 · 项目原文 ↗︎</a></div></details>
+</div></section>
+
+<footer><span>资料　UNESCO 02444 · <a href="https://www.xinhuanet.com/20261201/218e8701e2354a5ca1c740eb02924d9f/c.html">新华社</a> · <a href="https://cbgc.scol.com.cn/news/8196913">川观新闻</a></span></footer>
+<script>
+const $ = selector => document.querySelector(selector);
+const rows = [...document.querySelectorAll('#list details')];
+const area = $('select'), query = $('input');
+const buttons = [...document.querySelectorAll('nav button')];
+const marks = [...document.querySelectorAll('#dish rect')];
+let category = '', visible = rows;
+
+function updateExpand() {
+  $('#expand').disabled = !visible.length;
+  $('#expand').textContent = visible.length && visible.every(row => row.open) ? '全部收起' : '全部展开';
+}
+
+function filter() {
+  const term = query.value.trim();
+  visible = rows.filter(row => {
+    const hit = /^\d{1,2}$/.test(term) ? +term === +row.dataset.id : row.textContent.includes(term);
+    row.hidden = !hit || (category && row.dataset.category !== category) ||
+      (area.value && !row.dataset.area.split('/').includes(area.value));
+    return !row.hidden;
+  });
+  buttons.forEach(button => {
+    const active = button.dataset.category === category;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  marks.forEach(mark => mark.style.opacity = rows[+mark.dataset.index].hidden ? '0.12' : '1');
+  $('#dish svg').setAttribute('aria-label', '当前选中 ' + visible.length + ' 项');
+  $('#number').textContent = visible.length;
+  $('#caption').textContent = category || '个子项';
+  $('#count').textContent = ([area.value,category].filter(Boolean).join(' · ') || '全部子项') + ' · ' + visible.length + ' 项';
+  $('#empty').hidden = !!visible.length;
+  $('#random').disabled = !visible.length;
+  updateExpand();
+}
+
+buttons.forEach(button => button.onclick = () => {
+  category = button.dataset.category === category ? '' : button.dataset.category;
+  filter();
+});
+query.oninput = area.onchange = filter;
+$('#reset').onclick = () => {
+  category = area.value = query.value = '';
+  rows.forEach(row => row.open = false);
+  filter();
+};
+$('#expand').onclick = () => {
+  const open = !visible.every(row => row.open);
+  visible.forEach(row => row.open = open);
+  updateExpand();
+};
+$('#random').onclick = () => {
+  const row = visible[Math.floor(Math.random() * visible.length)];
+  if (!row) return;
+  row.open = true;
+  row.querySelector('summary').focus({preventScroll:true});
+  row.scrollIntoView({block:'center'});
+};
+rows.forEach(row => {
+  row.open = false;
+  row.ontoggle = updateExpand;
+});
+filter();
+document.documentElement.classList.add('ready');
+</script>
+</body></html>
