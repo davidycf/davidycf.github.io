@@ -766,9 +766,13 @@ function interchange(id, current='', extra=[], row){
     +(D.atlas[city].home===id?'<a href="#base-'+hotel.code+'"'+(location.hash==='#base-'+hotel.code?' aria-current="page"':'')+'>宿</a>':'')+'</nav>'
     +areaLinks(extra.filter(x=>x!==id));
 }
-function areaLinks(ids,kind=''){
-  const links=[...new Set(ids)].filter(zoneCity).map(id=>'<a href="'+districtHref(id,kind)+'">'+esc(areaName(id))+(kind?'':' →')+'</a>');
-  return links.length?'<div class="'+(kind?'district-index':'zlinks')+'">'+links.join('')+'</div>':'';
+const transferArrow = arrowIcon('d="M2 8h12M8 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"');
+function areaLinks(ids,kind='',label=''){
+  const links=[...new Set(ids)].filter(zoneCity).map(id=>
+    '<a class="stop-link c-'+zoneCity(id)+'" href="'+districtHref(id,kind)+'">'+transferArrow+esc(areaName(id))+'</a>');
+  if (!links.length) return '';
+  return '<div class="stop-links'+(kind?' district-index':'')+'">'
+    +(label?'<small>'+label+'</small>':'')+links.join('')+'</div>';
 }
 const entryZone=e=>e.zone || (e.base && baseById(e.base)?.e.zone);
 const stationZones=s=>s.entries.map(entryZone).filter(zoneCity);
@@ -799,8 +803,7 @@ function renderDistrict(id,kind){
     +'<div class="band"><span></span><span class="mid">'+(kind?BOOK[kind][0]:'街区')+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
     +interchange(id,kind,[],z)
     +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
-    +(near.length?'<div class="zlinks"><small>邻站</small>'+areaLinks(near)+'</div>':'')
-    +(related.size?'<div class="zlinks"><small>同线</small>'+areaLinks(related)+'</div>':'')
+    +areaLinks(near,'','邻站')+areaLinks(related,'','同线')
     +'<section class="zpanel">'+zonePanel(z,kind,city,true)+'</section>';
 }
 

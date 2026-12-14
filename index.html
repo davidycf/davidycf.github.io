@@ -551,11 +551,25 @@ details.spare[open] > summary::before{content:"▾"}
 .mapback{float:right;margin-top:16px}
 .city-h{flex-wrap:wrap;row-gap:0}
 .city-h .mapgo{margin-block:-7px}
-.district-index{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.district-index a{display:flex;align-items:center;gap:6px;min-height:38px;padding:5px 10px;font-size:14px;text-decoration:none;background:var(--surface);border-radius:8px}
-.district-index a::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--line)}
-.steps .zlinks{margin:2px 0 0}
-.steps .zlinks a{padding:6px 0}
+.stop-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+.stop-links small{color:var(--muted);font-weight:600;font-size:13px;margin-right:2px}
+.stop-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 10px 6px 8px;
+  font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:var(--ink);border-radius:11px;
+  background:var(--surface);background:color-mix(in srgb,var(--line) 10%,var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 25%,transparent)}
+.stop-link .arrow-icon{width:21px;height:21px;padding:2px;border:3px solid var(--line);border-radius:50%}
+.stop-link:active,.stop-link:focus-visible{background:var(--line);color:var(--on-line)}
+.stop-link:is(:active,:focus-visible) .arrow-icon{border-color:currentColor}
+@media (hover:hover){.stop-link:hover{box-shadow:inset 0 0 0 1.5px var(--line)}}
+.steps .stop-links{margin:7px 0 0}
+.district-index{margin:0 0 12px}
+.district-index .stop-link{min-height:38px}
+.district-index .stop-link:not(:active):not(:focus-visible){background:var(--surface)}
+.district-index .arrow-icon{width:18px;height:18px;padding:1px}
+@media (max-width:390px){
+  .stop-links{gap:5px}
+  .stop-link{gap:4px;padding-inline:6px 8px}
+}
 .switches{display:flex;flex-wrap:wrap;gap:4px;background:var(--sunk);padding:4px;border-radius:12px;margin:14px 0}
 .switches a{flex:1 0 auto;text-align:center;padding:10px 7px;color:var(--line);font-size:15px;text-decoration:none;border-radius:9px}
 .switches a:first-child{font-weight:600}
@@ -563,7 +577,6 @@ details.spare[open] > summary::before{content:"▾"}
 .apx-more summary{cursor:pointer;color:var(--line);padding:10px 0}
 #v-area .zpanel{margin-top:14px}
 #v-area .zlinks{align-items:center}
-#v-area .zlinks .zlinks{margin:0}
 #v-map{padding-top:16px;--pin:#fff;--paper:#edf3f2}
 .zhead,.ztitle,.ztools,.zpanel h2{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .zhead a{color:var(--muted);padding:5px 0;white-space:normal}
