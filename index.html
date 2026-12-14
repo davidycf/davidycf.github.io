@@ -551,6 +551,19 @@ details.spare[open] > summary::before{content:"▾"}
 .mapback{float:right;margin-top:16px}
 .city-h{flex-wrap:wrap;row-gap:0}
 .city-h .mapgo{margin-block:-7px}
+.district-index{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.district-index a{display:flex;align-items:center;gap:6px;min-height:38px;padding:5px 10px;font-size:14px;text-decoration:none;background:var(--surface);border-radius:8px}
+.district-index a::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--line)}
+.steps .zlinks{margin:2px 0 0}
+.steps .zlinks a{padding:6px 0}
+.switches{display:flex;flex-wrap:wrap;gap:4px;background:var(--sunk);padding:4px;border-radius:12px;margin:14px 0}
+.switches a{flex:1 0 auto;text-align:center;padding:10px 7px;color:var(--line);font-size:15px;text-decoration:none;border-radius:9px}
+.switches a:first-child{font-weight:600}
+.switches a[aria-current]{background:var(--line);color:var(--on-line)}
+.apx-more summary{cursor:pointer;color:var(--line);padding:10px 0}
+#v-area .zpanel{margin-top:14px}
+#v-area .zlinks{align-items:center}
+#v-area .zlinks .zlinks{margin:0}
 #v-map{padding-top:16px;--pin:#fff;--paper:#edf3f2}
 .zhead,.ztitle,.ztools,.zpanel h2{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .zhead a{color:var(--muted);padding:5px 0;white-space:normal}
@@ -622,6 +635,7 @@ details.spare[open] > summary::before{content:"▾"}
   <p class="offline" id="offline" hidden></p>
   <main>
     <section class="view" id="v-trip" aria-label="行程"></section>
+    <section class="view" id="v-area" aria-label="街区" hidden></section>
     <section class="view" id="v-map" aria-label="行程地图" hidden></section>
     <section class="view" id="v-day" hidden></section>
     <section class="view" id="v-cards" hidden aria-label="活动卡片"></section>

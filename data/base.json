@@ -97,6 +97,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%82%A4%E3%83%95+%E6%96%B0%E5%BE%A1%E5%BE%92%E7%94%BA%E5%BA%97",
     "id": "T03",
+    "scenes": ["breakfast", "market", "supply"],
     "zone": "shin"
    },
    {
@@ -113,6 +114,7 @@
     "links": [],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3+%E6%9D%B1%E4%B8%8A%E9%87%8E1%E4%B8%81%E7%9B%AE%E5%BA%97",
     "id": "T31",
+    "scenes": ["breakfast", "supply"],
     "zone": "shin"
    },
    {
@@ -153,6 +155,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%9A%E6%85%B6%E5%B1%8B+%E5%BE%A1%E5%BE%92%E7%94%BA%E6%9C%AC%E5%BA%97",
     "id": "T05",
+    "scenes": ["supply"],
     "zone": "ueno"
    },
    {
@@ -228,6 +231,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=2k540+AKI-OKA+ARTISAN",
     "id": "T08",
+    "scenes": ["rain"],
     "zone": "ueno"
    },
    {
@@ -259,6 +263,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E6%B1%A0+%E5%BE%A1%E5%BE%92%E7%94%BA",
     "id": "T09",
+    "scenes": ["market"],
     "zone": "ueno"
    },
    {
@@ -543,6 +548,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%83%9E%E3%82%B7%E3%83%AD%E3%83%A4+%E4%B8%8A%E9%87%8E6-14-6",
     "id": "T20",
+    "scenes": ["rain"],
     "zone": "ueno"
    },
    {
@@ -564,6 +570,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%B8%8A%E9%87%8E+%E5%AF%BF%E6%B9%AF+%E6%9D%B1%E4%B8%8A%E9%87%8E5-4-17",
     "id": "T21",
+    "scenes": ["rain"],
     "zone": "ueno"
    },
    {
@@ -584,6 +591,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%B3%E3%81%AE%E3%83%9A%E3%83%AA%E3%82%AB%E3%83%B3+%E5%AF%BF4-7-4",
     "id": "T22",
+    "scenes": ["breakfast"],
     "zone": "kuramae"
    },
    {
@@ -650,6 +658,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E7%8F%88%E7%90%B2%E7%8E%8B%E5%9F%8E%20%E4%B8%8A%E9%87%8E",
     "id": "T29",
+    "scenes": ["breakfast"],
     "zone": "ueno"
    },
    {
@@ -982,6 +991,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97+%E6%9C%AC%E9%A4%A8",
     "id": "O01",
+    "scenes": ["rain"],
     "zone": "shinsaibashi"
    },
    {
@@ -1079,6 +1089,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E6%96%8E%E6%A9%8BPARCO",
     "id": "O02",
+    "scenes": ["rain"],
     "zone": "shinsaibashi"
    },
    {
@@ -1165,6 +1176,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%AF%E3%83%AA%E3%82%B9%E3%82%BF%E9%95%B7%E5%A0%80",
     "id": "O04",
+    "scenes": ["supply", "rain"],
     "zone": "shinsaibashi"
    },
    {
@@ -1186,6 +1198,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%95%E3%83%BC%E3%83%89%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97",
     "id": "O05",
+    "scenes": ["breakfast", "market", "supply"],
     "zone": "shinsaibashi"
    },
    {
@@ -1218,6 +1231,7 @@
     "links": [],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B%E4%B8%80%E4%B8%81%E7%9B%AE",
     "id": "O30",
+    "scenes": ["breakfast", "supply"],
     "zone": "shinsaibashi"
    },
    {
@@ -1730,6 +1744,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%82%A4%E3%83%88%E3%83%BC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3+%E9%9B%A3%E6%B3%A2%E5%BA%97",
     "id": "O25",
+    "scenes": ["rain"],
     "zone": "namba"
    },
    {
@@ -1751,6 +1766,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E7%A6%8F%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%8D%83%E6%97%A5%E5%89%8D%E6%9C%AC%E5%BA%97",
     "id": "O29",
+    "scenes": ["breakfast"],
     "zone": "namba"
    },
    {
@@ -1949,6 +1965,7 @@
     ],
     "map": "https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B9",
     "id": "O26",
+    "scenes": ["rain"],
     "zone": "namba"
    },
    {
