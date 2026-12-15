@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 /* Layout: a railway line map. Each city is a line colour; days are stations on it;
-   every day opens under a 駅名標-style station sign. Bottom tab bar switches 行程 / 宿 / 吃 / 买 / 玩 / 附录. */
+   every day opens under a 駅名標-style station sign. Bottom tab bar switches 行程 / 宿 / 街 / 附录. */
 :root{
   --bg:#EEF1EF; --surface:#FFFFFF; --sunk:#E3E8E5; --ink:#15191C; --muted:#586168; --rule:#D3D9D6;
   --tokyo:#2256A3; --mishima:#0B7480; --hakone:#2A7A50; --osaka:#CC5420; --travel:#66717C; --night:#4D4A93; --misc:#7A6A3A;
@@ -307,10 +307,6 @@ a.sec-h{text-decoration:none}
 .ent.fb .fbm{position:absolute;top:7px;right:10px;margin:0}
 .fbn{font-size:11.5px}
 .stn .tx b .kd.k-treat{width:18px;height:18px;font-size:10.5px;margin:0 0 0 6px;vertical-align:2px}
-.stn .tx .hn,.stn .tx .trn{font-style:normal;white-space:nowrap}
-.stn .tx .trn{color:var(--treat);margin-left:8px}
-.stn .tx .hn .kd{margin-right:6px;vertical-align:2px}
-.stn .tx b .trn .kd.k-treat{margin-right:3px}
 .treats{margin-top:16px;background:var(--surface);border-radius:var(--r);padding:12px 14px;border-top:3px solid var(--treat)}
 .treats[open]{padding-bottom:6px}
 .treats summary{list-style:none;cursor:pointer}
@@ -357,7 +353,6 @@ a.sec-h{text-decoration:none}
 .be{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 120px)}
 .be.flash{box-shadow:0 0 0 2px var(--line)}
 .empty a{color:inherit;font-weight:700;text-decoration:underline}
-.stn.hotel{box-shadow:inset 0 0 0 1px var(--line);border-left:4px double var(--line)}
 .kd.k-base{border-color:var(--line);color:var(--line);margin-right:0}
 .scope{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:9px;background:color-mix(in srgb,var(--line) 10%,transparent)}
 .scope a{color:var(--line);font-weight:700;white-space:nowrap}
@@ -417,7 +412,7 @@ a.sec-h{text-decoration:none}
 
 /* ---------- tab bar ---------- */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--tab-h)}
+.tabs nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tab-h)}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;color:var(--muted);font-size:11.5px}
 .tabs a .g{font-family:var(--f-ja);font-weight:700;font-size:19px;line-height:1.1}
 .tabs a.on{color:var(--ink)}
@@ -553,13 +548,11 @@ details.spare[open] > summary::before{content:"▾"}
 .city-h .mapgo{margin-block:-7px}
 .stop-links{display:flex;align-items:flex-start;gap:9px;margin:10px 0}
 .stop-links>.arrow-icon{width:23px;height:23px;padding:2px;margin-top:9.5px;border:3px solid var(--line);border-radius:50%;color:var(--ink)}
-.stop-names,.district-index{display:flex;flex-wrap:wrap;gap:6px}
+.stop-names{display:flex;flex-wrap:wrap;gap:6px}
 .stop-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:6px 12px;
   font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:var(--ink);border-radius:11px;
   background:var(--surface);background:color-mix(in srgb,var(--line) 10%,var(--surface));
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 25%,transparent)}
-.district-index{margin:0 0 12px}
-.district-index .stop-link{min-height:38px;background:var(--surface)}
 .stop-links .stop-link:is(:active,:focus-visible){background:var(--line);color:var(--on-line)}
 @media (hover:hover){.stop-link:hover{box-shadow:inset 0 0 0 1.5px var(--line)}}
 .steps .stop-links{margin:7px 0 0}
@@ -621,6 +614,44 @@ details.spare[open] > summary::before{content:"▾"}
  .zgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
  .zleft{position:sticky;top:12px;align-self:start}
 }
+
+/* 街区线路图 */
+#v-street .ztabs{margin-top:8px;--line:var(--ink);--on-line:var(--bg)}
+#v-street .ztabs button{min-height:38px;border-radius:8px;font-size:15px}
+#v-street .city-h{font-weight:500}
+#v-street .city-h .nm{font-weight:700}
+.rail{position:relative;container-type:inline-size;margin:0 -10px}
+.rail>svg{display:block;width:100%;fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.line-stop{position:absolute;transform:translate(-50%,-50%);width:27.5%;text-decoration:none;text-align:center;line-height:1;color:var(--ink);border:1px solid var(--rule);border-radius:7px;background:var(--surface);}
+.line-stop b{display:block;font:700 clamp(12px,4.05cqw,21px)/1.1 var(--f-ja);padding:clamp(5px,1.55cqw,9px) 0;white-space:nowrap}
+.line-stop[data-zone=ueno] b{font-size:clamp(11px,3.6cqw,19px)}
+.line-stop .ro{display:block;border-radius:0 0 6px 6px;color:var(--line);background:color-mix(in srgb,var(--line) 15%,var(--surface));border-top:1px solid var(--line);font-weight:600;font-size:clamp(9px,2.65cqw,14px);line-height:1.65;text-transform:uppercase;white-space:nowrap}
+.line-stop:is([data-zone=ueno],[data-zone=shin],[data-zone=minami]) .ro{letter-spacing:0;font-size:clamp(8px,2.36cqw,13px)}
+.line-stop.scheduled{border-color:var(--line)}
+.scheduled .ro,.stamps .k-base{background:var(--line);color:var(--on-line)}
+.line-stop.lodging{outline:1px solid var(--line);outline-offset:2px}
+.line-stop:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.line-stop[aria-disabled]{color:color-mix(in srgb,var(--muted) 62%,var(--surface));border-color:var(--rule);outline-color:var(--rule)}
+.line-stop[aria-disabled] .ro{color:inherit;background:var(--sunk);border-color:var(--rule)}
+.line-stop[aria-disabled] .stamps{opacity:.35}
+@media(prefers-reduced-motion:no-preference){.line-stop,.line-stop .ro,.stamps{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}}
+.stamps{position:absolute;right:-8px;top:-9px;display:flex;gap:2px}
+.stamps .kd{border-radius:50%;margin:0;border:1.5px solid var(--bg);width:clamp(17px,5cqw,24px);height:clamp(17px,5cqw,24px);font-size:clamp(10px,2.7cqw,13px)}
+.bay{position:absolute;left:18.72%;top:62%;transform:translateX(-50%);text-align:center;color:var(--muted);font-size:clamp(11px,3.2cqw,16px)}
+.bay svg{width:10cqw;display:block;margin:0 auto 4px;stroke:currentColor;stroke-width:1.5;fill:none}
+.bay small{display:block;font:600 .76em var(--f-ro);letter-spacing:.08em}
+.line-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0;color:var(--muted);font-size:12px}
+.line-key span{display:flex;align-items:center;gap:4px}
+.line-key span:nth-child(-n+2):before{content:"";width:12px;height:10px;border:1px solid var(--line);border-radius:3px}
+.line-key span:first-child:before,.line-key .k-base{background:var(--line);color:var(--on-line)}
+.line-key .kd{border-radius:50%;width:16px;height:16px;font-size:10px;margin:0}
+.area-group{margin:14px 0}
+.area-group>summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:18px;font-weight:700;background:var(--surface);padding:10px 14px;border-radius:10px;border-left:4px solid var(--line)}
+.area-group>summary::-webkit-details-marker{display:none}
+.area-group>summary small{font-size:14px;font-weight:500;color:var(--muted)}
+.area-group>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);margin:-4px 3px 0 auto}
+.area-group[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+#v-area .zpanel:empty{display:none}
 </style></head>
 <body>
 <div class="wrap">
@@ -649,9 +680,17 @@ details.spare[open] > summary::before{content:"▾"}
     <section class="view" id="v-museum" hidden aria-label="Museum 换日"></section>
     <section class="view" id="v-plan" hidden aria-label="导出导入方案"></section>
     <section class="view" id="v-base" hidden></section>
-    <section class="view" id="v-eat" hidden></section>
-    <section class="view" id="v-shop" hidden></section>
-    <section class="view" id="v-see" hidden></section>
+    <section class="view" id="v-street" hidden>
+      <div class="vhead"><h2><span class="k" lang="ja">街</span>街区</h2></div>
+      <div class="tools">
+        <div class="search"><input type="search" placeholder="搜街区、店名、料理、品牌…" aria-label="搜索街区、吃、买、玩" autocomplete="off"><button type="button" hidden>清除</button></div>
+        <div class="ztabs" role="group" aria-label="筛选街区"></div>
+      </div>
+      <div class="body"></div>
+    </section>
+    <section class="view" id="v-eat" hidden><div class="stp"></div></section>
+    <section class="view" id="v-shop" hidden><div class="stp"></div></section>
+    <section class="view" id="v-see" hidden><div class="stp"></div></section>
     <section class="view" id="v-info" hidden></section>
   </main>
 </div>
@@ -660,9 +699,7 @@ details.spare[open] > summary::before{content:"▾"}
 <div class="tabs"><nav aria-label="主导航">
   <a href="#trip" data-t="trip"><span class="g" lang="ja">程</span>行程</a>
   <a href="#base" data-t="base"><span class="g" lang="ja">宿</span>周边</a>
-  <a href="#eat" data-t="eat"><span class="g" lang="ja">食</span>吃</a>
-  <a href="#shop" data-t="shop"><span class="g">买</span>买</a>
-  <a href="#see" data-t="see"><span class="g">观</span>玩</a>
+  <a href="#street" data-t="street"><span class="g" lang="ja">街</span>街区</a>
   <a href="#info" data-t="info"><span class="g" lang="ja">要</span>附录</a>
 </nav></div>
 
