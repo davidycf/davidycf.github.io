@@ -1669,7 +1669,6 @@ let treatsOpen = false;   // folded by default; stays as the reader left it whil
 function treatsHTML(){
   const all = treatList(); if (!all.length) return '';
   return '<details class="treats"'+(treatsOpen ? ' open' : '')+'><summary class="th">'+treatKd+'<h3>'+TREAT[1]+'</h3><span class="ct">'+all.length+' 家</span><span class="chev" aria-hidden="true"></span></summary>'
-    + '<p class="small">值得认真留一顿饭给它的招牌菜，按城市排，点开看怎么点、带孩子怎么安排。价格是食べログ上每个大人一餐的花费区间。</p>'
     + ['tokyo','mishima','osaka','hakone'].map(c => { const xs = all.filter(x => x.city === c); if (!xs.length) return '';
       return '<div class="tcity c-'+c+'"><div class="tch" lang="ja">'+CITY[c][0]+'</div><ul>'+xs.map(({e, href, where}) =>
         '<li><a href="'+href+'"><span class="tn"><b'+langAttr(e.name)+'>'+esc(e.name)+'</b>'+(e.budget ? '<span class="yp">'+esc(budgetSpan(e.budget))+'</span>' : '')+'</span>'
