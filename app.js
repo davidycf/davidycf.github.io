@@ -724,7 +724,7 @@ function zoneData(city){
   }
   for (const [b,book] of Object.entries(D.books)) for (const s of book.sections)
     for (const e of s.entries) if (rows[e.zone] && !e.base)
-      rows[e.zone].places.push({e,kinds:[b],href:'#'+b+'-'+s.code+'-'+e.id});
+      rows[e.zone].places.push({s,e,kinds:[b],href:'#'+b+'-'+s.code+'-'+e.id});
   return rows;
 }
 // 底图为地理院淡色地图裁片。墨卡托投影，标签位置独立于锚点。
@@ -754,82 +754,123 @@ function zoneGraphic(a,visible,selected,highlight){
 }
 // 街区和地图共用地点、支线与宿投影。没有地图的站按原有站号换乘。
 const areaName=id=>id==='oshiage'?'押上·晴空塔':D.atlas[zoneCity(id)].zones[id].name;
-const districtHref = (id,k='') => '#area-'+id+sfx(k);
+// 旧攻略可以跨区，按站号认主站，不能拿第一家店所在的街区代替。
+const guideHomes=dict({
+  T1:'ueno', T1B:'ueno', T2:'akiba', T2B:'kanda', T3:'shibuya', T3B:'shinjuku',
+  T5:'asakusa', T5B:'ryogoku', T6:'toyosu', T6T7:'odaiba', T7:'tokyo-st', T8:'ginza',
+  O2:'nippon', O3:'shinsekai', O4:'umeda', O4B:'minami', O5:'port', O6:'nara',
+  M1:'mishima', M2:'numazu', H1:'hakone'
+});
+const guidesFor=(id,b)=>D.books[b].sections.filter(s=>guideHomes[s.code]===id);
+function districtHref(id,k=''){
+  const guides=k && id?guidesFor(id,k):[];
+  return guides.length===1?'#'+k+'-'+guides[0].code:'#area-'+id+sfx(k);
+}
 function interchange(id, current='', extra=[], row){
-  const city=zoneCity(id);
-  if (!city) return '';
-  const places=(row||zoneData(city)[id]).places;
-  const links=[['',areaName(id)+(places.length?' · 全部':'')], ...Object.keys(BOOK).filter(k=>places.some(p=>p.kinds.includes(k))).map(k=>[k,BOOK[k][0]])];
+  const city=zoneCity(id), local=Object.hasOwn(localCodes,id);
+  if (!city&&!local) return '';
+  const z=row||(local?localZone(id):zoneData(city)[id]);
+  const links=[['',(local?z.name:areaName(id))+(z.places.length?' · 全部':'')], ...Object.keys(BOOK).filter(k=>z.places.some(p=>p.kinds.includes(k))).map(k=>[k,BOOK[k][0]])];
   const hotel=D.base.find(bs=>bs.city===city);
   return '<nav class="switches" aria-label="同地换乘">'+links.map(([k,label])=>
-    '<a href="'+districtHref(id,k)+'"'+(current===k?' aria-current="page"':'')+'>'+esc(label)+'</a>').join('')
-    +(D.atlas[city].home===id?'<a href="#base-'+hotel.code+'"'+(location.hash==='#base-'+hotel.code?' aria-current="page"':'')+'>宿</a>':'')+'</nav>'
+    current===k?'<span aria-current="page">'+esc(label)+'</span>':'<a href="'+districtHref(id,k)+'">'+esc(label)+'</a>').join('')
+    +(D.atlas[city]?.home===id?'<a href="#base-'+hotel.code+'"'+(location.hash==='#base-'+hotel.code?' aria-current="page"':'')+'>宿</a>':'')+'</nav>'
     +areaLinks(extra.filter(x=>x!==id));
 }
 const transferArrow = arrowIcon('d="M2 8h12M8 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"');
-function areaLinks(ids,kind='',related){
-  const stops=[...new Set(ids)].filter(zoneCity);
+function areaLinks(ids,related){
+  const stops=[...new Set(ids)].filter(id=>zoneCity(id)||Object.hasOwn(localCodes,id));
   if (!stops.length) return '';
   const links=stops.map(id=>{
     const hint=related ? ' title="'+(related.has(id)?'同线':'邻站')+'"' : '';
-    return '<a class="stop-link c-'+zoneCity(id)+'" href="'+districtHref(id,kind)+'"'+hint+'>'+esc(areaName(id))+'</a>';
+    return '<a class="stop-link c-'+(zoneCity(id)||localCodes[id])+'" href="'+districtHref(id)+'"'+hint+'>'+esc(zoneCity(id)?areaName(id):lines[localCodes[id]].stops[id][2])+'</a>';
   }).join('');
-  if (kind) return '<div class="stop-links district-index">'+links+'</div>';
-  return '<div class="stop-links c-'+zoneCity(stops[0])+'" role="group" aria-label="街区换乘">'
+  return '<div class="stop-links c-'+(zoneCity(stops[0])||localCodes[stops[0]])+'" role="group" aria-label="街区换乘">'
     +transferArrow+'<div class="stop-names">'+links+'</div></div>';
 }
 const entryZone=e=>e.zone || (e.base && baseById(e.base)?.e.zone);
 const stationZones=s=>s.entries.map(entryZone).filter(zoneCity);
-function stationSwitch(s,focus){
-  const ids=stationZones(s);
-  if (ids.length) return interchange(focus||ids[0],null,ids);
-  const links=Object.keys(BOOK).filter(k=>D.books[k].sections.some(t=>t.code===s.code&&t.sign===s.sign))
-    .map(k=>'<a href="#'+k+'-'+s.code+'">'+BOOK[k][0]+'</a>');
-  return links.length>1?'<nav class="switches" aria-label="同地换乘">'+links.join('')+'</nav>':'';
+function stationSwitch(s,focus,b){
+  const ids=stationZones(s), id=focus||ids[0];
+  if(Object.hasOwn(localCodes,id)) ids.push(...Object.keys(lines[localCodes[id]].stops));
+  if(id) return interchange(id,guidesFor(id,b).length===1 && guideHomes[s.code]===id?b:null,ids);
+  return '';
+}
+// 分类直达和全部展开使用同一份正文。宿的引用按原始记录去重。
+function guideBody(s,b,inline=false){
+  // 索引入口的摘要留在列表，详情页直接从第一张卡读起。
+  if(s.city==='misc' && !s.lead && !s.tip && !s.hint) return entsHTML(s,s.entries,'',b);
+  return '<div class="dtitle"><h2>'+esc(s.head)+'</h2>'+(s.lead ? '<p>'+fmt(s.lead)+'</p>' : '')
+    + (s.tip ? '<div class="tip"><span class="tl">今天这样挑</span><span>'+fmt(s.tip)+'</span></div>' : '')
+    + (s.hint ? '<p class="hint"'+langAttr(s.hint)+'>'+esc(s.hint)+'</p>' : '')+'</div>'
+    + entsHTML(inline?{entries:s.entries,home:guideHomes[s.code]}:s,s.entries,'',b);
+}
+function districtGroup(z,b){
+  const guides=guidesFor(z.id,b);
+  const records=new Set(guides.flatMap(s=>s.entries.map(e=>e.base?baseById(e.base).e:e)));
+  const extra=z.places.filter(p=>p.kinds.includes(b)&&!records.has(p.e));
+  for(const p of extra) records.add(p.e);
+  return {b,guides,records,extra};
+}
+function extraCards(group,kind){
+  const {extra,b}=group;
+  const hotel=extra.filter(p=>!p.s);
+  const entries=extra.filter(p=>p.s).map(p=>p.e);
+  const cards=hotel.map(({e})=>baseEnt(e,'',baseById(e.id).bs,kind?b:'')).join('');
+  return (cards?'<ol class="bents">'+cards+'</ol>':'')+entsHTML({entries},entries,'',b);
+}
+function districtGroups(groups,kind){
+  return groups.map(group=>{
+    const {b,guides,records}=group;
+    if(!records.size) return '';
+    return '<details class="area-group"'+(!kind||kind===b?' open':'')+'><summary>'+BOOK[b][0]+'<small>'+records.size+' 处</small></summary>'
+      +guides.map(s=>guideBody(s,b,true)).join('')+extraCards(group,kind)+'</details>';
+  }).join('');
 }
 function renderDistrict(id,kind){
-  const city=zoneCity(id), rows=zoneData(city), z=rows[id];
+  const local=Object.hasOwn(localCodes,id);
+  const city=local?localCodes[id]:zoneCity(id), rows=local?{}:zoneData(city), z=local?localZone(id):rows[id];
+  const sign=lines[city].stops[id];
+  const groups=Object.keys(BOOK).map(b=>districtGroup(z,b));
+  const count=new Set(groups.flatMap(g=>[...g.records])).size;
+  if(!z.places.some(p=>p.kinds.includes(kind))) kind='';
   const near=Object.values(rows).map(r=>({r,km:Math.hypot((r.lon-z.lon)*91,(r.lat-z.lat)*111)}))
     .filter(x=>x.r!==z && x.km<=3 && (x.r.places.length||x.r.cards.length))
     .sort((a,b)=>a.km-b.km).slice(0,3).map(x=>x.r.id);
   // 同属一份攻略的两地可能相隔很远，单列，不冒充邻站。
-  const related=new Set();
+  const related=new Set(local?Object.keys(lines[city].stops).filter(k=>k!==id):[]);
   for (const book of Object.values(D.books)) for (const section of book.sections){
     const ids=stationZones(section);
     if (ids.includes(id)) for (const other of ids) if (other!==id && !near.includes(other)) related.add(other);
   }
-  const count=kind?z.places.filter(p=>p.kinds.includes(kind)).length:z.places.length;
   const root=$('#v-area');
   root.className='view c-'+city;
-  root.innerHTML='<span class="mapback">'+mapLink(mapHref(city,id,'all',kind,'area-'+id+(kind?':'+kind:'')),'街区地图')+'</span>'
-    +'<a class="back" href="#trip">← 全部行程</a>'
-    +'<div class="sign"><div class="top"><div class="big">'+esc(areaName(id))+'</div><div class="rom">'+CITY[city][1]+'</div></div>'
-    +'<div class="band"><span></span><span class="mid">'+(kind?BOOK[kind][0]:'街区')+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
-    +interchange(id,kind,[],z)
+  root.innerHTML=(local?'':'<span class="mapback">'+mapLink(mapHref(city,id,'all',kind,'area-'+id+(kind?':'+kind:'')),'街区地图')+'</span>')
+    +'<a class="back" href="'+hubHref(kind)+'">← 街区</a>'
+    +'<div class="sign"><div class="top"><div class="big">'+esc(local?z.name:areaName(id))+'</div><div class="rom">'+esc(sign?.[3]||CITY[city][1])+'</div></div>'
+    +'<div class="band"><span></span><span class="mid">街区'+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
+    +(count?interchange(id,kind,[],z):'')
     +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
-    +areaLinks([...near,...related],'',related)
+    +areaLinks([...near,...related],related)
+    +districtGroups(groups,kind)
     +'<section class="zpanel">'+zonePanel(z,kind,city,true)+'</section>';
 }
 
 function zonePanel(z,kind,city,district=false){
   const dates=[...z.visits].map(([n,who])=>'<a href="#d'+n+'">DAY '+pad(n)+' · '+D.days[n-1].date+(who?' · '+who:'')+' →</a>');
   const hotel=D.base.find(b=>b.city===city);
-  if (z.nights) dates.unshift('<a href="#base-'+hotel.code+'">宿 · '+esc(hotel.dates)+' →</a>');
+  if (z.nights && hotel) dates.unshift('<a href="#base-'+hotel.code+'">宿 · '+esc(hotel.dates)+' →</a>');
   z.transfers.forEach(n=>dates.push('<a href="#d'+n+'">DAY '+pad(n)+' 换乘 →</a>'));
   const cards=z.cards.map(({c,opt})=>'<a href="#card-'+c.id+'">'+esc(c.name)+(opt?' · '+esc(opt.label):'')+' →</a>');
+  const footer='<div class="zlinks">'+dates.join('')+'</div>'
+    +(cards.length?'<div class="zcards"><small>相关活动</small>'+cards.join('')+'</div>':'');
+  if(district) return dates.length||cards.length?footer:(z.places.length?'':'<p class="small">这个街区还没有收录地点。</p>');
   const items=z.places.filter(p=>!kind||p.kinds.includes(kind));
   const tabs=['',...Object.keys(BOOK)].map(k=>'<button data-kind="'+k+'" aria-pressed="'+(kind===k)+'">'+(k?BOOK[k][0]:'全部')+' '+(k?z.places.filter(p=>p.kinds.includes(k)).length:z.places.length)+'</button>').join('');
   const list=items.map(({e,kinds,href})=>'<li><a class="zdetail" href="'+href+(href.startsWith('#base-')?sfx(kind):'')+'"><b>'+(kinds.map(k=>BOOK[k][0]).join('·')||'宿')+'</b><span>'+esc(e.name)+'<small>'+esc(e.hours||e.tag)+'</small></span></a>'
     +(e.map?'<a class="znav" href="'+esc(e.map)+'" target="_blank" rel="noopener" aria-label="'+esc(e.name)+' 外部地图">地图 ↗</a>':'')+'</li>').join('');
-  let content='';
-  if (z.places.length){
-    if (!district) content='<div class="ztabs">'+tabs+'</div>';
-    content+=items.length?'<ul>'+list+'</ul>':'<p class="small">这一类还没有条目。</p>';
-  } else if (district && !dates.length && !cards.length) content='<p class="small">这个街区还没有收录地点。</p>';
-  return (district?content:'<h2><a href="'+districtHref(z.id,kind)+'">'+esc(areaName(z.id))+' →</a><small>'+zoneCount(z)+'</small></h2>')
-    +'<div class="zlinks">'+dates.join('')+'</div>'
-    +(cards.length?'<div class="zcards"><small>相关活动</small>'+cards.join('')+'</div>':'')
-    +(district?'':content);
+  const content=z.places.length?'<div class="ztabs">'+tabs+'</div>'+(items.length?'<ul>'+list+'</ul>':'<p class="small">这一类还没有条目。</p>'):'';
+  return '<h2><a href="'+districtHref(z.id,kind)+'">'+esc(areaName(z.id))+' →</a><small>'+zoneCount(z)+'</small></h2>'+footer+content;
 }
 function renderAtlas(hash){
   const [key,requested,layer,filter,src='']=hash.split('~');
@@ -1513,7 +1554,7 @@ function renderBaseResults(){
       + '<div class="ttl"><div class="ar" lang="ja">宿 · '+esc(bs.sign)+' →</div><h3>'+es.length+' 处</h3></div></a>'
       + '<ol class="bents">'+es.map(e => baseEnt(e, q, bs)).join('')+'</ol></section>';
   });
-  if (!total) h = '<p class="empty">两家酒店周边都没有找到“'+esc(q)+'”。吃、买、玩各有自己的搜索。</p>';
+  if (!total) h = '<p class="empty">两家酒店周边都没有找到“'+esc(q)+'”。可到「街」搜索全部街区。</p>';
   out.innerHTML = h;
 }
 function renderBaseIndex(){
@@ -1534,7 +1575,7 @@ function renderBaseIndex(){
 }
 // refs: book entries that point at this record and matched the search ({s, e}); shown so the hit is visible
 function baseEnt(e, q, from, sc, refs){
-  return '<li class="be" id="be-'+e.id+'"><div class="bh"><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4><span class="wk">'+esc(e.walk)+'</span></div>'
+  return '<li class="be"'+(from?'':' id="be-'+e.id+'"')+'><div class="bh"><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4><span class="wk">'+esc(e.walk)+'</span></div>'
     + '<div class="kl">'+Object.keys(KIND).filter(k => e.k.includes(k)).map(kd).join('')+'<span class="hr">'+fmt(e.hours,q)+'</span></div>'
     + (refs ? '<p class="xref">'+refs.map(({b, s, e:r}) => '也在<a href="#'+b+'-'+s.code+'">「'+BOOK[b][0]+' · '+esc(s.sign)+'」</a>'+(r.tag ? '：'+fmt(r.tag,q) : '')).join('；')+'</p>' : '')
     + mealHTML(e, q) + '<p class="bd">'+fmt(e.body,q)+'</p>' + (e.note ? '<p class="fm">'+fmt(e.note,q)+'</p>' : '') + linkRow(e)
@@ -1606,7 +1647,7 @@ function applyFilter(code, sc){
 }
 
 /* ----- companion books: station index + one page per station ----- */
-const query = {eat:'', shop:'', see:''};
+
 // "on days" follows the current plan: a station is passed on a day if the day's view links it
 const daysFor = (b, code) => D.days.filter(d => view(d).rel.includes(b+':'+code)).map(d => d.n);
 // 兜底 (fb) entries are the ones you find on the spot: a mall food floor, a directory, going back to the hotel.
@@ -1617,14 +1658,18 @@ const entCount = s => { const m = fbs(s).length; return mains(s).length+' 项'+(
 function entsHTML(s, ents, q, b){
   const m = ents.filter(e => !e.fb), f = ents.filter(e => e.fb);
   return (m.length ? '<ol class="ents">'+m.map(e => entHTML(s, e, q, b)).join('')+'</ol>' : '')
-    + (f.length ? '<div class="fbh"><div class="lbl">兜底 <span class="en">FALLBACK</span></div><ul class="ents fbs">'+f.map(e => fbHTML(e, q)).join('')+'</ul></div>' : '');
+    + (f.length ? '<div class="fbh"><div class="lbl">兜底 <span class="en">FALLBACK</span></div><ul class="ents fbs">'+f.map(e => fbHTML(e, q, s)).join('')+'</ul></div>' : '');
 }
-function fbHTML(e, q){
+function guideLocation(s,e){
+  const home=s.home||guideHomes[s.code], zone=entryZone(e);
+  return home && zone && home!==zone && zoneCity(zone)?'<span class="guide-location">'+esc(areaName(zone))+'</span>':'';
+}
+function fbHTML(e, q, s){
   // opened in search only when the hit is in the folded part, so it can be seen; a row listed because
   // its station matched stays one line
   const has = xs => !!q && xs.join(' ').toLowerCase().includes(q.toLowerCase());
   const hid = !has([e.name, e.tag]) && has([e.body, e.fam, ...mealText(e), ...e.links.map(l => l.label)]);
-  return '<li class="ent fb"'+(e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><details'+(hid ? ' open' : '')+'><summary><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4><span class="tg">'+fmt(e.tag,q)+'</span></summary>'
+  return '<li class="ent fb"'+(s.code && e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><details'+(hid ? ' open' : '')+'><summary><h4'+langAttr(e.name)+'>'+guideLocation(s,e)+fmt(e.name,q)+'</h4><span class="tg">'+fmt(e.tag,q)+'</span></summary>'
     + mealHTML(e, q) + paras(e.body, q)
     + (e.fam ? '<p class="fm"><b>一家四口</b>　'+fmt(e.fam,q)+'</p>' : '')
     + (e.links.length ? '<div class="lk">'+extLinks(e.links)+'</div>' : '') + '</details>'
@@ -1634,11 +1679,11 @@ function entHTML(s, e, q, b){
   const i = mains(s).indexOf(e)+1;
   // a shop kept once in 宿: the station lists it, the content comes from there
   if (e.base){ const {bs, e:be} = baseById(e.base);
-    return '<li class="ent"><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(be.name)+'>'+fmt(be.name,q)+'</h4>'
+    return '<li class="ent"><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(be.name)+'>'+guideLocation(s,e)+fmt(be.name,q)+'</h4>'
       + '<div class="tg">'+fmt(e.tag || be.hours,q)+'</div></div></div>'
       + mealHTML(be, q) + '<p class="bd">'+fmt(be.body,q)+'</p>' + (be.note ? '<p class="fm">'+fmt(be.note,q)+'</p>' : '')
       + linkRow(be) + '<a class="goto" href="#base-'+be.id+sfx(b)+'">收在「宿 · '+esc(bs.sign)+'」，离酒店'+esc(be.walk)+' →</a></li>'; }
-  return '<li class="ent"'+(e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(e.name)+'>'+fmt(e.name,q)+'</h4>'
+  return '<li class="ent"'+(s.code && e.id && !q ? ' id="ee-'+e.id+'"' : '')+'><div class="hd"><span class="no">'+pad(i)+'</span><div style="min-width:0"><h4'+langAttr(e.name)+'>'+guideLocation(s,e)+fmt(e.name,q)+'</h4>'
     + '<div class="tg">'+fmt(e.tag,q)+'</div></div></div>'
     + mealHTML(e, q) + paras(e.body, q)
     + (e.fam ? '<p class="fm"><b>一家四口</b>　'+fmt(e.fam,q)+'</p>' : '')
@@ -1657,19 +1702,11 @@ let treatsOpen = false;   // folded by default; stays as the reader left it whil
 function treatsHTML(){
   const all = treatList(); if (!all.length) return '';
   return '<details class="treats"'+(treatsOpen ? ' open' : '')+'><summary class="th">'+treatKd+'<h3>'+TREAT[1]+'</h3><span class="ct">'+all.length+' 家</span><span class="chev" aria-hidden="true"></span></summary>'
-    + '<p class="small">值得认真留一顿饭给它的招牌菜，按城市排，点开看怎么点、带孩子怎么安排。价格是食べログ上每个大人一餐的花费区间。</p>'
     + ['tokyo','mishima','osaka','hakone'].map(c => { const xs = all.filter(x => x.city === c); if (!xs.length) return '';
       return '<div class="tcity c-'+c+'"><div class="tch" lang="ja">'+CITY[c][0]+'</div><ul>'+xs.map(({e, href, where}) =>
         '<li><a href="'+href+'"><span class="tn"><b'+langAttr(e.name)+'>'+esc(e.name)+'</b>'+(e.budget ? '<span class="yp">'+esc(budgetSpan(e.budget))+'</span>' : '')+'</span>'
         + '<span class="tw"><span lang="ja">'+esc(where)+'</span>'+(e.sig ? ' · '+esc(sigHead(e.sig)) : '')+(overDinner(e.budget) ? ' · 推荐午餐' : '')+'</span></a></li>').join('')+'</ul></div>'; }).join('')
     + '</details>';
-}
-const HOTEL_HEAD = {eat:'走几分钟就能吃：正餐、小吃甜点', shop:'走几分钟就能买', see:'走几分钟能看、能让孩子跑'};
-function hotelLink(b, bs){
-  const es = bs.entries.filter(e => inBook(e, b)), n = b === 'eat' ? es.filter(e => e.treat).length : 0;
-  return '<a class="stn hotel c-'+bs.city+'" href="#base-'+bs.code+'~'+b+'"><span class="msign"><b lang="ja">'+esc(bs.sign)+'</b><span>'+esc(bs.ro)+'</span></span>'
-    + '<span class="tx"><b class="hb"><i class="hn"><i class="kd k-base">宿</i>酒店步行圈</i>'+(n ? '<i class="trn">'+treatKd+n+'</i>' : '')+'</b><span>'+HOTEL_HEAD[b]+'</span></span>'
-    + '<span class="n">'+es.length+' 处 →<small>'+esc(bs.dates)+'</small></span></a>';
 }
 function stnLink(b, s){
   const dn = daysFor(b, s.code);
@@ -1677,75 +1714,154 @@ function stnLink(b, s){
     + '<span class="tx"><b'+langAttr(s.area)+'>'+esc(s.area)+(s.entries.some(e => e.treat) ? treatKd : '')+'</b><span>'+esc(s.head)+'</span></span>'
     + '<span class="n">'+(dn.length ? 'DAY '+dn.map(pad).join(' · ')+' ' : '')+'→</span></a>';
 }
-const BOOK_SEARCH = {eat:'搜店名、料理、区域…', shop:'搜店名、品牌、区域…', see:'搜景点、活动、区域…'};
-function renderBookShell(b){
-  const B = D.books[b], el = $('#v-'+b);
-  el.innerHTML = '<div class="idx"><div class="vhead"><h2><span class="k" lang="ja">'+BOOK[b][1]+'</span>'+esc(B.sub)+'</h2></div>'
-    + '<div class="tools"><div class="search"><input id="q-'+b+'" type="search" placeholder="'+BOOK_SEARCH[b]+'" aria-label="搜索'+B.name+'" autocomplete="off"><button type="button" hidden>清除</button></div></div>'
-    + '<div class="body"></div></div><div class="stp" hidden></div>';
-  const inp = el.querySelector('input'), clr = el.querySelector('.search button');
-  inp.addEventListener('input', () => { query[b] = inp.value.trim(); clr.hidden = !query[b]; renderBookBody(b); });
-  clr.addEventListener('click', () => { inp.value=''; query[b]=''; clr.hidden = true; renderBookBody(b); inp.focus(); });
-  renderBookBody(b);
-}
-function renderBookBody(b){
-  const B = D.books[b], q = query[b].toLowerCase();
-  let h = '';
-  if (!q){
-    if (b === 'eat') h += treatsHTML();
-    const cityLine = c => { const secs = B.sections.filter(s => s.city === c); if (!secs.length) return '';
-      const districts=D.atlas[c]?Object.values(zoneData(c)).filter(z=>z.places.some(p=>p.kinds.includes(b))).map(z=>z.id):[];
-      return '<div class="c-'+c+'"><div class="city-h"><span class="nm" lang="ja">'+CITY[c][0]+'</span><span class="ro">'+CITY[c][1]+'</span><span class="cstay">'+(districts.length?districts.length+' 街区 · ':'')+secs.length+' 站</span></div>'
-        + areaLinks(districts,b)
-        + '<div class="stns">'+D.base.filter(bs => bs.city === c).map(bs => hotelLink(b, bs)).join('')+secs.map(s => stnLink(b, s)).join('')+'</div></div>'; };
-    const cities = ['tokyo','mishima','osaka','hakone','misc'], spare = cities.filter(c => idle(c) && B.sections.some(s => s.city === c));
-    h += cities.filter(c => !idle(c)).map(cityLine).join('');
-    if (spare.length) h += '<details class="spare"'+(spareOpen[b] ? ' open' : '')+'><summary>备用 · '+spare.map(c => CITY[c][0]).join('、')+' '
-      + B.sections.filter(s => spare.includes(s.city)).length+' 站</summary>'+spare.map(cityLine).join('')+'</details>';
-    $('#v-'+b+' .body').innerHTML = h;
-    const tr = $('#v-'+b+' .treats'); if (tr) tr.addEventListener('toggle', () => { treatsOpen = tr.open; });
-    const sp = $('#v-'+b+' .spare'); if (sp) sp.addEventListener('toggle', () => { spareOpen[b] = sp.open; });
-    return;
+// 站牌位置与连线只负责排版。行程、住宿、嘗印、用途和数量从当前资料推导。
+const lines = {
+  tokyo: {height:490, path:'M73 106V38H195V378 M73 106H317V38 M317 106V446 M73 106V286Q73 310 97 310H317 M73 198Q73 174 97 174H317 M195 378H317', stops:{
+    senju:[73,38,'南千住','Minami-Senju'], kappa:[195,38,'合羽橋','Kappabashi'], oshiage:[317,38,'押上','Oshiage'],
+    ueno:[73,106,'上野・御徒町','Ueno · Okachimachi'], shin:[195,106,'新御徒町','Shin-Okachimachi'], asakusa:[317,106,'浅草','Asakusa'],
+    akiba:[195,174,'秋葉原','Akihabara'], kuramae:[317,174,'蔵前','Kuramae'],
+    shinjuku:[73,242,'新宿','Shinjuku'], kanda:[195,242,'神田','Kanda'], ryogoku:[317,242,'両国','Ryogoku'],
+    shibuya:[73,310,'渋谷','Shibuya'], 'tokyo-st':[195,310,'東京駅','Tokyo Station'],
+    ginza:[195,378,'銀座','Ginza'], toyosu:[317,378,'豊洲','Toyosu'], odaiba:[317,446,'お台場','Odaiba']
+  }},
+  mishima:{height:84,path:'M104 42H286',stops:{numazu:[104,42,'沼津港','Numazu-ko','M2'],mishima:[286,42,'三島','Mishima','M1']}},
+  osaka:{height:590,path:'M195 40V525Q195 550 220 550H317 M195 40V84Q195 108 219 108H317V244H97Q73 244 73 268V310 M195 176H317 M195 430H317',
+    branch:'M195 438L238 481Q247 490 264 490H317 M317 108V40',stops:{
+    umeda:[195,40,'梅田','Umeda'], uji:[317,40,'宇治・小倉','Uji · Ogura'], kita:[317,108,'天満','Temma'],
+    naka:[195,176,'中之島','Nakanoshima'], minami:[317,176,'南森町','Minamimorimachi'],
+    honmachi:[195,244,'本町','Hommachi'], castle:[317,244,'大阪城','Osaka Castle'],
+    port:[73,310,'天保山','Tempozan'], shinsaibashi:[195,310,'心斎橋','Shinsaibashi'],
+    dotonbori:[195,370,'道頓堀','Dotonbori'], namba:[195,430,'難波','Namba'], nippon:[317,430,'日本橋','Nipponbashi'],
+    nara:[317,490,'奈良','Nara'], shinsekai:[195,550,'新世界','Shinsekai'], tennoji:[317,550,'天王寺','Tennoji']
+  }},
+  hakone:{height:84,path:'',stops:{hakone:[195,42,'箱根','Hakone','H1']}}
+};
+const localCodes = dict();
+for(const [city,line] of Object.entries(lines)) for(const [id,stop] of Object.entries(line.stops)) if(stop[4]) localCodes[id]=city;
+function localZone(id){
+  const city=localCodes[id], [,,name,,code]=lines[city].stops[id];
+  const places=[], visits=new Map();
+  for(const b of Object.keys(BOOK)){
+    const s=D.books[b].sections.find(x=>x.city===city && x.code===code);
+    if(!s) continue;
+    daysFor(b,code).forEach(n=>visits.set(n,''));
+    for(const e of s.entries) places.push({e,kinds:[b],s});
   }
-  const match = e => [e.name,e.tag,e.body,e.fam,...mealText(e),...e.links.map(l=>l.label)].join(' ').toLowerCase().includes(q);
-  let total = 0;
-  B.sections.forEach(s => {
-    const secHit = secText(s).includes(q);
-    // references show once, as their 宿 record below
-    const ents = s.entries.filter(e => !e.base && (secHit || match(e)));
-    if (!ents.length) return;
-    total += ents.length;
-    h += '<section class="sec c-'+s.city+'"><a class="sec-h" href="#'+b+'-'+s.code+'"><div class="msign"><b lang="ja">'+esc(s.sign)+'</b><span>'+esc(s.ro)+'</span></div>'
-      + '<div class="ttl"><div class="ar"'+langAttr(s.area)+'>'+fmt(s.area,q)+' →</div><h3>'+fmt(s.head,q)+'</h3></div></a>'
-      + entsHTML(s, ents, q, b)+'</section>';
-  });
-  // the hotels' walking circles, limited to this book's uses; same matching rule as the 宿 page the header opens
-  D.base.forEach(bs => {
-    const es = bs.entries.filter(e => inBook(e, b) && baseMatch(e, query[b], b)); if (!es.length) return;
-    total += es.length;
-    h += '<section class="sec c-'+bs.city+'"><a class="sec-h" href="#base-'+bs.code+'~'+b+'" data-bq="'+esc(query[b])+'"><div class="msign"><b lang="ja">'+esc(bs.sign)+'</b><span>'+esc(bs.ro)+'</span></div>'
-      + '<div class="ttl"><div class="ar" lang="ja">宿 · '+esc(bs.sign)+' →</div><h3>酒店步行圈 '+es.length+' 处</h3></div></a>'
-      + '<ol class="bents">'+es.map(e => { const rs = refsOf(e.id, b); return baseEnt(e, q, bs, b, rs.length ? rs : null); }).join('')+'</ol></section>';
-  });
-  if (!total) h = '<p class="empty">「'+BOOK[b][0]+'」和两家酒店周边都没有找到“'+esc(query[b])+'”。换个词，比如日文店名或料理。</p>';
-  $('#v-'+b+' .body').innerHTML = h;
+  return {id,name,places,visits,nights:id==='mishima'&&!idle(city),cards:[],transfers:[]};
+}
+const hubHref = kind => '#'+(kind||'street');
+function lineHTML(city){
+  const {height,path,branch,stops}=lines[city], rows=D.atlas[city] && zoneData(city);
+  // 尚未缓存底图的旧安装仍可直接进入原站。
+  if(!rows && (city==='tokyo'||city==='osaka')){
+    const links=Object.keys(BOOK).flatMap(b=>D.books[b].sections.filter(s=>s.city===city).map(s=>stnLink(b,s)));
+    return '<section class="c-'+city+'"><h3 class="city-h">'+CITY[city][0]+'</h3><div class="stns">'+links.join('')+'</div></section>';
+  }
+  const signs=Object.entries(stops).map(([id,[x,y,name,ro]])=>{
+    const z=rows?rows[id]:localZone(id);
+    const kinds=[...new Set(z.places.flatMap(p=>p.kinds))];
+    const treat=z.places.some(p=>p.e.treat);
+    const stamps=(treat?treatKd:'')+(z.nights?'<i class="kd k-base">宿</i>':'');
+    const state=(z.visits.size?' scheduled':'')+(z.nights?' lodging':'');
+    const label=[z.name,ro,z.visits.size?'行程经过':'备选',z.nights?'住宿':'',treat?'好好吃一顿':''].filter(Boolean).join('，');
+    return '<a class="line-stop'+state+'" data-zone="'+id+'" data-kinds="'+kinds.join(' ')+'"'
+      +' aria-label="'+esc(label)+'" style="left:'+x/390*100+'%;top:'+y/height*100+'%"><b lang="ja">'+name+'</b><span class="ro">'+ro+'</span><span class="stamps">'+stamps+'</span></a>';
+  }).join('');
+  return '<section class="c-'+city+'"><h3 class="city-h"><span class="nm" lang="ja">'+CITY[city][0]+'</span><span class="ro">'+CITY[city][1]+'</span><span class="cstay">'+Object.keys(stops).length+' 街区</span></h3>'
+    +'<div class="rail" style="aspect-ratio:390/'+height+'"><svg aria-hidden="true" viewBox="0 0 390 '+height+'"><path d="'+path+'"/>'
+    +(branch?'<path stroke-dasharray="4 6" d="'+branch+'"/>':'')+'</svg>'
+    +(city==='osaka'?'<span class="bay"><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 4q5 -5 10 0t10 0t10 0t10 0 M2 11q5 -5 10 0t10 0t10 0t10 0 M2 18q5 -5 10 0t10 0t10 0t10 0"/></svg>大阪湾<small>OSAKA BAY</small></span>':'')
+    +signs+'</div>'
+    +(city==='tokyo'?'<div class="line-key"><span>行程经过</span><span>备选</span><span><i class="kd k-base">宿</i>住宿</span><span>'+treatKd+'好好吃一顿</span></div>':'')
+    +'</section>';
+}
+function streetSearch(kind,q){
+  const hit=id=>{
+    const city=zoneCity(id);
+    return city && [areaName(id),...(lines[city].stops[id]?.slice(2)||[])].join(' ').toLowerCase().includes(q);
+  };
+  let h='';
+  for(const b of kind?[kind]:Object.keys(BOOK)){
+    for(const s of D.books[b].sections){
+      const secHit=secText(s).includes(q)||[s.sign,s.ro].join(' ').toLowerCase().includes(q);
+      const ents=s.entries.filter(e=>!e.base && (secHit || hit(e.zone) ||
+        [e.name,e.tag,e.body,e.fam,...mealText(e),...e.links.map(l=>l.label)].join(' ').toLowerCase().includes(q)));
+      if(!ents.length) continue;
+      h+='<section class="sec c-'+s.city+'"><a class="sec-h" href="#'+b+'-'+s.code+'"><div class="msign"><b lang="ja">'+esc(s.sign)+'</b><span>'+esc(s.ro)+'</span></div>'
+        +'<div class="ttl"><div class="ar">'+BOOK[b][0]+' · '+fmt(s.area,q)+' →</div><h3>'+fmt(s.head,q)+'</h3></div></a>'
+        +entsHTML(s,ents,q,b)+'</section>';
+    }
+  }
+  // 宿的同一条记录可有多个用途，综合搜索只呈现一次。
+  for(const bs of D.base){
+    const es=bs.entries.filter(e=>(kind?inBook(e,kind):Object.keys(BOOK).some(b=>inBook(e,b))) && (baseMatch(e,q,kind)||hit(e.zone)));
+    if(!es.length) continue;
+    const term=es.every(e=>baseMatch(e,q,kind))?q:'';
+    h+='<section class="sec c-'+bs.city+'"><a class="sec-h" href="#base-'+bs.code+sfx(kind)+'" data-bq="'+esc(term)+'"><div class="msign"><b lang="ja">'+esc(bs.sign)+'</b><span>'+esc(bs.ro)+'</span></div>'
+      +'<div class="ttl"><div class="ar">宿 · '+esc(bs.sign)+' →</div><h3>酒店步行圈 '+es.length+' 处</h3></div></a>'
+      +'<ol class="bents">'+es.map(e=>baseEnt(e,q,bs,kind,refsOf(e.id,kind).length?refsOf(e.id,kind):null)).join('')+'</ol></section>';
+  }
+  return h||'<p class="empty">没有找到“'+esc(q)+'”。</p>';
+}
+function renderStreet(kind){
+  const root=$('#v-street'), input=root.querySelector('input'), clear=root.querySelector('.search button');
+  const filters=root.querySelector('.ztabs'), body=root.querySelector('.body');
+  if(!filters.children.length) filters.innerHTML=['',...Object.keys(BOOK)].map(b=>'<button data-kind="'+b+'">'+(b?BOOK[b][0]:'全部')+'</button>').join('');
+  function draw(){
+    const q=input.value.trim().toLowerCase();
+    clear.hidden=!q;
+    if(q){ body.innerHTML=streetSearch(kind,q); applyFilter(); return; }
+    const cities=Object.keys(lines), spare=cities.filter(idle);
+    const tips=Object.keys(BOOK).flatMap(b=>D.books[b].sections.filter(s=>s.city==='misc'&&!stationZones(s).length).map(s=>stnLink(b,s))).join('');
+    body.innerHTML=treatsHTML()+cities.filter(c=>!idle(c)).map(lineHTML).join('')
+      +(tips?'<h3 class="city-h">索引与心得</h3><div class="stns">'+tips+'</div>':'')
+      +(spare.length?'<details class="spare"'+(spareOpen.street?' open':'')+'><summary>备用 · '+spare.map(c=>CITY[c][0]).join('、')+'</summary>'+spare.map(lineHTML).join('')+'</details>':'');
+    const treats=body.querySelector('.treats'), other=body.querySelector('.spare');
+    if(treats) treats.ontoggle=()=>{treatsOpen=treats.open};
+    if(other) other.ontoggle=()=>{spareOpen.street=other.open};
+    applyFilter();
+  }
+  filters.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b||kind===b.dataset.kind) return;
+    kind=b.dataset.kind;
+    history.replaceState({},'',hubHref(kind));
+    if(input.value.trim()) draw(); else applyFilter();
+  };
+  function applyFilter(){
+    // 不重建线路，保留滚动位置、已展开的嘗和当前焦点。
+    for(const a of body.querySelectorAll('.line-stop')){
+      const enabled=!kind||a.dataset.kinds.split(' ').includes(kind);
+      if(enabled){ a.href=districtHref(a.dataset.zone,kind); a.removeAttribute('aria-disabled'); a.removeAttribute('role'); }
+      else { a.removeAttribute('href'); a.setAttribute('role','link'); a.setAttribute('aria-disabled','true'); }
+    }
+    for(const a of body.querySelectorAll('.stn')) a.hidden=!!kind&&!a.hash.startsWith('#'+kind+'-');
+    for(const list of body.querySelectorAll('.stns')) list.previousElementSibling.hidden=![...list.children].some(a=>!a.hidden);
+    for(const btn of filters.children) btn.setAttribute('aria-pressed',btn.dataset.kind===kind);
+  }
+  input.oninput=draw;
+  clear.onclick=()=>{input.value='';draw();input.focus()};
+  draw();
 }
 function renderStation(b, code, entry){
   const B = D.books[b], i = B.sections.findIndex(x => x.code === code); if (i < 0) return false;
   const s = B.sections[i], prev = B.sections[i-1], next = B.sections[i+1], dn = daysFor(b, code);
-  const focus=entryZone(s.entries.find(e=>e.id===entry)||{});
-  const h = '<div class="c-'+s.city+'"><span class="mapback">'+stationMap(b,s,focus)+'</span><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
+  const home=guideHomes[code];
+  const city=zoneCity(home), id=(city||Object.hasOwn(localCodes,home))?home:null;
+  const focus=entry && entryZone(s.entries.find(e=>e.id===entry)||{});
+  const z=city?zoneData(city)[id]:null;
+  const group=z && guidesFor(id,b).length===1?districtGroup(z,b):null;
+  const more=group?.extra.length||0;
+  const h = '<div class="c-'+s.city+'"><span class="mapback">'+stationMap(b,s,focus||id)+'</span><a class="back" href="#'+b+'">← '+BOOK[b][0]+' · 全部站</a>'
     + '<div class="sign"><div class="top"><div class="big"'+langAttr(s.sign)+'>'+esc(s.sign)+'</div><div class="rom">'+esc(s.ro)+'</div></div>'
     + '<div class="band">'
     + (prev ? '<a href="#'+b+'-'+prev.code+'" aria-label="上一站"><small>'+previous+'</small><b'+langAttr(prev.sign)+'>'+esc(prev.sign)+'</b></a>' : '<span class="nil"></span>')
     + '<span class="mid">'+BOOK[b][0]+' '+pad(i+1)+'/'+pad(B.sections.length)+'</span>'
     + (next ? '<a href="#'+b+'-'+next.code+'" aria-label="下一站"><b'+langAttr(next.sign)+'>'+esc(next.sign)+'</b><small>'+following+'</small></a>' : '<span class="nil"></span>')
-    + '</div><div class="under"><span class="zh"'+langAttr(s.area)+'>'+esc(s.area)+'</span><span class="zh">'+entCount(s)+'</span></div></div>'
-    + stationSwitch(s,focus)
-    + '<div class="dtitle"><h2>'+esc(s.head)+'</h2>'+(s.lead ? '<p>'+fmt(s.lead)+'</p>' : '')
-    + (s.tip ? '<div class="tip"><span class="tl">今天这样挑</span><span>'+fmt(s.tip)+'</span></div>' : '')
-    + (s.hint ? '<p class="hint"'+langAttr(s.hint)+'>'+esc(s.hint)+'</p>' : '')+'</div>'
-    + entsHTML(s, s.entries, '', b)
+    + '</div><div class="under"><span class="zh"'+langAttr(s.area)+'>'+esc(s.area)+'</span><span class="zh">'+(more?group.records.size+' 处':entCount(s))+'</span></div></div>'
+    + stationSwitch(s,focus||id,b)
+    + guideBody(s,b)
+    + (more?extraCards(group,b):'')
     + (dn.length ? '<div class="blk"><div class="lbl">哪天会经过 <span class="en">ON DAYS</span></div>'+dayChips(dn)+'</div>' : '<div class="blk"><p class="small">当前行程里没有哪天经过这一站；资料照常可查。</p></div>')
     + '<div class="pager">'
     + (prev ? '<a href="#'+b+'-'+prev.code+'">← '+esc(prev.sign)+'<b'+langAttr(prev.area)+'>'+esc(prev.area)+'</b></a>' : '<span></span>')
@@ -1899,6 +2015,7 @@ function startVisit(link,h){
     pos.baseQuery=bq;
     pos.baseFilter=$('#v-base .bchips .on')?.dataset.f;
   }
+  if(/^#(street|eat|shop|see)$/.test(from)) pos.streetQuery=$('#v-street input').value;
   history.replaceState({...old,pos},'');
   let state={};
   if (link.hasAttribute('data-return')) state={pos:old.source.pos,source:old.source.parent};
@@ -1908,7 +2025,7 @@ function startVisit(link,h){
       from.startsWith('#map-')?(CITY[from.split('~')[0].slice(5)]?.[0]||'')+'地图':
       from.startsWith('#area-') && zoneCity(from.slice(6).split('~')[0])?areaName(from.slice(6).split('~')[0]):
       from.startsWith('#card-')?'活动卡片':from==='#base'?'酒店周边':
-      BOOK[from.slice(1)]?.[0]||'返回上一页';
+      from==='#street'?'街区':BOOK[from.slice(1)]?.[0]||'返回上一页';
     state.source=isStop(from)&&old.source ? old.source : {from,label,pos,parent:old.source};
   }
   history.pushState(state,'',h);
@@ -1950,8 +2067,14 @@ function route(keep){
     }
   }
   else if (/^map-(tokyo|osaka)(~|$)/.test(h)){ show('map'); renderAtlas(h); }
-  else if ((m=h.match(/^area-([a-z-]+)(?:~(eat|shop|see))?$/)) && zoneCity(m[1])){
-    renderDistrict(m[1],m[2]||''); show('area'); tab=m[2]||'trip';
+  else if ((m=h.match(/^area-([a-z-]+)(?:~(eat|shop|see))?$/)) && (zoneCity(m[1])||Object.hasOwn(localCodes,m[1]))){
+    const open=keep?[...document.querySelectorAll('#v-area details')].map(d=>d.open):null;
+    renderDistrict(m[1],m[2]||''); show('area'); tab='street';
+    if(open) document.querySelectorAll('#v-area details').forEach((d,i)=>d.open=open[i]);
+  }
+  else if (/^(street|eat|shop|see)$/.test(h)){
+    if(!keep) $('#v-street input').value=saved?.streetQuery||'';
+    renderStreet(h==='street'?'':h); show('street'); tab='street';
   }
   else if (h === 'cards'){ renderCards(); show('cards'); }
   else if (h === 'museum'){ renderPreset('museum'); show('museum'); }
@@ -1970,21 +2093,20 @@ function route(keep){
     if (id && (!f || f.bs.code !== code)) { location.replace('#base-'+code+sfx(sc)); return; }
     if (f && sc && !inBook(f.e, sc)) { location.replace('#base-'+id); return; }
     if (saved?.baseFilter) bfilter[code+sfx(sc)]=saved.baseFilter;
-    renderBase(code, id, sc); show('base'); tab = sc || 'base';
+    renderBase(code, id, sc); show('base'); tab = sc ? 'street' : 'base';
     if (id){ target = $('#v-base #be-'+id); target.classList.add('flash'); }
   }
-  else if ((m = h.match(/^(eat|shop|see)(?:-([A-Z0-9]+)(?:-([a-z0-9-]+))?)?$/))){
+  else if ((m = h.match(/^(eat|shop|see)-([A-Z0-9]+)(?:-([a-z0-9-]+))?$/))){
     // one entry: #eat-T5-toriton; the entry id is unique in its book, so a moved entry follows to its station
     if (m[3]){
       const s = D.books[m[1]].sections.find(x => x.entries.some(e => e.id === m[3]));
       if (!s) { location.replace('#'+m[1]+'-'+m[2]); return; }
       if (s.code !== m[2]) { location.replace('#'+m[1]+'-'+s.code+'-'+m[3]); return; }
     }
-    show(m[1]); tab = m[1];
-    const v = $('#v-'+m[1]), st = m[2] && renderStation(m[1], m[2], m[3]);
+    show(m[1]); tab = 'street';
+    const v = $('#v-'+m[1]), st = renderStation(m[1], m[2], m[3]);
     if (st && m[3]){ target = v.querySelector('.stp #ee-'+m[3]); target.classList.add('flash'); const dt = target.querySelector('details'); if (dt) dt.open = true; }
-    if (!st) renderBookBody(m[1]);
-    v.querySelector('.idx').hidden = !!st; v.querySelector('.stp').hidden = !st;
+    if (!st){ location.replace('#'+m[1]); return; }
   }
   else if (h === 'info-booking-check'){
     tab = 'info'; show('info');
@@ -2470,7 +2592,7 @@ function boot(){
   // for the local test scripts (.dev/): read-only peeks at the plan and the state helpers
   window.__trip = {get plan(){ return plan; }, get state(){ return store.state; }, get kind(){ return store.kind; }, get done(){ return done; },
     get sync(){ return {auth: sync.auth, phase: sync.phase, why: sync.why, ready: sync.ready, persistence: sync.cloud ? sync.cloud.persistence : null}; }, sanitize, guardFails, stateOf, viewOf, diffState, applyState};
-  ['eat','shop','see'].forEach(renderBookShell);
+
   window.addEventListener('hashchange', () => route());
   // in-page links: set the hash directly so navigation never depends on a <base> URL
   document.addEventListener('click', e => {
