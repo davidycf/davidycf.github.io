@@ -798,6 +798,8 @@ function stationSwitch(s,focus,b){
 }
 // 分类直达和全部展开使用同一份正文。宿的引用按原始记录去重。
 function guideBody(s,b,inline=false){
+  // 索引入口的摘要留在列表，详情页直接从第一张卡读起。
+  if(s.city==='misc' && !s.lead && !s.tip && !s.hint) return entsHTML(s,s.entries,'',b);
   return '<div class="dtitle"><h2>'+esc(s.head)+'</h2>'+(s.lead ? '<p>'+fmt(s.lead)+'</p>' : '')
     + (s.tip ? '<div class="tip"><span class="tl">今天这样挑</span><span>'+fmt(s.tip)+'</span></div>' : '')
     + (s.hint ? '<p class="hint"'+langAttr(s.hint)+'>'+esc(s.hint)+'</p>' : '')+'</div>'
