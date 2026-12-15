@@ -766,10 +766,10 @@ function districtHref(id,k=''){
   const guides=k && id?guidesFor(id,k):[];
   return guides.length===1?'#'+k+'-'+guides[0].code:'#area-'+id+sfx(k);
 }
-function interchange(id, current='', extra=[]){
+function interchange(id, current='', extra=[], row){
   const city=zoneCity(id), local=Object.hasOwn(localCodes,id);
   if (!city&&!local) return '';
-  const z=local?localZone(id):zoneData(city)[id];
+  const z=row||(local?localZone(id):zoneData(city)[id]);
   const links=[['',(local?z.name:areaName(id))+(z.places.length?' · 全部':'')], ...Object.keys(BOOK).filter(k=>z.places.some(p=>p.kinds.includes(k))).map(k=>[k,BOOK[k][0]])];
   const hotel=D.base.find(bs=>bs.city===city);
   return '<nav class="switches" aria-label="同地换乘">'+links.map(([k,label])=>
@@ -847,6 +847,7 @@ function renderDistrict(id,kind){
     +'<a class="back" href="'+hubHref(kind)+'">← 街区</a>'
     +'<div class="sign"><div class="top"><div class="big">'+esc(local?z.name:areaName(id))+'</div><div class="rom">'+esc(sign?.[3]||CITY[city][1])+'</div></div>'
     +'<div class="band"><span></span><span class="mid">街区'+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
+    +(count?interchange(id,kind,[],z):'')
     +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
     +areaLinks([...near,...related],related)
     +districtGroups(groups,kind)
