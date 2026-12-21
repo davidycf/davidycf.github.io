@@ -96,7 +96,7 @@ summary::-webkit-details-marker{display:none}
 details[open]>.groupHead:after{transform:rotate(225deg);margin-top:7px}
 .n{margin-left:auto;font:600 15px var(--f-ro);color:var(--muted);white-space:nowrap}
 .row,.ref,.listbtn{padding:7px 12px 7px 14px;border-top:1px solid var(--rule);min-height:54px}
-.row.pair{display:grid;grid-template-columns:minmax(0,1fr) 66px 58px 28px;gap:2px;text-align:center}
+.row.pair{display:grid;grid-template-columns:minmax(0,1fr) 66px 52px 44px;padding-right:4px;gap:2px;text-align:center}
 .row.pair.labels{font-size:13px;font-weight:500;min-height:36px;background:var(--sunk);padding-block:5px;color:var(--muted)}
 .labels b{font:600 14px var(--f-ro);display:block;color:var(--line)}
 .title{text-align:left;line-height:1.5;overflow-wrap:anywhere;flex:1}
@@ -107,7 +107,9 @@ details[open]>.groupHead:after{transform:rotate(225deg);margin-top:7px}
 .tick.done i{background:var(--line);border-color:var(--line)}
 .tick.done i:after{content:"";width:6px;height:12px;border:solid var(--on-line);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .doneText{color:var(--muted)}
-.more{width:30px;min-height:44px;color:var(--muted);font-weight:bold;letter-spacing:1px}
+.more{display:grid;place-items:center;flex:none;width:44px;min-height:44px;color:var(--muted)}
+.more::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-7px 0 currentColor,7px 0 currentColor}
+.row:not(.pair){padding-right:4px;gap:4px}
 .callout,.linkrow,.options,.pad{padding:10px 14px;margin:0}
 .callout{border-left:3px solid var(--line);background:var(--sunk);color:var(--ink)}
 .options{flex-wrap:wrap;justify-content:space-around;font-size:14px}
@@ -128,7 +130,7 @@ dialog .tools strong{color:var(--ink);font-size:17px}
 .lbl{margin-top:22px;font-size:14px}
 #toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 15px;border-radius:8px;z-index:15;width:max-content;max-width:90vw}
 #saveStatus{font-size:14px;color:var(--check)}
-@media(max-width:375px){.wrap{padding-inline:10px}.row.pair{grid-template-columns:minmax(0,1fr) 56px 48px 26px;padding-inline:9px}.options{gap:1px;padding-inline:2px}.options button{padding-inline:6px}}
+@media(max-width:375px){.wrap{padding-inline:10px}.row.pair{grid-template-columns:minmax(0,1fr) 56px 44px 44px;padding-inline:9px 2px}.options{gap:1px;padding-inline:2px}.options button{padding-inline:6px}}
 </style></head>
 <body>
 <main class="wrap">
@@ -232,7 +234,7 @@ function row(r){
  const name=esc(r.title),pair=!!r.items;
  const label='<span class="'+(done?'doneText':'')+'">'+name+'</span>'+(r.note?'<span class="note">'+esc(r.note)+'</span>':'');
  return '<div class="row'+(pair?' pair':'')+'">'+(pair?'<div class="title">'+label+'</div>'+items.map(tick).join(''):tick(r)+'<button class="title" data-id="'+r.id+'">'+label+'</button>')+
- '<button class="more" data-edit="'+items[0].id+'" aria-label="设置状态 '+name+'">···</button></div>';
+ '<button class="more" data-edit="'+items[0].id+'" aria-label="设置状态 '+name+'"></button></div>';
 }
 function bank(){
  return '<div class="options">'+['联名账户','各自账户','主申请人出资'].map((v,i)=>'<button data-bank="'+schemes[i+1]+'" aria-pressed="'+(state.scheme===schemes[i+1])+'">'+v+'</button>').join('')+'</div>'
