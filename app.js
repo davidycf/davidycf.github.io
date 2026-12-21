@@ -847,7 +847,7 @@ function renderDistrict(id,kind){
   root.className='view c-'+city;
   root.innerHTML=(local?'':'<span class="mapback">'+mapLink(mapHref(city,id,'all',kind,'area-'+id+(kind?':'+kind:'')),'街区地图')+'</span>')
     +'<a class="back" href="'+hubHref(kind)+'">← 街区</a>'
-    +'<div class="sign"><div class="top"><div class="big">'+esc(local?z.name:areaName(id))+'</div><div class="rom">'+esc(sign?.[3]||CITY[city][1])+'</div></div>'
+    +'<div class="sign"><div class="top"><div class="big" lang="ja">'+esc(local?z.name:areaName(id))+'</div><div class="rom">'+esc(sign?.[3]||CITY[city][1])+'</div></div>'
     +'<div class="band"><span></span><span class="mid">街区'+(count?' · '+count+' 处':'')+'</span><span></span></div></div>'
     +(count?interchange(id,kind,[],z):'')
     +'<div class="lk">'+hotelDirections(id==='haneda'?'ret':city,true)+'</div>'
@@ -1778,7 +1778,7 @@ function lineHTML(city){
 function streetSearch(kind,q){
   const hit=id=>{
     const city=zoneCity(id);
-    return city && [areaName(id),...(lines[city].stops[id]?.slice(2)||[])].join(' ').toLowerCase().includes(q);
+    return city && [areaName(id),D.atlas[city].zones[id].zh||'',...(lines[city].stops[id]?.slice(2)||[])].join(' ').toLowerCase().includes(q);
   };
   let h='';
   for(const b of kind?[kind]:Object.keys(BOOK)){
