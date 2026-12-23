@@ -55,3 +55,15 @@ test('九格逐跳，长距离滑行后五格恢复原速',()=>{
     for(let i=0;i<=5;i++) assert.equal(journey(n,1270+i*310).index,n-5n+BigInt(i))
   }
 })
+test('长小数预览保留起点和终点，落地后高亮值完整可见',()=>{
+  const {label,steps}=numberLine('0.00001','0.00003')
+  const {tickBox}=Calculator
+  assert.equal(label(steps),'0.00003')
+  const start=tickBox(240,label(0n),true,true,false)
+  const end=tickBox(360,label(steps),true,false,true)
+  assert.ok(end.y>start.y+25)
+  for(const p of [60,540]){
+    const box=tickBox(p,label(steps),true,true,false)
+    assert.ok(box.x-box.width/2>=30 && box.x+box.width/2<=570)
+  }
+})

@@ -138,7 +138,14 @@ function journey(steps,ms){
   if(t>=tail) return {index:steps,fraction:0}
   return {index:steps-BigInt(tail)+BigInt(Math.floor(t)),fraction:t%1}
 }
+// 长数字单独占一行，靠近边缘时将文字移回可见区域。
+function tickBox(p,s,wide,selected,destination){
+  if(!wide) return {x:p,y:215,width:48}
+  if(!selected&&!destination) return null
+  const width=s.length*13+16
+  return {x:Math.max(32+width/2,Math.min(568-width/2,p)),y:selected?204:241,width}
+}
 if(typeof module!=='undefined'){
   module.exports=Calculator
-  Object.assign(module.exports,{numberLine,previewLine,journey})
+  Object.assign(module.exports,{numberLine,previewLine,journey,tickBox})
 }

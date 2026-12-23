@@ -174,15 +174,19 @@ function plot(animate){
       const i=center+BigInt(k)
       const gap=facing&&long&&k===0
       const value=facing&&long&&k>0?steps+BigInt(k-3):i
-      ticks.push({i,p:x(i),gap,s:gap?'…':label(value).replace('-','−')})
+      ticks.push({i,p:x(i),gap,value,s:gap?'…':label(value).replace('-','−')})
     }
     const width=Math.max(...ticks.filter(t=>t.p>=60&&t.p<=540).map(t=>t.s.length))
-    const size=Math.min(29,80/Math.min(width,6))
+    const size=width>6?19:Math.min(29,80/width)
     let art=''
-    for(const {i,p,s,gap} of ticks){
+    for(const {i,p,s,gap,value} of ticks){
       if(!gap) art+=`<path d="M${p} 156v28" stroke="#365760" stroke-width="4" stroke-linecap="round"/>`
-      if(i===index) art+=`<rect x="${p-24}" y="191" width="48" height="45" rx="14" fill="#ffce68"/>`
-      if(s.length<=6) art+=`<text x="${p}" y="223" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="${size}">${s}</text>`
+      const box=tickBox(p,s,width>6,i===index,facing&&!gap&&value===steps)
+      if(box){
+        const {x,y,width:w}=box
+        if(i===index) art+=`<rect x="${x-w/2}" y="${y-24}" width="${w}" height="45" rx="14" fill="#ffce68"/>`
+        art+=`<text x="${x}" y="${y+(width>6?6:8)}" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="${size}">${s}</text>`
+      }
       if(!facing && i>=0n && i<steps && i<=index) art+=arc(p,p+direction*60,49)
     }
     ruler.innerHTML=art

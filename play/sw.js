@@ -1,5 +1,5 @@
 const prefix='number-lab-'
-const current=prefix+'v7'
+const current=prefix+'v8'
 const files=['./','index.html','app.js','math.js','style.css','robot.svg','icon.png','apple-touch-icon-180.png','apple-touch-icon-167.png','apple-touch-icon-152.png','app.webmanifest']
 const urls=files.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
