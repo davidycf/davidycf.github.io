@@ -1,10 +1,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{font-family:ui-rounded,"Arial Rounded MT Bold","PingFang SC",sans-serif;color:#243f47;background:#f5f1e7 radial-gradient(#dcd8ca 1px,transparent 1.2px) center/18px 18px;user-select:none;-webkit-user-select:none}
+:root{color-scheme:only light;font-family:ui-rounded,"Arial Rounded MT Bold","PingFang SC",sans-serif;color:#243f47;background:#f5f1e7 radial-gradient(#dcd8ca 1px,transparent 1.2px) center/18px 18px;user-select:none;-webkit-user-select:none}
 body,h1{margin:0}
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{background:inherit;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{width:min(94%,1180px);margin:auto;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:920px;min-height:560px;display:flex;flex-direction:column;padding:clamp(12px,3vh,36px) 0 4vh}
 header,button,nav,.walk,.readout,#pens,.badge{display:flex;align-items:center}
-header{gap:12px;margin-bottom:clamp(14px,3vh,32px)}
+header{color:#243f47;gap:12px;margin-bottom:clamp(14px,3vh,32px)}
 header img{width:46px;transform:rotate(-8deg)}
 h1{font-size:clamp(23px,2.5vw,32px);letter-spacing:2px;font-weight:900}
 button{font:inherit;font-weight:700;color:inherit;justify-content:center;cursor:pointer;touch-action:manipulation;background:#fffdf6;border:1.5px solid #b8bfba;border-radius:15px;min-height:44px;box-shadow:0 3px #c4c5b9;transition:transform .08s,box-shadow .08s;gap:7px}

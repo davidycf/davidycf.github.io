@@ -128,17 +128,22 @@ function plot(animate){
   const axis=$('axis')
   axis.setAttribute('aria-label','从 '+start+' 到 '+target)
   let art='<path d="M18 170H582m-11-8 11 8-11 8M29 162l-11 8 11 8" stroke="#365760" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+  const ticks=[]
   for(let i=-4;i<=4;i++){
     const p=300+i*60
     const raw=p===end?target:p===x?start:center+i*unit
     const n=Math.abs(raw)<unit*1e-12 && p!==end && p!==x?0:clean(raw)
     const s=String(n).replace('-','−')
-    const selected=Math.abs(p-end)<.01
+    ticks.push({p,s,selected:p===end})
+  }
+  // Fit the whole row together so a minus sign never hides alternate ticks.
+  const width=Math.max(...ticks.map(t=>t.s.length))
+  const size=Math.min(29,80/Math.min(width,6))
+  for(const {p,s,selected} of ticks){
     art+='<path d="M'+p+' 156v28" stroke="#365760" stroke-width="4" stroke-linecap="round"/>'
     if(s.length>6) continue
-    if(s.length>3&&i%2&&!selected) continue
     if(selected) art+='<rect x="'+(p-24)+'" y="191" width="48" height="45" rx="14" fill="#ffce68"/>'
-    art+='<text x="'+p+'" y="223" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="'+Math.min(29,76/s.length)+'">'+s+'</text>'
+    art+='<text x="'+p+'" y="223" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="'+size+'">'+s+'</text>'
   }
   const points=[x]
   for(let i=1;i<=count;i++){

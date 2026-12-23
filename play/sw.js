@@ -1,5 +1,5 @@
 const prefix='number-lab-'
-const current=prefix+'v1'
+const current=prefix+'v2'
 const files=['./','index.html','app.js','math.js','style.css','robot.svg','icon.png','app.webmanifest']
 const urls=files.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
