@@ -33,10 +33,22 @@ test('离线资源齐全，清理只涉及本应用',async()=>{
   events.activate({waitUntil})
   await pending
   assert.deepEqual(removed,['number-lab-old'])
-  for(const name of ['','index.html','math.js','app.js','style.css','robot.svg','icon.png','app.webmanifest']){
+  for(const name of ['','index.html','math.js','app.js','style.css','robot.svg','icon.png','apple-touch-icon-180.png','apple-touch-icon-167.png','apple-touch-icon-152.png','app.webmanifest']){
     pending=null
     events.fetch({request:new Request(scope+name),respondWith:waitUntil})
     assert.equal(await pending,scope+name)
   }
   events.fetch({request:new Request(new URL('/',scope)),respondWith:()=>assert.fail()})
+})
+
+test('主屏幕图标声明和 PNG 实际尺寸一致',()=>{
+  const root=path.join(__dirname,'..')
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8')
+  for(const n of [180,167,152]){
+    const file=`apple-touch-icon-${n}.png`
+    assert.ok(html.includes(`rel="apple-touch-icon" sizes="${n}x${n}" href="${file}"`))
+    const png=fs.readFileSync(path.join(root,file))
+    assert.equal(png.readUInt32BE(16),n)
+    assert.equal(png.readUInt32BE(20),n)
+  }
 })

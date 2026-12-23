@@ -14,3 +14,44 @@ for(const [sequence,expected] of [
     assert.equal(c.error||c.input,expected)
   })
 }
+
+const {numberLine,previewLine,journey}=Calculator
+test('整数每格一，小数按位细分，正反方向一致',()=>{
+  for(const [a,b,expected] of [
+    ['0.2','0.5',['0.2','0.3','0.4','0.5']],
+    ['-0.01','0.02',['-0.01','0','0.01','0.02']],
+    ['5','-4',['5','4','3','2','1','0','-1','-2','-3','-4']]
+  ]){
+    const line=numberLine(a,b), reverse=numberLine(b,a)
+    assert.equal(line.steps,BigInt(expected.length-1))
+    expected.forEach((s,i)=>{
+      assert.equal(line.label(BigInt(i)),s)
+      assert.equal(reverse.label(reverse.steps-BigInt(i)),s)
+    })
+  }
+})
+test('向左走到 −2.8 时保留 0.2，整排刻度长度稳定',()=>{
+  const {label}=numberLine('-1.8','-2.8')
+  assert.deepEqual(Array.from({length:9},(_,i)=>label(BigInt(5-i))),['-6.8','-5.8','-4.8','-3.8','-2.8','-1.8','-0.8','0.2','1.2'])
+})
+test('转向、换符号和负数预览均不改写操作数',()=>{
+  const c=new Calculator()
+  c.press('5')
+  c.press('+')
+  assert.equal(previewLine(c).facing,1)
+  c.press('−')
+  assert.equal(previewLine(c).facing,-1)
+  c.press('9')
+  assert.deepEqual(previewLine(c),{start:'5',target:'-4',equation:'5 − 9',facing:-1})
+  c.press('±')
+  assert.equal(previewLine(c).facing,1)
+  assert.equal(c.press('=').result,'14')
+  assert.equal(previewLine(c),undefined)
+})
+test('九格逐跳，长距离滑行后五格恢复原速',()=>{
+  for(let i=0;i<=9;i++) assert.equal(journey(9n,i<=4?230*i:920+(i-4)*310).index,BigInt(i))
+  for(const n of [100n,999999999999999999999n]){
+    assert.ok(journey(n,900).glide>0)
+    for(let i=0;i<=5;i++) assert.equal(journey(n,1270+i*310).index,n-5n+BigInt(i))
+  }
+})

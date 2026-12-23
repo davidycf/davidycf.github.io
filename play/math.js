@@ -89,4 +89,56 @@ class Calculator {
     return record
   }
 }
-if(typeof module!=='undefined') module.exports=Calculator
+// 用整数排刻度。窗口只绘制附近的九格，即使距离非常大也无需枚举全程。
+function numberLine(start,target){
+  const [a,b]=decimal(start), [c,d]=decimal(target)
+  const scale=b>d?b:d
+  const first=a*(scale/b), last=c*(scale/d)
+  const direction=last<first?-1:1
+  const span=(last-first)*BigInt(direction)
+  let unit=scale
+  while(span%unit) unit/=10n
+  const steps=span/unit
+  const label=i=>format([first+BigInt(direction)*i*unit,scale])
+  return {direction,steps,label}
+}
+
+function previewLine(calc){
+  if(calc.error || !['+','−'].includes(calc.op)) return
+  const start=format(calc.value)
+  const rhs=calc.wait?'':calc.input
+  const facing=(calc.op==='+'?1:-1)*(rhs.startsWith('-')?-1:1)
+  const equation=calc.caption+(rhs?' '+(rhs.startsWith('-')?'('+rhs+')':rhs):'')
+  let target=start
+  if(rhs){
+    try { target=format(calculate(calc.value,calc.op,decimal(rhs))) }
+    catch { /* 超出显示范围，等按下等号后由计算器提示。 */ }
+  }
+  return {start,target,facing,equation}
+}
+
+// 普通距离逐格跳。长距离先跳两格，加速滑行，再逐格跳完最后五格。
+function journey(steps,ms){
+  const fast=steps>18n
+  const lead=fast?2:Math.max(0,Number(steps)-5)
+  const pace=fast||steps<=8n?310:Math.min(230,1350/lead)
+  if(ms<lead*pace){
+    const t=ms/pace
+    return {index:BigInt(Math.floor(t)),fraction:t%1}
+  }
+  ms-=lead*pace
+  if(fast && ms<650){
+    const t=ms/650
+    const travel=0.5-0.5*Math.cos(Math.PI*t)
+    const scaled=(steps-7n)*BigInt(Math.round(travel*1000000))
+    return {index:2n+scaled/1000000n,fraction:Number(scaled%1000000n)/1000000,glide:Math.sin(Math.PI*t)}
+  }
+  const tail=fast?5:Math.min(5,Number(steps))
+  const t=(ms-(fast?650:0))/310
+  if(t>=tail) return {index:steps,fraction:0}
+  return {index:steps-BigInt(tail)+BigInt(Math.floor(t)),fraction:t%1}
+}
+if(typeof module!=='undefined'){
+  module.exports=Calculator
+  Object.assign(module.exports,{numberLine,previewLine,journey})
+}

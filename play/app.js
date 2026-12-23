@@ -82,9 +82,15 @@ for(const key of 'AC ± ⌫ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ='.split(' ')){
       records.length=Math.min(50,records.length)
       save('history',records)
       if(!$('history').hidden) showRecords()
+    }
+    const preview=previewLine(calc)
+    if(preview){
+      view=preview
+      plot(true)
+    } else if(r){
       follow(r)
-    } else if(!calc.error && !calc.wait){
-      move(Number(calc.input))
+    } else if(!calc.error){
+      move(calc.input.replace(/\.$/,'').replace(/^-0$/,'0'))
     }
   }
   buttons.set(key,b)
@@ -98,78 +104,125 @@ window.addEventListener('keydown',e=>{
   if(b){e.preventDefault();b.classList.add('down');setTimeout(()=>b.classList.remove('down'),110);b.click()}
 })
 
-// A separate cursor lets children walk without changing a pending calculation.
-let target=0, start=0, equation='', frame
-const clean=n=>Number(n.toPrecision(15))
+// 手动走一步只改变数轴，不影响未完成的算式。
+let view={start:'0',target:'0'}, frame, previewX
 function move(to,from=to,label=''){
-  target=to;start=from;equation=label
+  if(!view.facing || view.start!==from) previewX=undefined
+  view={start:from,target:to,equation:label}
   plot(true)
 }
 function follow(r){
-  const to=Number(r.result)
-  move(to,['+','−'].includes(r.op)?Number(r.a):to,r.label)
+  move(r.result,['+','−'].includes(r.op)?r.a:r.result,r.label)
+}
+function robot(facing){
+  const face=facing?`<g transform="scale(${facing} 1)">
+    <rect x="-22" y="-50" width="44" height="23" rx="8" fill="#213944"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-4-43v6m22-6v6M5-36q3 4 6 0" stroke="#fffbdc" stroke-width="4"/>
+      <path d="M-13-96h27m-8-8 8 8-8 8" stroke="#df7439" stroke-width="4"/>
+    </g></g>`:''
+  return `<image href="robot.svg" width="78" height="80" x="-39" y="-81"/>${face}`
 }
 function plot(animate){
   cancelAnimationFrame(frame)
   if($('line').hidden) return
-  const diff=target-start, span=Math.abs(diff)
-  const steps=span ? (Number.isInteger(clean(span)) ?
-    [8,7,6,5,4,3,2,1].find(k=>clean(span)%k===0) : 1) : 0
-  const unit=steps ? span/steps : 1
-  const offset=Math.sign(diff)*Math.round(steps/2)
-  const center=start+offset*unit
-  const x=300-offset*60, end=x+Math.sign(diff)*steps*60
-  const count=steps
-  $('position').textContent=equation||String(target).replace('-','−')
+  const {start,target,equation,facing}=view
+  const {direction,steps,label}=numberLine(start,target)
+  const cursor=facing?start:target
+  $('position').textContent=(equation||cursor).replaceAll('-','−')
   $('position').classList.toggle('long',$('position').textContent.length>17)
-  $('replay').hidden=!diff
-  $('left').disabled=target<=-99999999999999
-  $('right').disabled=target>=99999999999999
+  $('replay').hidden=!!facing||!steps
+  $('left').disabled=cursor<=-99999999999999
+  $('right').disabled=cursor>=99999999999999
   const axis=$('axis')
   axis.setAttribute('aria-label','从 '+start+' 到 '+target)
-  let art='<path d="M18 170H582m-11-8 11 8-11 8M29 162l-11 8 11 8" stroke="#365760" stroke-width="4" fill="none" stroke-linejoin="round"/>'
-  const ticks=[]
-  for(let i=-4;i<=4;i++){
-    const p=300+i*60
-    const raw=p===end?target:p===x?start:center+i*unit
-    const n=Math.abs(raw)<unit*1e-12 && p!==end && p!==x?0:clean(raw)
-    const s=String(n).replace('-','−')
-    ticks.push({p,s,selected:p===end})
+  axis.innerHTML=`<defs><clipPath id="window"><rect x="30" y="0" width="540" height="260"/></clipPath></defs>
+    <path d="M18 170H582m-11-8 11 8-11 8" stroke="#365760" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <g clip-path="url(#window)"><g id="ruler"></g></g>
+    <g id="speed" stroke="#df7439" stroke-width="4" stroke-linecap="round" display="none"><path d="M-49-24h-44m53-16h-82m77-16h-30"/></g>
+    <g id="buddy">${robot(facing)}</g>`
+  const ruler=$('ruler'), buddy=$('buddy'), speed=$('speed')
+  const long=steps>8n
+  const shortOffset=Math.round(Number(steps)/2)
+  const animated=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+  const origin=300-direction*60*(long?3:shortOffset)
+  const pan=animated && (facing||previewX!=null)?(previewX??300)-origin:0
+  previewX=undefined
+  // 截取二次贝塞尔曲线的前一段，虚线从脚下沿原轨迹延伸。
+  const curve=(x,y,h,t=1)=>`M${x} 151Q${x+(y-x)*t/2} ${151-h*2*t} ${x+(y-x)*t} ${151-4*h*t*(1-t)}`
+  const arc=(x,y,h)=>`<path d="${curve(x,y,h)}" fill="none" stroke="#df7439" stroke-width="4" stroke-dasharray="6 6"/>`
+  let previous, previewArc
+  function drawFrame({index,fraction,glide=0},slide=0){
+    // 以行进方向为正，短程固定视窗，长程让刻度从脚下滚过。
+    const center=long?(index<3n?3n:index>steps-3n?steps-3n:index):BigInt(shortOffset)
+    const shift=long && index>=3n && index<steps-3n?fraction:0
+    const x=i=>300+direction*60*Number(i-center)
+    const offset=slide-direction*60*shift
+    const px=x(index)+offset+direction*60*fraction
+    if(facing) previewX=px
+    const height=glide?48*glide:196*fraction*(1-fraction)
+    buddy.setAttribute('transform',`translate(${px} ${153-height})`)
+    speed.setAttribute('display',glide?'inline':'none')
+    speed.setAttribute('transform',`translate(${px} ${153-height}) scale(${direction*glide} 1)`)
+    ruler.setAttribute('transform',`translate(${offset} 0)`)
+    if(previous===index) return
+    previous=index
+    const ticks=[]
+    const extra=index===0n?Math.sign(direction*pan)*Math.ceil(Math.abs(pan)/60):0
+    const last=long&&!facing&&center<steps-3n?5:4
+    for(let k=-4-Math.max(0,extra);k<=last+Math.max(0,-extra);k++){
+      const i=center+BigInt(k)
+      const gap=facing&&long&&k===0
+      const value=facing&&long&&k>0?steps+BigInt(k-3):i
+      ticks.push({i,p:x(i),gap,s:gap?'…':label(value).replace('-','−')})
+    }
+    const width=Math.max(...ticks.filter(t=>t.p>=60&&t.p<=540).map(t=>t.s.length))
+    const size=Math.min(29,80/Math.min(width,6))
+    let art=''
+    for(const {i,p,s,gap} of ticks){
+      if(!gap) art+=`<path d="M${p} 156v28" stroke="#365760" stroke-width="4" stroke-linecap="round"/>`
+      if(i===index) art+=`<rect x="${p-24}" y="191" width="48" height="45" rx="14" fill="#ffce68"/>`
+      if(s.length<=6) art+=`<text x="${p}" y="223" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="${size}">${s}</text>`
+      if(!facing && i>=0n && i<steps && i<=index) art+=arc(p,p+direction*60,49)
+    }
+    ruler.innerHTML=art
   }
-  // Fit the whole row together so a minus sign never hides alternate ticks.
-  const width=Math.max(...ticks.map(t=>t.s.length))
-  const size=Math.min(29,80/Math.min(width,6))
-  for(const {p,s,selected} of ticks){
-    art+='<path d="M'+p+' 156v28" stroke="#365760" stroke-width="4" stroke-linecap="round"/>'
-    if(s.length>6) continue
-    if(selected) art+='<rect x="'+(p-24)+'" y="191" width="48" height="45" rx="14" fill="#ffce68"/>'
-    art+='<text x="'+p+'" y="223" fill="#283f49" text-anchor="middle" font-weight="bold" font-size="'+size+'">'+s+'</text>'
-  }
-  const points=[x]
-  for(let i=1;i<=count;i++){
-    const p=i===count?end:x+Math.sign(diff)*60*i
-    art+='<path d="M'+points.at(-1)+' 151 Q'+(points.at(-1)+p)/2+' 53 '+p+' 151" fill="none" stroke="#df7439" stroke-width="4" stroke-dasharray="6 6"/>'
-    points.push(p)
-  }
-  axis.innerHTML=art+'<g id="buddy"><image href="robot.svg" width="78" height="80" x="-39" y="-81"/></g>'
-  const buddy=$('buddy')
-  const place=(p,y)=>buddy.setAttribute('transform','translate('+p+' '+(153-y)+')')
-  place(end,0)
-  if(!animate||!count||matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const t0=performance.now()
+  const panTime=pan?Math.min(360,140+Math.abs(pan)*0.9):0
   function hop(t){
-    const progress=Math.max(0,(t-t0)/310),i=Math.floor(progress),u=progress-i
-    if(i>=count) return place(end,0)
-    place(points[i]*(1-u)+points[i+1]*u,196*u*(1-u))
-    frame=requestAnimationFrame(hop)
+    const ms=Math.max(0,t-t0)
+    if(ms<panTime){
+      const u=ms/panTime
+      drawFrame({index:0n,fraction:0},pan*(1-u*u*(3-2*u)))
+      frame=requestAnimationFrame(hop)
+    } else if(facing){
+      drawFrame({index:0n,fraction:0})
+      if(!steps) return
+      const progress=animated?Math.min(1,(ms-panTime)/460):1
+      if(!previewArc){
+        ruler.insertAdjacentHTML('beforeend',arc(origin,origin,0))
+        previewArc=ruler.lastElementChild
+      }
+      const end=origin+direction*60*(long?6:Number(steps))
+      previewArc.setAttribute('d',curve(origin,end,steps===1n?49:88,progress))
+      if(progress<1) frame=requestAnimationFrame(hop)
+    } else {
+      const state=animated?journey(steps,ms-panTime):{index:steps,fraction:0}
+      drawFrame(state)
+      if(state.index<steps) frame=requestAnimationFrame(hop)
+    }
   }
-  place(x,0)
-  frame=requestAnimationFrame(hop)
+  hop(t0)
 }
 $('replay').onclick=()=>plot(true)
-$('home').onclick=()=>move(0)
-$('left').onclick=()=>move(clean(target-1),target)
-$('right').onclick=()=>move(clean(target+1),target)
+$('home').onclick=()=>move('0')
+function walk(delta){
+  const cursor=view.facing?view.start:view.target
+  const [n,d]=decimal(cursor)
+  move(format([n+delta*d,d]),cursor)
+}
+$('left').onclick=()=>walk(-1n)
+$('right').onclick=()=>walk(1n)
 window.addEventListener('resize',()=>{render();plot(false)})
 plot(false)
 
