@@ -68,6 +68,11 @@ nav button{height:44px}
 .walk button{height:44px}
 
 }
+/* 横屏固定在可见区域，极矮的分屏窗口仍可滚动到键盘底部。 */
+@media (orientation:landscape) and (min-width:761px) and (min-height:500px){
+html,body{overflow:hidden;overscroll-behavior:none}
+main{min-height:0}
+}
 @media(max-height:650px) and (min-width:761px){main{padding:8px 0 20px}header{margin-bottom:8px}.machine{padding:3% 4% 5%}#keys{row-gap:4%}}
 
 #position.long{font-size:clamp(15px,2vw,24px)}
