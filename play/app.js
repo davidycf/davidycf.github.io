@@ -98,6 +98,10 @@ for(const key of 'AC ± ⌫ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ='.split(' ')){
 }
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing) return
+  if(document.documentElement.classList.contains('expanded')){
+    if(e.key==='Escape') $('expand').click()
+    return
+  }
   if(e.key==='Enter'&&e.target.matches('button:focus-visible')) return
   const key=({'*':'×','/':'÷','-':'−',Enter:'=',Escape:'AC',Backspace:'⌫'})[e.key]||e.key
   const b=buttons.get(key)
@@ -230,8 +234,16 @@ $('right').onclick=()=>walk(1n)
 window.addEventListener('resize',()=>{render();plot(false)})
 plot(false)
 
-// Store paths in a fixed coordinate space so rotating the tablet keeps the ink.
-const draw=$('draw')
+const draw=$('draw'), ink=$('ink'), expand=$('expand')
+expand.onclick=()=>{
+  if(active)return
+  const large=document.documentElement.classList.toggle('expanded')
+  const label=large?'缩小':'放大'
+  expand.setAttribute('aria-expanded',large)
+  expand.setAttribute('aria-label',label+'草稿纸')
+  expand.querySelector('span').textContent=label
+  if(!large)render()
+}
 let color, active, pointer, strokes=read('ink',[])
 for(const [name,hex] of Object.entries({蓝黑:'#25485c',橙:'#e56936',蓝:'#3776d5',绿:'#239879'})){
   const b=document.createElement('button')
@@ -247,13 +259,26 @@ for(const [name,hex] of Object.entries({蓝黑:'#25485c',橙:'#e56936',蓝:'#377
 function stroke(s){
   const path=document.createElementNS('http://www.w3.org/2000/svg','path')
   for(const [k,v] of Object.entries({d:s.d,stroke:s.color,fill:'none','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'})) path.setAttribute(k,v)
-  draw.append(path)
+  ink.append(path)
   return path
 }
 strokes.forEach(stroke)
+// 保留旧草稿的坐标范围，留白处也能画。只在布局改变时取景，落笔时不移动纸面。
+new ResizeObserver(()=>{
+  if(!draw.clientWidth||!draw.clientHeight)return
+  const box=ink.getBBox()
+  const left=Math.min(0,box.x), top=Math.min(0,box.y)
+  const width=Math.max(600,box.x+box.width)-left
+  const height=Math.max(450,box.y+box.height)-top
+  const margin=8*Math.max(width/draw.clientWidth,height/draw.clientHeight)
+  draw.setAttribute('viewBox',[left-margin,top-margin,width+2*margin,height+2*margin].join(' '))
+}).observe(draw)
 function point(e){
   const box=draw.getBoundingClientRect()
-  return Math.round((e.clientX-box.left)*600/box.width)+' '+Math.round((e.clientY-box.top)*450/box.height)
+  const x=Math.max(box.left,Math.min(box.right,e.clientX))
+  const y=Math.max(box.top,Math.min(box.bottom,e.clientY))
+  const p=new DOMPoint(x,y).matrixTransform(draw.getScreenCTM().inverse())
+  return Math.round(p.x)+' '+Math.round(p.y)
 }
 // iPad Safari 上阻止从画布开始的触摸拖动被页面滚动接管。
 draw.addEventListener('touchmove',e=>{
@@ -278,13 +303,13 @@ draw.onlostpointercapture=e=>{
 }
 $('undo').onclick=()=>{
   if(active)return
-  strokes.pop();draw.lastElementChild?.remove();save('ink',strokes)
+  strokes.pop();ink.lastElementChild?.remove();save('ink',strokes)
 }
 let timer
 $('clear').onclick=()=>{
   if(active)return
   if(timer){
-    strokes=[];draw.replaceChildren();save('ink',strokes)
+    strokes=[];ink.replaceChildren();save('ink',strokes)
     clearTimeout(timer);timer=null;$('clear').textContent='清空'
   } else {
     $('clear').textContent='确定'
