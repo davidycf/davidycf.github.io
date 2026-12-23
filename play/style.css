@@ -44,7 +44,20 @@ nav button[aria-pressed=true]{background:#ffcd68;color:#283d40;border-color:#b89
 #home{background:#fffdf6;box-shadow:0 4px #c4c5b9;border-color:#b8bfba;font-size:18px}
 #draw{flex:1;min-height:0;width:100%;touch-action:none;cursor:crosshair}
 #pad{padding:0 0 3%}
-#pens{gap:2%;margin-top:8px}
+#pens{gap:8px min(2%,16px);margin-top:8px;flex-wrap:wrap}
+#expand{background:#ffda87;border-color:#b69957;box-shadow:0 3px #c39d59;padding:0 12px}
+#expand[aria-expanded=false] path:last-child,#expand[aria-expanded=true] path:first-child{display:none}
+@media(max-width:460px){
+#pens{column-gap:4px}
+#expand{padding:0}
+#expand span{display:none}
+}
+html.expanded,.expanded body{overflow:hidden;overscroll-behavior:none}
+.expanded header,.expanded nav,.expanded .machine{display:none}
+.expanded main{width:100%;max-height:none;min-height:0;padding:8px 8px 16px}
+.expanded .desk{display:flex}
+.expanded .book{flex:1;padding:0}
+.expanded #pad{padding-bottom:14px}
 #pens button{min-width:44px}
 .ink{border-radius:50%;border:5px solid white;box-shadow:0 1px 4px #0003}
 .ink[aria-pressed=true]{outline:2px solid #24404a}

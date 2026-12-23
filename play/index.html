@@ -41,8 +41,11 @@
 <div class="walk"><button id="left">←　1</button><button id="home">回到 0</button><button id="right">1　→</button></div>
 </div>
 <div id="pad" hidden>
-<svg id="draw" viewBox="0 0 600 450" preserveAspectRatio="none" aria-label="草稿纸"></svg>
-<div id="pens"><button aria-label="撤销" id="undo">↶</button><button id="clear">清空</button></div>
+<svg id="draw" viewBox="0 0 600 450" aria-label="草稿纸"><g id="ink"></g></svg>
+<div id="pens"><button aria-label="撤销" id="undo">↶</button><button id="clear">清空</button>
+<button id="expand" aria-label="放大草稿纸" aria-expanded="false" aria-controls="pad">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/></svg>
+<span>放大</span></button></div>
 </div>
 <div id="history" hidden><div id="list"></div></div>
 </div>
