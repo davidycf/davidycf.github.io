@@ -1,0 +1,11 @@
+{
+  "name":"数字实验室",
+  "short_name":"数字实验室",
+  "lang":"zh-CN",
+  "display":"standalone",
+  "scope":"./",
+  "start_url":"./",
+  "theme_color":"#f5f1e7",
+  "background_color":"#f5f1e7",
+  "icons":[{"src":"icon.png","type":"image/png","sizes":"512x512"}]
+}

@@ -1,6 +1,6 @@
 # 仓库协作
 
-根目录是 Japan Trip，`family-menu/` 是独立应用。GitHub Pages 从 main 根目录发布，无构建步骤。只读写任务涉及的应用，修改共享 Firebase 规则时检查两边。
+根目录是 Japan Trip，`family-menu/` 和 `play/` 是独立应用。GitHub Pages 从 main 根目录发布，无构建步骤。只读写任务涉及的应用，修改共享 Firebase 规则时检查两边。
 
 ## 工作边界
 
@@ -19,6 +19,7 @@
 | 界面、卡片、票务、搜索、导入 | [产品行为](docs/trip-spec.md)、`index.html` 和 `app.js` |
 | 存储、同步、离线 | [同步与离线](docs/sync-offline.md)、`cloud.js`、`sw.js`、`firestore.rules`。新增核心文件同步更新 SW 清单、启动列表和缓存契约 |
 | 家里的饭 | [菜单协作](family-menu/AGENTS.md)，跳过旅行文档 |
+| 网页小游戏 | [小游戏协作](play/AGENTS.md)，跳过旅行文档 |
 
 ## 验证与发布
 

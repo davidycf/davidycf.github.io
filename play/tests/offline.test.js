@@ -1,0 +1,42 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const vm=require('node:vm')
+
+test('离线资源齐全，清理只涉及本应用',async()=>{
+  const root=path.join(__dirname,'..')
+  const scope='https://example.org/play/'
+  const events={}, saved=new Set(), removed=[]
+  const cache={
+    addAll(requests){
+      for(const r of requests){
+        assert.ok(r.url.startsWith(scope))
+        const name=r.url.slice(scope.length)||'index.html'
+        assert.ok(fs.statSync(path.join(root,name)).size)
+        saved.add(r.url)
+      }
+    },
+    match:r=>saved.has(r.url)?r.url:null
+  }
+  const caches={
+    open:()=>Promise.resolve(cache),
+    keys:()=>['jp27-other','number-lab-old','other-app'],
+    delete:name=>removed.push(name)
+  }
+  const self={registration:{scope},clients:{claim(){}},addEventListener:(k,f)=>events[k]=f}
+  vm.runInNewContext(fs.readFileSync(path.join(root,'sw.js'),'utf8'),{self,caches,Request,URL})
+  let pending
+  const waitUntil=p=>pending=p
+  events.install({waitUntil})
+  await pending
+  events.activate({waitUntil})
+  await pending
+  assert.deepEqual(removed,['number-lab-old'])
+  for(const name of ['','index.html','math.js','app.js','style.css','robot.svg','icon.png','app.webmanifest']){
+    pending=null
+    events.fetch({request:new Request(scope+name),respondWith:waitUntil})
+    assert.equal(await pending,scope+name)
+  }
+  events.fetch({request:new Request(new URL('/',scope)),respondWith:()=>assert.fail()})
+})

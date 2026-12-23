@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>数字实验室</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="math.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<img src="robot.svg" alt=""><h1>数字实验室</h1>
+<button id="sound" aria-label="按键音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+</header>
+<div class="desk">
+<section class="machine" aria-label="计算器">
+<div class="badge"><i></i> CALC–01 <span></span></div>
+<div class="screen"><small id="formula"></small><output id="display">0</output></div>
+<div id="keys"></div>
+</section>
+<section class="book">
+<nav>
+<button data-page="line" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 14h20m-4-4 4 4-4 4M5 8v9m5-6v6m5-9v9"/></svg>数轴</button>
+<button data-page="pad"><svg viewBox="0 0 24 24"><path d="m3 21 1-6L17 2l5 5L9 20Zm11-16 5 5M4 15l5 5"/></svg>草稿纸</button>
+<button data-page="history"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7m8-10v6l4 2"/></svg>历史</button>
+</nav>
+<div class="paper">
+<div id="line">
+<div class="readout"><strong id="position"></strong><button id="replay" aria-label="重看跳跃"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button></div>
+<div class="scene">
+<svg viewBox="0 0 600 260" id="axis" role="img" aria-label="数轴"></svg>
+</div>
+<div class="walk"><button id="left">←　1</button><button id="home">回到 0</button><button id="right">1　→</button></div>
+</div>
+<div id="pad" hidden>
+<svg id="draw" viewBox="0 0 600 450" preserveAspectRatio="none" aria-label="草稿纸"></svg>
+<div id="pens"><button aria-label="撤销" id="undo">↶</button><button id="clear">清空</button></div>
+</div>
+<div id="history" hidden><div id="list"></div></div>
+</div>
+</section>
+</div>
+</main>
+</body>
+</html>
