@@ -52,3 +52,24 @@ test('主屏幕图标声明和 PNG 实际尺寸一致',()=>{
     assert.equal(png.readUInt32BE(20),n)
   }
 })
+
+test('固定开发地址刷新直读文件，localhost 同端口保留离线缓存',async()=>{
+  for(const host of ['127.0.0.1:8073','localhost:8073','127.0.0.1:8000']){
+    const scope='http://'+host+'/play/'
+    const events={}
+    let skipped=false, response
+    const self={registration:{scope},addEventListener:(k,f)=>events[k]=f,
+      skipWaiting:async()=>{skipped=true}}
+    const caches={open:async()=>({addAll:async()=>{},match:async()=>'cached'})}
+    const fetch=async(request,options)=>options.cache
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8'),{self,caches,fetch,Request,URL})
+    events.install({waitUntil:p=>response=p})
+    await response
+    assert.equal(skipped,host==='127.0.0.1:8073')
+    for(const file of ['','index.html','app.js','style.css']){
+      response=null
+      events.fetch({request:new Request(scope+file),respondWith:p=>response=p})
+      assert.equal(await response,skipped?'no-store':'cached')
+    }
+  }
+})
