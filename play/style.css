@@ -61,7 +61,6 @@ html.expanded,.expanded body{overflow:hidden;overscroll-behavior:none}
 #pens button{min-width:44px}
 .ink{border-radius:50%;border:5px solid white;box-shadow:0 1px 4px #0003}
 .ink[aria-pressed=true]{outline:2px solid #24404a}
-#undo{font-size:26px}
 #history{overflow:auto;padding:5%;text-align:center}
 #list button{width:100%;margin-bottom:12px;font-size:22px;overflow-wrap:anywhere;padding:12px}
 @media(max-aspect-ratio: 1/1),(max-width:760px){
