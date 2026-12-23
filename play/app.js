@@ -255,6 +255,10 @@ function point(e){
   const box=draw.getBoundingClientRect()
   return Math.round((e.clientX-box.left)*600/box.width)+' '+Math.round((e.clientY-box.top)*450/box.height)
 }
+// iPad Safari 上阻止从画布开始的触摸拖动被页面滚动接管。
+draw.addEventListener('touchmove',e=>{
+  if(e.cancelable)e.preventDefault()
+},{passive:false})
 draw.onpointerdown=e=>{
   if(active)return
   pointer=e.pointerId
